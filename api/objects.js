@@ -426,6 +426,21 @@ function sanitizeServiceRow(row) {
     : row;
 }
 
+// Public website reviews live independently of Pixel objects.
+function publicReview(review, source) {
+  const rating = Number(review.rating);
+  return { name: String(review.name || 'Клієнт').slice(0,80), text: String(review.text || '').slice(0,2000), rating: Number.isInteger(rating)&&rating>=1&&rating<=5?rating:0, createdAt: review.createdAt || review.created_at || null, date: review.date || '', source };
+}
+async function siteReviewRows(admin=false) {
+  const fields = admin ? 'id,name,text,rating,status,created_at' : 'name,text,rating,created_at';
+  const rows=[];
+  for(let offset=0;;offset+=500){
+    const batch=await sb(`site_reviews?select=${fields}${admin?'&status=neq.deleted':'&status=eq.approved'}&order=created_at.desc,id.desc&limit=500&offset=${offset}`);
+    rows.push(...(batch||[])); if(!batch||batch.length<500)break;
+  }
+  return rows;
+}
+
 export default async function handler(req, res) {
   if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) {
     return json(res, 500, {
@@ -449,14 +464,12 @@ export default async function handler(req, res) {
 
           for (const review of rowReviews) {
             if (review.status === 'approved') {
-              reviews.push({
-                ...review,
-                objectNumber: row.object_number
-              });
+              reviews.push(publicReview(review,'pixel'));
             }
           }
         }
 
+        for (const review of await siteReviewRows()) reviews.push(publicReview(review,'website'));
         reviews.sort((a, b) =>
           String(b.createdAt || '').localeCompare(
             String(a.createdAt || '')
@@ -478,6 +491,32 @@ export default async function handler(req, res) {
           : (req.body || {});
 
       const action = String(body.action || '');
+
+      if (action === 'submitSiteReview') {
+        const review = body.review || {};
+        const name = typeof review.name === 'string' ? review.name.trim() : '';
+        const text = typeof review.text === 'string' ? review.text.trim() : '';
+        const rating = review.rating;
+        if (body.website || body.consent !== true || !name || name.length > 80 || text.length < 5 || text.length > 2000 || !Number.isInteger(rating) || rating < 1 || rating > 5) {
+          return json(res, 400, {error:'Перевірте ім’я, оцінку, текст відгуку та згоду.'});
+        }
+        // Vercel's platform IP header; fallback groups unknown addresses together.
+        const ip = String(req.headers['x-vercel-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim().slice(0,128);
+        const ipHash = crypto.createHmac('sha256', SERVICE_TOKEN_SECRET || SUPABASE_SECRET_KEY).update(ip).digest('hex');
+        const accepted = await sb('rpc/submit_site_review', {method:'POST',body:JSON.stringify({p_name:name,p_text:text,p_rating:rating,p_ip_hash:ipHash})});
+        if (accepted !== true) return json(res,429,{error:'Забагато відгуків за короткий час. Спробуйте пізніше.'});
+        await notifyTelegram(['⭐ Новий відгук із сайту (без об’єкта)', name, `${rating}/5`, text, 'Перевірте відгук у Pixel → Адмін → Всі відгуки.'].join('\n'));
+        return json(res,201,{ok:true});
+      }
+      if (action === 'serviceSiteReviews' || action === 'moderateSiteReview') {
+        if (!verifyServiceToken(req)) return json(res,401,{error:'Немає службового доступу.'});
+        if(action === 'serviceSiteReviews') return json(res,200,{reviews:await siteReviewRows(true)});
+        const id=String(body.reviewId||''), status=String(body.status||'');
+        if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)||!['approved','pending','rejected','deleted'].includes(status)) return json(res,400,{error:'Некоректний відгук або статус.'});
+        const rows=await sb(`site_reviews?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status})});
+        if(!rows?.length)return json(res,404,{error:'Відгук не знайдено.'});
+        return json(res,200,{ok:true});
+      }
 
       if (action === 'serviceLogin') {
         if (!SERVICE_PIN || !SERVICE_TOKEN_SECRET) {
@@ -968,7 +1007,8 @@ export default async function handler(req, res) {
 
           const updated = {
             ...stripSecretKey(object),
-            objectNumber
+            objectNumber,
+            reviews: current.object_data?.reviews || []
           };
 
           const row = await patchRow(cloudId, {
