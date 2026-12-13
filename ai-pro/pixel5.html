@@ -178,7 +178,7 @@ function pixelClientEstimateNameQA36(item) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- RC3 CUT VISUAL ARC: canonical radius + local production scale -->
-<title>PIXEL 7.9.14.25 · PRODUCTION CLEAN</title>
+<title>PIXEL 7.9.14.26 · REVIEW PHOTOS</title>
 <!-- TEST 8: repair catalog save ReferenceError (undefined existingManualIndex); preserve drawing and price calculation. -->
 <!-- 43(23): room 3/custom contour opening fixed -->
 <!-- 43(22): decimal input fixed for narrow areas and projections -->
@@ -1015,7 +1015,7 @@ th:nth-child(2),th:nth-child(3),th:nth-child(4),td:nth-child(2),td:nth-child(3),
 </head>
 <!-- B4.8: DRAW LINE SCALE X4 ONLY; PX_PER_METER4407=320; no other logic changed -->
 <body>
-<div id="pixelTest17Mark" role="status" aria-label="Версія Pixel">PIXEL 7.9.14.25 · PRODUCTION CLEAN</div>
+<div id="pixelTest17Mark" role="status" aria-label="Версія Pixel">PIXEL 7.9.14.26 · REVIEW PHOTOS</div>
 <!-- QA35 CONTROL MARKER: visual-only; source logic unchanged -->
 <header class="header"><div class="wrap nav"><a class="logo" href="../index.html">Potolok<span>.in.ua</span></a><div class="menu"><a href="../index.html">Головна</a><a href="../gallery.html">Наші роботи</a><a href="#app">Pixel 5</a></div><a class="phone" href="tel:+380974546713">097 454 67 13</a><a class="tg-top" href="https://t.me/Potolok_in_ua">Фото в TG</a></div></header>
 
@@ -4192,8 +4192,8 @@ loadMarkupFromRoom();drawMarkupCanvas();renderHistory();
 (() => {
   'use strict';
 
-  document.title='PIXEL 7.9.14.25 · PRODUCTION CLEAN';
-  document.querySelectorAll('.hero-badge').forEach(el=>el.textContent='✨ PIXEL 7.9.14.25 · PRODUCTION CLEAN');
+  document.title='PIXEL 7.9.14.26 · REVIEW PHOTOS';
+  document.querySelectorAll('.hero-badge').forEach(el=>el.textContent='✨ PIXEL 7.9.14.26 · REVIEW PHOTOS');
 
   const style=document.createElement('style');
   style.textContent=`
@@ -8423,6 +8423,13 @@ function estimateHtml60(o){const rooms=Array.isArray(o.rooms)?o.rooms:[];let htm
 window.serviceEstimate60=id=>{const r=serviceRows60.find(x=>x.id===id);openModal60('💰 Кошторис',estimateHtml60(obj60(r))+`<button class="p60-btn dark" style="width:100%;margin-top:10px" onclick="window.print()">🖨 Друк / PDF</button>`)};
 window.serviceReviews60=id=>{const r=serviceRows60.find(x=>x.id===id),reviews=Array.isArray(obj60(r).reviews)?obj60(r).reviews:[];openModal60('⭐ Відгуки об’єкта',reviews.length?reviews.map(v=>`<div class="p60-review"><div class="p60-review-stars">${'★'.repeat(v.rating)}${'☆'.repeat(5-v.rating)}</div><b>${e60(v.name||'Клієнт')}</b><p>${e60(v.text)}</p><small>${e60(v.status||'pending')}</small><div class="p60-actions"><button class="blue" onclick="moderateReview60('${id}','${v.id}','approved')">Опублікувати</button><button class="danger" onclick="moderateReview60('${id}','${v.id}','deleted')">Видалити</button></div></div>`).join(''):'<div class="p60-note">Відгуків немає.</div>')};
 // 7.9.14.23: independent website reviews and existing object reviews in one admin view.
+async function compressReviewPhotoRP2(file){
+  if(!file || !/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>20*1024*1024)throw Error('Оберіть JPG, PNG або WebP до 20 МБ.');
+  const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();if(!im.naturalWidth||!im.naturalHeight||im.naturalWidth*im.naturalHeight>50000000)throw Error('Зображення завелике.');
+    const c=document.createElement('canvas'),ctx=c.getContext('2d');let scale=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight));
+    for(let i=0;i<12;i++){c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',Math.max(.45,.82-i*.045));if(data.startsWith('data:image/jpeg;base64,')&&data.length<=240000)return data;scale*=.82;}throw Error('Не вдалося стиснути фото.');
+  }finally{URL.revokeObjectURL(url)}
+}
 window.openAllReviews23=async()=>{
   openModal60('⭐ Всі відгуки','<div class="p60-note">Завантаження…</div>');
   try{
@@ -8438,13 +8445,31 @@ window.openAllReviews23=async()=>{
       const name=document.createElement('b');name.textContent=v.name||'Клієнт';card.append(name);
       const p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.style.overflowWrap='anywhere';p.textContent=v.text||'';card.append(p);
       const meta=document.createElement('small');meta.textContent=(item.source==='website'?'Сайт · без об’єкта':'Pixel · '+(item.objectNumber||''))+' · '+(labels[v.status]||v.status||'На модерації');card.append(meta);
+      if(item.source==='website'){
+        const details=document.createElement('small');details.style.cssText='display:block;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere';details.textContent=[v.district,v.property_type,v.work_description].filter(Boolean).join(' · ');card.append(details);
+        const box=document.createElement('div');box.style.cssText='margin:10px 0';card.append(box);
+        const manage=document.createElement('button');manage.type='button';manage.className='blue';manage.textContent='📷 Фото та деталі ('+Number(v.photo_count||0)+'/5)';box.append(manage);
+        manage.onclick=async()=>{manage.disabled=true;try{
+          const d=await api60({action:'serviceReviewPhotos',reviewId:v.id});let photos=Array.isArray(d.photos)?d.photos.slice():[];let dirty=false,working=false;
+          const panel=document.createElement('div');panel.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:10px 0';box.append(panel);
+          const inputs={};for(const [k,label,max] of [['district','Район Харкова',100],['property_type','Тип приміщення',80],['work_description','Виконані роботи',500]]){const field=document.createElement('label');field.style.cssText='display:grid;gap:4px;margin:8px 0;font-weight:700';field.textContent=label;const el=document.createElement(k==='work_description'?'textarea':'input');el.maxLength=max;el.value=v[k]||'';el.style.cssText='width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px';field.append(el);box.append(field);inputs[k]=el;}
+          const file=document.createElement('input');file.type='file';file.accept='image/jpeg,image/png,image/webp';file.multiple=true;file.hidden=true;
+          const add=document.createElement('button');add.type='button';add.textContent='Додати фото';const save=document.createElement('button');save.type='button';save.className='blue';save.textContent='Зберегти зміни';const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Скасувати';
+          const consent=document.createElement('label');consent.style.cssText='display:flex;gap:8px;margin:10px 0;align-items:flex-start;font-size:12px';const check=document.createElement('input');check.type='checkbox';consent.append(check,document.createTextNode('Підтверджую згоду клієнта на публікацію фотографій та додаткових відомостей. Для опублікованого відгуку зміни будуть видимі одразу.'));
+          const note=document.createElement('p');note.setAttribute('role','status');note.style.cssText='font-size:12px;color:#475569';box.append(file,add,consent,save,cancel,note);
+          function draw(){panel.replaceChildren();photos.forEach((src,i)=>{if(typeof src!=='string'||!src.startsWith('data:image/jpeg;base64,'))return;const b=document.createElement('button');b.type='button';b.disabled=working;b.style.cssText='position:relative;padding:0;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden';b.setAttribute('aria-label','Прибрати фото '+(i+1));const im=document.createElement('img');im.src=src;im.alt='Фото '+(i+1);im.style.cssText='width:90px;height:90px;object-fit:cover';const x=document.createElement('span');x.textContent='×';x.style.cssText='position:absolute;right:2px;top:2px;background:#fff;color:#b91c1c;padding:3px 7px;border-radius:8px';b.append(im,x);b.onclick=()=>{if(!working){photos.splice(i,1);dirty=true;draw()}};panel.append(b)});add.disabled=working||photos.length>=5;save.disabled=cancel.disabled=working;Object.values(inputs).forEach(el=>el.disabled=working);check.disabled=working;note.textContent=photos.length+' / 5 фото · зміни лише після збереження';}
+          draw();add.onclick=()=>file.click();file.onchange=async()=>{const files=Array.from(file.files||[]);file.value='';if(!files.length||working)return;if(files.length+photos.length>5){note.textContent='Максимум 5 фото.';return}working=true;draw();try{const encoded=[];for(const f of files)encoded.push(await compressReviewPhotoRP2(f));photos.push(...encoded);dirty=true;working=false;draw()}catch(e){working=false;draw();note.textContent=e.message}};
+          cancel.onclick=()=>{if(!working){box.replaceChildren(manage);manage.disabled=false}};
+          save.onclick=async()=>{if(working)return;const patch={};for(const [k,el] of Object.entries(inputs)){const val=el.value.trim();if(val!==(v[k]||''))patch[k]=val||null;}if(!dirty&&!Object.keys(patch).length){note.textContent='Змін немає.';return}if((dirty&&photos.length||Object.values(patch).some(Boolean))&&!check.checked){note.textContent='Підтвердьте згоду клієнта.';return}working=true;draw();try{await api60({action:'editSiteReviewDetails',reviewId:v.id,details:patch,...(dirty?{photos,consent:check.checked}:{})});await openAllReviews23()}catch(e){working=false;draw();note.textContent=e.message}};
+        }catch(e){box.replaceChildren(manage);manage.disabled=false;alert(e.message)}};
+      }
       const actions=document.createElement('div');actions.className='p60-actions';
       for(const [status,label,cls] of [['approved','Опублікувати','blue'],['pending','Приховати',''],['rejected','Відхилити',''],['deleted','Видалити','danger']]){if(status===v.status)continue;const button=document.createElement('button');button.type='button';button.className=cls;button.textContent=label;button.onclick=async()=>{if(status==='deleted'&&!confirm('Видалити цей відгук?'))return;for(const b of actions.querySelectorAll('button'))b.disabled=true;try{await api60(item.source==='website'?{action:'moderateSiteReview',reviewId:v.id,status}:{action:'moderateReview',cloudId:item.cloudId,reviewId:v.id,status});if(item.source==='pixel'){const d=await api60({action:'serviceList'});serviceRows60=d.objects||[];window.serviceRows60=serviceRows60;}await openAllReviews23()}catch(e){alert(e.message);for(const b of actions.querySelectorAll('button'))b.disabled=false}};actions.append(button)}card.append(actions);root.append(card);
     }
   }catch(e){const root=document.getElementById('modalBody60');if(root)root.textContent=e.message||'Не вдалося завантажити відгуки.'}
 };
 window.moderateReview60=async(id,rid,status)=>{try{await api60({action:'moderateReview',cloudId:id,reviewId:rid,status});closeModal60();await loadService60()}catch(e){alert(e.message)}};
-window.loadPublicReviews60=async()=>{const box=document.getElementById('publicReviews60');if(!box)return;box.innerHTML='Завантаження…';try{const r=await fetch(API60+'?public=reviews');const d=await r.json();const reviews=d.reviews||[];box.innerHTML=reviews.length?reviews.map(v=>`<div class="p60-review"><div class="p60-review-stars">${'★'.repeat(v.rating)}${'☆'.repeat(5-v.rating)}</div><b>${e60(v.name||'Клієнт')}</b><p>${e60(v.text)}</p><small>${e60(v.date||'')}</small></div>`).join(''):'<div class="p60-note">Опублікованих відгуків поки немає.</div>'}catch(e){box.innerHTML='<div class="p60-note">Не вдалося завантажити відгуки.</div>'}};
+window.loadPublicReviews60=async()=>{const box=document.getElementById('publicReviews60');if(!box)return;box.innerHTML='Завантаження…';try{const r=await fetch(API60+'?public=reviews');const d=await r.json();const reviews=d.reviews||[];box.innerHTML=reviews.length?reviews.map(v=>`<div class="p60-review"><div class="p60-review-stars">${'★'.repeat(v.rating)}${'☆'.repeat(5-v.rating)}</div><b>${e60(v.name||'Клієнт')}</b><p>${e60(v.text)}</p>${[v.district,v.property_type,v.work_description].filter(Boolean).length?`<small>${e60([v.district,v.property_type,v.work_description].filter(Boolean).join(' · '))}</small>`:''}${Array.isArray(v.photos)?`<div style="display:flex;gap:8px;flex-wrap:wrap">${v.photos.filter(src=>typeof src==='string'&&/^\/api\/objects\?public=reviewPhoto&id=[a-f0-9-]{36}&n=[0-4]$/i.test(src)).slice(0,5).map(src=>`<a href="${e60(src)}" target="_blank" rel="noopener"><img src="${e60(src)}" alt="Фото відгуку" loading="lazy" style="width:76px;height:76px;object-fit:cover;border-radius:8px"></a>`).join('')}</div>`:''}<small>${e60(v.date||'')}</small></div>`).join(''):'<div class="p60-note">Опублікованих відгуків поки немає.</div>'}catch(e){box.innerHTML='<div class="p60-note">Не вдалося завантажити відгуки.</div>'}};
 
 function statusStep60(status){const arr=['new','measurement','calculation','approval','contract','installation_planned','installation','completed'];let s=String(status||'new');if(s==='measure_planned'||s==='measured')s='measurement';if(s==='estimate_sent')s='calculation';if(s==='install_planned')s='installation_planned';if(s==='paid'||s==='review')s='completed';return Math.max(0,arr.indexOf(s))}
 function enhanceClient60(v){currentClientView60=v;const card=document.getElementById('clientObjectCard56');if(!card)return;card.querySelectorAll('.p60-added').forEach(n=>n.remove());const step=statusStep60(v.status);const stages=['Новий','Замір','Кошторис','Узгодження','Договір','Монтаж','Завершено'];const sd=v.serviceData||{},balance=Math.max(0,Number(v.total||0)-Number(sd.paid||sd.advance||0));const block=document.createElement('div');block.className='p60-added';block.innerHTML=`<div class="p60-progress">${stages.map((x,i)=>`<div class="p60-stage ${i<step?'done':i===step?'on':''}">${i<step?'✓ ':''}${x}</div>`).join('')}</div><div class="p60-grid"><div class="client-info-box56"><span>Монтаж</span><b>${e60(sd.installDate||'Не призначено')} ${e60(sd.installTime||'')}</b></div><div class="client-info-box56"><span>Бригада</span><b>${e60(sd.brigade||'Не призначена')}</b></div><div class="client-info-box56"><span>Сплачено</span><b>${Number(sd.paid||sd.advance||0).toLocaleString('uk-UA')} грн</b></div><div class="client-info-box56"><span>Залишок</span><b>${balance.toLocaleString('uk-UA')} грн</b></div></div><div class="p60-client-tools"><button class="blue" onclick="clientEstimate60()">💰 Кошторис</button><button onclick="clientSchedule60()">📅 Графік</button><a href="tel:+380974546713">📞 Адміністратор</a>${sd.contractUrl?`<a href="${e60(sd.contractUrl)}" target="_blank">📄 Договір</a>`:'<button onclick="alert(\'Договір ще не додано\')">📄 Договір</button>'}<button onclick="openReviewForm60()">⭐ Відгук</button></div>`;const roomsHead=card.querySelector('.block-head');if(roomsHead)roomsHead.before(block);const list=document.getElementById('clientRoomList56');if(list){const rooms=Array.isArray(v.rooms)?v.rooms:[];list.innerHTML=rooms.map((room,i)=>`<div class="p60-room p60-room-click"><b>${e60(room.name||'Кімната '+(i+1))}</b><span>${Number(room.area||0).toFixed(2)} м² • ${Number(room.perimeter||0).toFixed(2)} м</span><div class="p60-room-actions"><button onclick="clientPlan60(${i})">📐 План</button><button onclick="clientRoomEstimate60(${i})">💰 Кошторис</button><button onclick="clientPhoto60(${i})">📸 Фото</button></div></div>`).join('')||'<div class="notice">Кімнати ще не додані.</div>'}}
@@ -16639,13 +16664,13 @@ window.__pixelQA33Bindings={inspect(){const r=room();return {room:r?.name,live:l
   const mark=()=>{
     document.querySelectorAll('body *').forEach(el=>{
       if(el.children.length||!el.textContent)return;
-      if(/^PIXEL V19\.6\s*[–-]\s*RC2$/i.test(el.textContent.trim()))el.textContent='PIXEL 7.9.14.25 · PRODUCTION CLEAN';
+      if(/^PIXEL V19\.6\s*[–-]\s*RC2$/i.test(el.textContent.trim()))el.textContent='PIXEL 7.9.14.26 · REVIEW PHOTOS';
     });
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();
 })();
 </script>
-<script>document.title="PIXEL 7.9.14.25 · PRODUCTION CLEAN";</script>
+<script>document.title="PIXEL 7.9.14.26 · REVIEW PHOTOS";</script>
 
 
 
@@ -25293,7 +25318,7 @@ window.__pixel4390AntiFreeze=true;
 const VERSION4390='43.93';
 function mark4390(){
   document.documentElement.dataset.pixelVersion=VERSION4390;
-  const wanted='PIXEL 7.9.14.25 · PRODUCTION CLEAN';
+  const wanted='PIXEL 7.9.14.26 · REVIEW PHOTOS';
   if(document.title!==wanted)document.title=wanted;
 }
 function install4390(){
@@ -33522,7 +33547,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script id="pixel4486BuildBadgeScript">
 (function(){
   'use strict';
-  const FIXED_BUILD='PIXEL 7.9.14.25 · PRODUCTION CLEAN';
+  const FIXED_BUILD='PIXEL 7.9.14.26 · REVIEW PHOTOS';
   function lockBadge(el){
     if(!el || el.__h126azBuildLocked) return;
     el.textContent=FIXED_BUILD;
@@ -37294,7 +37319,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(snap){const show=()=>{if(token===generation&&document.getElementById('freeDrawModal4405')?.classList.contains('open'))display(snap)};setTimeout(show,110);setTimeout(show,320)}
    return result;
  };
- function mark(){const el=document.getElementById('pixelTest17Mark');if(el)el.textContent='PIXEL 7.9.14.25 · PRODUCTION CLEAN';document.title='PIXEL 7.9.14.25 · PRODUCTION CLEAN';}
+ function mark(){const el=document.getElementById('pixelTest17Mark');if(el)el.textContent='PIXEL 7.9.14.26 · REVIEW PHOTOS';document.title='PIXEL 7.9.14.26 · REVIEW PHOTOS';}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark,{once:true});else mark();
  window.addEventListener('pageshow',mark);
 })();
@@ -43909,7 +43934,7 @@ window.__pixelQA25Checks={geometry,quantities,materials,orders};
 <script id="pixel-qa22-permanent-diagnostics">
 (()=>{'use strict';
 if(window.__PIXEL_QA22__)return;
-const diagnosticBuild=()=>document.getElementById('pixelTest17Mark')?.textContent?.trim()||'PIXEL 7.9.14.25 · PRODUCTION CLEAN';
+const diagnosticBuild=()=>document.getElementById('pixelTest17Mark')?.textContent?.trim()||'PIXEL 7.9.14.26 · REVIEW PHOTOS';
 const events=[],results=[];let panel,badge,scheduled=0,scanning=false,previous=new Map(),lastRun=0;
 const add=(type,message)=>{const entry={at:new Date().toISOString(),type,message:String(message).slice(0,700)};events.push(entry);if(events.length>200)events.shift();};
 window.addEventListener('error',e=>{add('JS_ERROR',(e.message||'Unknown error')+' '+(e.filename||'')+':'+(e.lineno||''));schedule();});
@@ -44336,7 +44361,7 @@ function wrapSave(){const old=window.saveProductionOrder4408;if(typeof old!=='fu
     return null;
   }
   if(arguments[0]!==true){let msg=el('pixelTest20SaveNotice');if(!msg){msg=document.createElement('div');msg.id='pixelTest20SaveNotice';msg.setAttribute('role','status');msg.style.cssText='position:fixed;left:12px;right:12px;top:70px;z-index:2147483646;margin:auto;max-width:600px;padding:15px;border:2px solid #16a34a;border-radius:12px;background:#f0fdf4;color:#166534;font:900 13px system-ui;box-shadow:0 12px 30px #0003';document.body.appendChild(msg)}if(msg){msg.textContent='✅ Замовлення '+String(result.number||'')+' збережено · '+String(result.roomName||'кімната')+' · '+new Date().toLocaleTimeString('uk-UA');msg.onclick=()=>msg.remove();setTimeout(()=>msg?.remove(),5000)}}return result}return null};fn.__t17=true;window.saveProductionOrder4408=fn}
-function boot(){if(!el('pixelTest17Mark')){const mark=document.createElement('div');mark.id='pixelTest17Mark';mark.textContent='PIXEL 7.9.14.25 · PRODUCTION CLEAN';document.body.insertBefore(mark,document.body.firstChild)}else{el('pixelTest17Mark').textContent='PIXEL 7.9.14.25 · PRODUCTION CLEAN'}wrapSave();install()}
+function boot(){if(!el('pixelTest17Mark')){const mark=document.createElement('div');mark.id='pixelTest17Mark';mark.textContent='PIXEL 7.9.14.26 · REVIEW PHOTOS';document.body.insertBefore(mark,document.body.firstChild)}else{el('pixelTest17Mark').textContent='PIXEL 7.9.14.26 · REVIEW PHOTOS'}wrapSave();install()}
 const open=window.openProductionFromPlanner4408;if(typeof open==='function')window.openProductionFromPlanner4408=function(){const ret=open.apply(this,arguments);setTimeout(boot,50);return ret};
 document.addEventListener('pixelCatalogBindingChanged',()=>{if(el('pixelTest17Order')){render();updatePlanLegend()}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
@@ -44470,7 +44495,7 @@ window.toggleMaterialSourceH126W=function(button,event){
  return false;
 };
 window.pixelTest21FinanceAudit=roomId=>{const room=rooms().find(r=>String(r.id)===String(roomId||active()));return room?breakdown(room):null};
-function mark(){const el=document.getElementById('pixelTest17Mark');if(el)el.textContent='PIXEL 7.9.14.25 · PRODUCTION CLEAN';document.title='PIXEL 7.9.14.25 · PRODUCTION CLEAN'}
+function mark(){const el=document.getElementById('pixelTest17Mark');if(el)el.textContent='PIXEL 7.9.14.26 · REVIEW PHOTOS';document.title='PIXEL 7.9.14.26 · REVIEW PHOTOS'}
 mark();document.addEventListener('DOMContentLoaded',mark,{once:true});window.addEventListener('pageshow',mark);
 })();
 </script>
@@ -44703,7 +44728,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <script id="pixelTest33NewWayWallAuto">
 (function(){'use strict';
-const KEY='pixel_catalog_room_bindings_v1',VERSION='PIXEL 7.9.14.25 · PRODUCTION CLEAN';
+const KEY='pixel_catalog_room_bindings_v1',VERSION='PIXEL 7.9.14.26 · REVIEW PHOTOS';
 const CORE=new Set(['baseH','baseP','shadow','floating','cornice','corniceLed']);
 const INSERTS=new Set(['insertWhite','insertBlack']);
 const round=n=>Math.round((n+Number.EPSILON)*100)/100;
@@ -45202,7 +45227,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){'use strict';
 /* TEST33 7.9: only write existing purchase selectors, or the TEST33 wall stock mode.
    Never alter client tariffs, plan geometry, older orders, or original QA35 engines. */
-const V='PIXEL 7.9.14.25 · PRODUCTION CLEAN';
+const V='PIXEL 7.9.14.26 · REVIEW PHOTOS';
 const KEY='pixel_catalog_room_bindings_v1';
 const R=x=>Math.round((Number(x)||0)*100)/100;
 const $=id=>document.getElementById(id);
@@ -45794,7 +45819,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <script id="pixelDual795Script">
 (function(){'use strict';
-const BUILD='PIXEL 7.9.14.25 · PRODUCTION CLEAN';
+const BUILD='PIXEL 7.9.14.26 · REVIEW PHOTOS';
 const R=n=>Math.round((Number(n)||0)*100)/100;
 const N=v=>{const n=Number(String(v??'').replace(',','.'));return Number.isFinite(n)&&n>=0?n:0};
 const M=n=>R(n).toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2})+' грн';
@@ -46809,5 +46834,5 @@ for(const name of ['savePlannerRoom','applyFingerDrawing4405','restoreRoom']){co
 </script>
 
 <script id="pixelProductionClean25">
-(()=>{const v="PIXEL 7.9.14.25 · PRODUCTION CLEAN";const mark=()=>{if(document.title!==v)document.title=v;const b=document.getElementById("pixelTest17Mark");if(b&&b.textContent!==v)b.textContent=v;};mark();window.addEventListener("pageshow",mark);const t=document.querySelector("title");if(t)new MutationObserver(mark).observe(t,{childList:true,characterData:true,subtree:true});})();
+(()=>{const v="PIXEL 7.9.14.26 · REVIEW PHOTOS";const mark=()=>{if(document.title!==v)document.title=v;const b=document.getElementById("pixelTest17Mark");if(b&&b.textContent!==v)b.textContent=v;};mark();window.addEventListener("pageshow",mark);const t=document.querySelector("title");if(t)new MutationObserver(mark).observe(t,{childList:true,characterData:true,subtree:true});})();
 </script>

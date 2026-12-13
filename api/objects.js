@@ -426,13 +426,43 @@ function sanitizeServiceRow(row) {
     : row;
 }
 
+// Review photos are compressed JPEGs; public reads only approved reviews.
+function checkedReviewPhotos(value){
+  if(value===undefined)return [];
+  if(!Array.isArray(value)||value.length>5)throw Error('Максимум 5 фото.');
+  return value.map(v=>{if(typeof v!=='string'||v.length>240000||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(v))throw Error('Некоректне фото.');const encoded=v.slice(23),bytes=Buffer.from(encoded,'base64');if(bytes.length<4||bytes.length>180000||bytes.toString('base64')!==encoded||bytes[0]!==255||bytes[1]!==216||bytes[bytes.length-2]!==255||bytes[bytes.length-1]!==217)throw Error('Некоректний JPEG.');return v;});
+}
+// REVIEW PHOTOS RP2 — optional public details, separate from object calculations.
+function checkedReviewDetails(value={}) {
+  const out={};
+  for(const [key,max] of Object.entries({district:100,property_type:80,work_description:500})) {
+    const v=value[key];
+    if(v===undefined)continue;
+    if(v!==null&&(typeof v!=='string'||v.trim().length>max))throw Error('Перевірте додаткові дані відгуку.');
+    out[key]=typeof v==='string'?(v.trim()||null):null;
+  }
+  return out;
+}
+async function notifyReviewPhotos(photos) {
+  if(!photos.length||!TELEGRAM_BOT_TOKEN||!TELEGRAM_CHAT_ID)return false;
+  try {
+    const form=new FormData();form.append('chat_id',TELEGRAM_CHAT_ID);
+    const many=photos.length>1;
+    if(many)form.append('media',JSON.stringify(photos.map((_,i)=>({type:'photo',media:`attach://photo${i}`, ...(i===0?{caption:'Фото до нового відгуку. Перевірте у Pixel.'}:{})}))));
+    photos.forEach((v,i)=>form.append(many?`photo${i}`:'photo',new Blob([Buffer.from(v.slice(23),'base64')],{type:'image/jpeg'}),`review-${i+1}.jpg`));
+    if(!many)form.append('caption','Фото до нового відгуку. Перевірте у Pixel.');
+    const result=await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${many?'sendMediaGroup':'sendPhoto'}`,{method:'POST',body:form,signal:AbortSignal.timeout(8000)});
+    return result.ok;
+  }catch{return false;}
+}
+const reviewUUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Public website reviews live independently of Pixel objects.
 function publicReview(review, source) {
   const rating = Number(review.rating);
-  return { name: String(review.name || 'Клієнт').slice(0,80), text: String(review.text || '').slice(0,2000), rating: Number.isInteger(rating)&&rating>=1&&rating<=5?rating:0, createdAt: review.createdAt || review.created_at || null, date: review.date || '', source };
+  return { name: String(review.name || 'Клієнт').slice(0,80), text: String(review.text || '').slice(0,2000), rating: Number.isInteger(rating)&&rating>=1&&rating<=5?rating:0, createdAt: review.createdAt || review.created_at || null, date: review.date || '', source, ...(source==='website'?checkedReviewDetails(review):{}), ...(source==='website'&&reviewUUID.test(review.id||'')?{photos:Array.from({length:Math.min(5,Math.max(0,Number(review.photo_count)||0))},(_,i)=>`/api/objects?public=reviewPhoto&id=${review.id}&n=${i}`)}:{}) };
 }
 async function siteReviewRows(admin=false) {
-  const fields = admin ? 'id,name,text,rating,status,created_at' : 'name,text,rating,created_at';
+  const fields = admin ? 'id,name,text,rating,status,created_at,photo_count,district,property_type,work_description' : 'id,name,text,rating,created_at,photo_count,district,property_type,work_description';
   const rows=[];
   for(let offset=0;;offset+=500){
     const batch=await sb(`site_reviews?select=${fields}${admin?'&status=neq.deleted':'&status=eq.approved'}&order=created_at.desc,id.desc&limit=500&offset=${offset}`);
@@ -450,6 +480,15 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
+      if (String(req.query?.public || '') === 'reviewPhoto') {
+        const id=String(req.query.id||''),n=String(req.query.n||'');
+        if(!reviewUUID.test(id)||! /^[0-4]$/.test(n))return json(res,404,{error:'Фото не знайдено.'});
+        const rows=await sb(`site_reviews?id=eq.${id}&status=eq.approved&select=photos&limit=1`);
+        const photo=rows?.[0]?.photos?.[Number(n)];
+        if(!photo)return json(res,404,{error:'Фото не знайдено.'});
+        let data;try{data=Buffer.from(checkedReviewPhotos([photo])[0].slice(23),'base64')}catch{return json(res,404,{error:'Фото не знайдено.'})}
+        res.status(200);res.setHeader('Content-Type','image/jpeg');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control','private, no-store');return res.end(data);
+      }
       if (String(req.query?.public || '') === 'reviews') {
         const rows = await sb(
           'objects?select=object_number,object_data&order=updated_at.desc'
@@ -497,16 +536,33 @@ export default async function handler(req, res) {
         const name = typeof review.name === 'string' ? review.name.trim() : '';
         const text = typeof review.text === 'string' ? review.text.trim() : '';
         const rating = review.rating;
+        let photos,details;try{photos=checkedReviewPhotos(review.photos);details=checkedReviewDetails(review)}catch(e){return json(res,400,{error:e.message})}
         if (body.website || body.consent !== true || !name || name.length > 80 || text.length < 5 || text.length > 2000 || !Number.isInteger(rating) || rating < 1 || rating > 5) {
           return json(res, 400, {error:'Перевірте ім’я, оцінку, текст відгуку та згоду.'});
         }
         // Vercel's platform IP header; fallback groups unknown addresses together.
         const ip = String(req.headers['x-vercel-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim().slice(0,128);
         const ipHash = crypto.createHmac('sha256', SERVICE_TOKEN_SECRET || SUPABASE_SECRET_KEY).update(ip).digest('hex');
-        const accepted = await sb('rpc/submit_site_review', {method:'POST',body:JSON.stringify({p_name:name,p_text:text,p_rating:rating,p_ip_hash:ipHash})});
+        const accepted = await sb('rpc/submit_site_review_rp2', {method:'POST',body:JSON.stringify({p_name:name,p_text:text,p_rating:rating,p_ip_hash:ipHash,p_photos:photos,p_district:details.district??null,p_property_type:details.property_type??null,p_work_description:details.work_description??null})});
         if (accepted !== true) return json(res,429,{error:'Забагато відгуків за короткий час. Спробуйте пізніше.'});
-        await notifyTelegram(['⭐ Новий відгук із сайту (без об’єкта)', name, `${rating}/5`, text, 'Перевірте відгук у Pixel → Адмін → Всі відгуки.'].join('\n'));
+        await notifyTelegram(['⭐ Новий відгук із сайту (без об’єкта)', name, `${rating}/5`, `Фото: ${photos.length}`, details.district||'',details.property_type||'',details.work_description||'',text, 'Перевірте відгук у Pixel → Адмін → Всі відгуки.'].filter(Boolean).join('\n'));
+        if(photos.length)await notifyReviewPhotos(photos);
         return json(res,201,{ok:true});
+      }
+      if (action === 'editSiteReviewDetails') {
+        if(!verifyServiceToken(req))return json(res,401,{error:'Немає службового доступу.'});
+        const id=String(body.reviewId||'');if(!reviewUUID.test(id))return json(res,400,{error:'Некоректний відгук.'});
+        let patch;try{patch=checkedReviewDetails(body.details||{});if(body.photos!==undefined){patch.photos=checkedReviewPhotos(body.photos);if(patch.photos.length&&body.consent!==true)return json(res,400,{error:'Потрібна згода на публікацію фото.'});}}catch(e){return json(res,400,{error:e.message})}
+        if(!Object.keys(patch).length)return json(res,400,{error:'Немає змін.'});
+        const rows=await sb(`site_reviews?id=eq.${id}&status=neq.deleted`,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(patch)});
+        return rows?.length?json(res,200,{ok:true}):json(res,404,{error:'Відгук не знайдено.'});
+      }
+      if (['serviceReviewPhotos','appendReviewPhotos','clearReviewPhotos'].includes(action)) {
+        if(!verifyServiceToken(req))return json(res,401,{error:'Немає службового доступу.'});
+        const id=String(body.reviewId||'');if(!reviewUUID.test(id))return json(res,400,{error:'Некоректний відгук.'});
+        if(action==='serviceReviewPhotos'){const rows=await sb(`site_reviews?id=eq.${id}&status=neq.deleted&select=photos&limit=1`);if(!rows?.length)return json(res,404,{error:'Відгук не знайдено.'});return json(res,200,{photos:rows[0].photos||[]})}
+        if(action==='appendReviewPhotos'){let photos;try{photos=checkedReviewPhotos(body.photos)}catch(e){return json(res,400,{error:e.message})}if(body.consent!==true||!photos.length)return json(res,400,{error:'Потрібна згода на публікацію фото.'});const ok=await sb('rpc/append_site_review_photos',{method:'POST',body:JSON.stringify({p_id:id,p_photos:photos})});return ok===true?json(res,200,{ok:true}):json(res,409,{error:'Ліміт 5 фото або відгук не знайдено.'})}
+        const rows=await sb(`site_reviews?id=eq.${id}&status=neq.deleted`,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({photos:[]})});return rows?.length?json(res,200,{ok:true}):json(res,404,{error:'Відгук не знайдено.'});
       }
       if (action === 'serviceSiteReviews' || action === 'moderateSiteReview') {
         if (!verifyServiceToken(req)) return json(res,401,{error:'Немає службового доступу.'});
