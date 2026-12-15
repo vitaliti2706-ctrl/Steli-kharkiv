@@ -178,7 +178,7 @@ function pixelClientEstimateNameQA36(item) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- RC3 CUT VISUAL ARC: canonical radius + local production scale -->
-<title>PIXEL MASTER 7.9.14.30</title>
+<title>PIXEL MASTER 7.9.14.33</title>
 <!-- TEST 8: repair catalog save ReferenceError (undefined existingManualIndex); preserve drawing and price calculation. -->
 <!-- 43(23): room 3/custom contour opening fixed -->
 <!-- 43(22): decimal input fixed for narrow areas and projections -->
@@ -1015,7 +1015,7 @@ th:nth-child(2),th:nth-child(3),th:nth-child(4),td:nth-child(2),td:nth-child(3),
 </head>
 <!-- B4.8: DRAW LINE SCALE X4 ONLY; PX_PER_METER4407=320; no other logic changed -->
 <body>
-<div id="pixelTest17Mark" role="status" aria-label="Версія Pixel">PIXEL MASTER 7.9.14.30</div>
+<div id="pixelTest17Mark" role="status" aria-label="Версія Pixel">PIXEL MASTER 7.9.14.33</div>
 <!-- QA35 CONTROL MARKER: visual-only; source logic unchanged -->
 <header class="header"><div class="wrap nav"><a class="logo" href="../index.html">Potolok<span>.in.ua</span></a><div class="menu"><a href="../index.html">Головна</a><a href="../gallery.html">Наші роботи</a><a href="#app">Pixel 5</a></div><a class="phone" href="tel:+380974546713">097 454 67 13</a><a class="tg-top" href="https://t.me/Potolok_in_ua">Фото в TG</a></div></header>
 
@@ -1398,7 +1398,7 @@ th:nth-child(2),th:nth-child(3),th:nth-child(4),td:nth-child(2),td:nth-child(3),
 <div class="planner-layout">
 <aside class="panel controls">
 <div class="block"><div class="block-head"><h2>Кімната по точках</h2><span id="plannerRoomLabel" class="tag">A–B–C…</span></div>
-<div class="planner-toolbar"><button class="tool-btn active" onclick="setTemplate('rect',this)">Прямокутна</button><button class="tool-btn" onclick="setTemplate('lshape',this)">Г-подібна</button><button class="tool-btn" onclick="setTemplate('custom',this)">Довільна</button></div>
+<div class="planner-toolbar" id="pxContourModes32" role="group" aria-label="Форма кімнати"><button type="button" data-template="rect" aria-pressed="true" class="tool-btn active" onclick="setTemplate('rect',this)">Прямокутна</button><button type="button" data-template="lshape" aria-pressed="false" class="tool-btn" onclick="setTemplate('lshape',this)">Г-подібна</button><button type="button" data-template="custom" aria-pressed="false" class="tool-btn" onclick="setTemplate('custom',this)">Довільна</button></div>
 <div id="customPointBox" class="custom-points hidden">
   <div class="field"><label>Кількість точок (3–50)</label><input id="customPointCount" type="number" min="3" max="50" value="8"></div>
   <button class="btn blue" type="button" onclick="generateCustomContour()">Створити</button>
@@ -1987,7 +1987,7 @@ async function downloadPDF(){if(!window.jspdf){alert('Бібліотека PDF �
 function templateDefaults(t){if(t==='rect')return[4.5,3.8,4.5,3.8];if(t==='lshape')return[4.5,1.8,1.6,2.0,2.9,3.8];return[3.4,2.2,1.3,1.8,2.1,3.6]}
 function templateDirections(t){if(t==='rect')return[[1,0],[0,1],[-1,0],[0,-1]];if(t==='lshape')return[[1,0],[0,1],[-1,0],[0,1],[-1,0],[0,-1]];return[[1,0],[0,1],[-1,0],[0,1],[-1,0],[0,-1]]}
 function pointName(i){let n=i,s='';do{s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26)-1}while(n>=0);return s}
-function setTemplate(t,btn){roomTemplate=t;document.querySelectorAll('#tab_planner .planner-toolbar:first-of-type .tool-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');segmentLengths=templateDefaults(t);renderSegmentInputs();buildRoomFromSegments(true)}
+function setTemplate(t,btn){roomTemplate=t;document.querySelectorAll('#pxContourModes32 > button[data-template]').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');segmentLengths=templateDefaults(t);renderSegmentInputs();buildRoomFromSegments(true)}
 function pixelLiveBoundaryH(){
   if(!Array.isArray(roomPoints)||roomPoints.length<3||segmentLengths.length!==roomPoints.length)return null;
   const room=(projectRooms||[]).find(r=>String(r.id)===String(activeRoomId));
@@ -2393,6 +2393,7 @@ function roomGeometryStatusHtml196f(r){
 }
 
 function pixelTQRoomCardAmount(room){
+  if(window.pixelDiscount33?.state(room).enabled)return window.__pixelFinanceH12.activeCalc(room).sale;
   const base=minimumOrderApplies()?Math.max(Number(room.calculated)||0,5000):(Number(room.calculated)||0);
   let catalog=0;
   try{
@@ -2426,7 +2427,7 @@ function pixelRoomCardCatalogText04(room){
   try{
     const x=window.pixelDualPricing795?.compute?.(room);
     if(!x||x.cfg?.mode!=='catalog'||!x.fin||!Number.isFinite(x.catalog))return prefix+label+' · розрахунок недоступний';
-    const amount=x.catalog.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2})+' грн';
+    const amount=(x.catalog-(window.pixelDiscount33?.fromDual(room,x).discount||0)).toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2})+' грн';
     return prefix+amount+' · '+label+(x.ready?'':' · попередньо, не підтверджено');
   }catch(e){return prefix+label+' · розрахунок недоступний'}
 }
@@ -2436,8 +2437,8 @@ function pixelRefreshCatalogRoomCards04(){
   const cards=list.querySelectorAll('[data-px-card-room04]');
   for(const span of cards){
     const r=projectRooms.find(item=>encodeURIComponent(String(item.id))===span.dataset.pxCardRoom04);
-    if(!pixelRoomCardIsCatalog04(r)&&!window.pixelComplexity12?.state(r)?.enabled)continue;
-    const text=pixelRoomCardIsCatalog04(r)?pixelRoomCardCatalogText04(r):pixelRoomCardComplexity12(r);if(span.textContent!==text)span.textContent=text;
+    if(!pixelRoomCardIsCatalog04(r)&&!window.pixelComplexity12?.state(r)?.enabled&&!window.pixelDiscount33?.state(r).enabled)continue;
+    const text=pixelRoomCardIsCatalog04(r)?pixelRoomCardCatalogText04(r):window.pixelDiscount33?.state(r).enabled?window.pixelDiscount33.cardText(r):pixelRoomCardComplexity12(r);if(span.textContent!==text)span.textContent=text;
   }
 }
 function renderRooms(){
@@ -2471,7 +2472,7 @@ function renderRooms(){
   function run(){
     pending=false;
     const r=projectRooms.find(item=>String(item.id)===String(activeRoomId));
-    if(pixelRoomCardIsCatalog04(r)||window.pixelComplexity12?.state(r)?.enabled)return;
+    if(pixelRoomCardIsCatalog04(r)||window.pixelComplexity12?.state(r)?.enabled||window.pixelDiscount33?.state(r).enabled)return;
     const finance=document.querySelector('#plannerRoomFinance4350 [data-room-total4350]');
     const active=document.querySelector('#roomList .room-card.active > div:first-child > span');
     if(!finance||!active)return;
@@ -2704,7 +2705,7 @@ function plannerScale(){const m=polygonMetrics();const screen=screenPolygonPerim
 function screenPolygonPerimeter(){let p=0;for(let i=0;i<roomPoints.length;i++){const a=roomPoints[i],b=roomPoints[(i+1)%roomPoints.length];p+=Math.hypot(b[0]-a[0],b[1]-a[1])}return p}
 function setTemplate(t,btn){
   roomTemplate=t;
-  document.querySelectorAll('#tab_planner .planner-toolbar:first-of-type .tool-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('#pxContourModes32 > button[data-template]').forEach(b=>b.classList.remove('active'));
   if(btn)btn.classList.add('active');
   customPointBox.classList.toggle('hidden',t!=='custom');
   if(t==='custom'){customPointCount.value=customPointTotal;generateCustomContour(true);return}
@@ -2747,8 +2748,8 @@ function addContourPoint(){
   customPointTotal=roomPoints.length;
   customPointCount.value=customPointTotal;
   customPointBox.classList.remove('hidden');
-  document.querySelectorAll('#tab_planner .planner-toolbar:first-of-type .tool-btn').forEach(b=>b.classList.remove('active'));
-  const customBtn=[...document.querySelectorAll('#tab_planner .planner-toolbar:first-of-type .tool-btn')].find(b=>b.textContent.includes('Довільна'));
+  document.querySelectorAll('#pxContourModes32 > button[data-template]').forEach(b=>b.classList.remove('active'));
+  const customBtn=[...document.querySelectorAll('#pxContourModes32 > button[data-template]')].find(b=>b.textContent.includes('Довільна'));
   if(customBtn)customBtn.classList.add('active');
   renderSegmentInputs();renderPlanner();autosave();
   alert('Точку додано на стіну '+pointName(wallIndex)+'-'+pointName(wallIndex+1)+'. Контур переведено в режим «Довільна», форма збережена.');
@@ -4208,8 +4209,8 @@ loadMarkupFromRoom();drawMarkupCanvas();renderHistory();
 (() => {
   'use strict';
 
-  document.title='PIXEL MASTER 7.9.14.30';
-  document.querySelectorAll('.hero-badge').forEach(el=>el.textContent='✨ PIXEL MASTER 7.9.14.30');
+  document.title='PIXEL MASTER 7.9.14.33';
+  document.querySelectorAll('.hero-badge').forEach(el=>el.textContent='✨ PIXEL MASTER 7.9.14.33');
 
   const style=document.createElement('style');
   style.textContent=`
@@ -16685,13 +16686,13 @@ window.__pixelQA33Bindings={inspect(){const r=room();return {room:r?.name,live:l
   const mark=()=>{
     document.querySelectorAll('body *').forEach(el=>{
       if(el.children.length||!el.textContent)return;
-      if(/^PIXEL V19\.6\s*[–-]\s*RC2$/i.test(el.textContent.trim()))el.textContent='PIXEL MASTER 7.9.14.30';
+      if(/^PIXEL V19\.6\s*[–-]\s*RC2$/i.test(el.textContent.trim()))el.textContent='PIXEL MASTER 7.9.14.33';
     });
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();
 })();
 </script>
-<script>document.title="PIXEL MASTER 7.9.14.30";</script>
+<script>document.title="PIXEL MASTER 7.9.14.33";</script>
 
 
 
@@ -25339,7 +25340,7 @@ window.__pixel4390AntiFreeze=true;
 const VERSION4390='43.93';
 function mark4390(){
   document.documentElement.dataset.pixelVersion=VERSION4390;
-  const wanted='PIXEL MASTER 7.9.14.30';
+  const wanted='PIXEL MASTER 7.9.14.33';
   if(document.title!==wanted)document.title=wanted;
 }
 function install4390(){
@@ -27342,7 +27343,7 @@ function pixelTQCatalogEstimateRows(room){
     }).filter(x=>x.qty>0&&x.sum>0);
   }catch(_){return []}
 }
-function ceilingRows4402(room){
+function grossCeilingRows33(room){
  const p=window.pixelClientModeExport791411?.get(room);
  if(p?.mode==='catalog'){
   if(!p.available)return [];
@@ -27359,6 +27360,11 @@ function ceilingRows4402(room){
  if(delta>0)result.push({id:'minimum-order-08',name:'Доплата до мінімального замовлення',qty:1,unit:'послуга',price:delta,sum:delta});
  const complexity=classicComplexity12(room);if(complexity?.extra>0)result.push(window.pixelComplexity12.row(complexity));
  return result
+}
+function ceilingRows4402(room){
+ const rows=grossCeilingRows33(room),d=discountExport33(room);
+ if(d.discount>0)rows.push({id:'client-discount-33',name:'Індивідуальна знижка',qty:1,unit:'',price:-d.discount,sum:-d.discount});
+ return rows;
 }
 function finishing4402(room){const items=Array.isArray(room?.finishingWorks?.items)?room.finishingWorks.items:[];return items.filter(item=>item&&item.enabled!==false&&(clean4402(item.name||item.title)||num4402(item.quantity)||num4402(item.price)))}
 function additional4402(room){
@@ -27378,12 +27384,14 @@ function materials4402(object){
 }
 function lineSum4402(item,qtyKey='quantity'){const explicit=num4402(item?.sum);if(explicit)return explicit;return num4402(item?.[qtyKey])*num4402(item?.price)}
 function classicComplexity12(room){const base=typeof window.__pixelCeilingOnceH9==='function'?window.__pixelCeilingOnceH9(room):(num4402(room?.calculated)||num4402(room?.total));const ceiling=Math.round((base+pixelTQCatalogEstimateRows(room).reduce((s,row)=>s+row.sum,0))*100)/100;return window.pixelComplexity12?.amount(room,ceiling+additionalTotal4402(room));}
-function ceiling4402(room){
+function grossCeiling4402(room){
   const p=window.pixelClientModeExport791411?.get(room);
   if(p?.mode==='catalog')return p.available?p.ceiling:0;
   const base=typeof window.__pixelCeilingOnceH9==='function'?window.__pixelCeilingOnceH9(room):(num4402(room?.calculated)||num4402(room?.total));
   return Math.round((base+pixelTQCatalogEstimateRows(room).reduce((sum,row)=>sum+row.sum,0)+(classicComplexity12(room)?.extra||0))*100)/100;
 }
+function discountExport33(room){const base=grossCeiling4402(room),extra=additionalTotal4402(room);return window.pixelDiscount33?.apply(room,base+extra,base)||{discount:0};}
+function ceiling4402(room){const base=grossCeiling4402(room);return Math.round((base-discountExport33(room).discount)*100)/100;}
 function finishingTotal4402(room){return finishing4402(room).reduce((s,item)=>s+num4402(item?.quantity)*num4402(item?.price),0)}
 function additionalTotal4402(room){return additional4402(room).reduce((s,item)=>s+num4402(item?.quantity)*num4402(item?.price),0)}
 function materialsTotal4402(object){return materials4402(object).reduce((s,item)=>s+num4402(item?.quantity)*num4402(item?.price),0)}
@@ -27538,7 +27546,7 @@ function exportItems4473(items,mode){
     const q=mode==='ceiling'?num4402(item?.qty):num4402(item?.quantity);
     const price=num4402(item?.price);
     const sum=mode==='ceiling'?lineSum4402(item,'qty'):q*price;
-    return q>0 && price>0 && sum>0;
+    return q>0 && ((mode==='ceiling'&&item?.id==='client-discount-33'&&price<0&&sum<0)||(price>0&&sum>0));
   });
 }
 
@@ -33585,7 +33593,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script id="pixel4486BuildBadgeScript">
 (function(){
   'use strict';
-  const FIXED_BUILD='PIXEL MASTER 7.9.14.30';
+  const FIXED_BUILD='PIXEL MASTER 7.9.14.33';
   function lockBadge(el){
     if(!el || el.__h126azBuildLocked) return;
     el.textContent=FIXED_BUILD;
@@ -37366,7 +37374,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(snap){const show=()=>{if(token===generation&&document.getElementById('freeDrawModal4405')?.classList.contains('open'))display(snap)};setTimeout(show,110);setTimeout(show,320)}
    return result;
  };
- function mark(){const el=document.getElementById('pixelTest17Mark');if(el)el.textContent='PIXEL MASTER 7.9.14.30';document.title='PIXEL MASTER 7.9.14.30';}
+ function mark(){const el=document.getElementById('pixelTest17Mark');if(el)el.textContent='PIXEL MASTER 7.9.14.33';document.title='PIXEL MASTER 7.9.14.33';}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark,{once:true});else mark();
  window.addEventListener('pageshow',mark);
 })();
@@ -40403,7 +40411,7 @@ function financeCalcH12(r){
   billable=round2H12(billable);const balance=round2H12(Math.max(0,billable-paid)),over=round2H12(Math.max(0,paid-billable));
   return{f,sale,mat,materials,work,paid,billable,balance,over,canCalc};
 }
-function activeFinanceCalc05(r){
+function activeFinanceGross33(r){
  const c=financeCalcH12(r),catalogMode=r?.productionDraft4408?.dualPricing795?.mode==='catalog';
  const p=catalogMode?window.pixelClientModeExport791411?.get(r):null;
  const complexity=catalogMode?p?.complexity:window.pixelComplexity12?.amount(r,c.sale);
@@ -40414,6 +40422,14 @@ function activeFinanceCalc05(r){
  else if(f.workStatus==='partial'){const partial=Math.min(Math.max(0,f.partialWork),Math.max(0,work));billable=partial+(f.materialsWithClient&&c.mat.complete?c.materials:0);canCalc=!f.materialsWithClient||c.mat.complete;}
  billable=round2H12(billable);return {...c,complexity,sale,work,billable,canCalc,balance:round2H12(Math.max(0,billable-c.paid)),over:round2H12(Math.max(0,c.paid-billable)),preliminary:catalogMode&&!p.ready};
 }
+function activeFinanceCalc05(r){
+ const c=activeFinanceGross33(r);if(c.unavailable)return c;
+ const d=window.pixelDiscount33?.fromFinance(r,c);if(!d||!d.discount)return {...c,discount33:d};
+ const sale=d.net,work=round2H12(sale-c.materials),f=c.f;let billable=sale,canCalc=c.canCalc;
+ if(f.workStatus==='not_done')billable=f.materialsWithClient&&c.mat.complete?c.materials:0;
+ else if(f.workStatus==='partial')billable=Math.min(Math.max(0,f.partialWork),Math.max(0,work))+(f.materialsWithClient&&c.mat.complete?c.materials:0);
+ billable=round2H12(billable);return {...c,discount33:d,sale,work,billable,canCalc,balance:round2H12(Math.max(0,billable-c.paid)),over:round2H12(Math.max(0,c.paid-billable))};
+}
 function materialTextH12(mat){if(mat.usd>0&&!(mat.rate>0))return `${M(mat.uah)} + $${mat.usd.toFixed(2)}`;return M(mat.total)}
 function workTextH12(c){return c.mat.complete?M(c.work):'—'}
 function statusLabelH12(v){return v==='not_done'?'Не виконано':v==='partial'?'Частково':'Виконано'}
@@ -40423,7 +40439,7 @@ function billableNoteH12(c){
   if(c.f.workStatus==='not_done')return c.f.materialsWithClient?'Роботу не виконано: враховані тільки матеріали, що залишені клієнту.':'Роботу не виконано, матеріали клієнту не залишені.';
   return c.f.materialsWithClient?'Частково: матеріали клієнта + вручну вказана виконана частина роботи.':'Частково: врахована тільки вручну вказана виконана частина роботи.';
 }
-window.__pixelFinanceH12={calc:financeCalcH12,activeCalc:activeFinanceCalc05,render:renderAllH12,statusLabel:statusLabelH12};
+window.__pixelFinanceH12={calc:financeCalcH12,activeCalc:activeFinanceCalc05,grossCalc:activeFinanceGross33,render:renderAllH12,statusLabel:statusLabelH12};
 window.__pixelTest19ManualFinanceAudit=function(roomId){const r=roomsH12().find(x=>String(x.id)===String(roomId??activeIdH12()));if(!r)return null;const c=financeCalcH12(r);return {roomId:r.id,manualProcurement:c.mat.orderOnlyManual||0,totalProcurement:c.materials,source:'productionDraft4408.test17Order.manual',mode:'read-only'};};
 function cardHtmlH12(r){
   const c=activeFinanceCalc05(r),f=c.f,partial=f.workStatus==='partial';
@@ -40437,6 +40453,7 @@ function cardHtmlH12(r){
     <div class="h12-stat balance"><span>${c.over>0?'Переплата':'Залишок до сплати'}</span><b>${c.unavailable?'—':M(c.over>0?c.over:c.balance)}</b></div>
   </div>
   ${c.complexity&&!c.unavailable?window.pixelComplexity12.controls(r,c.complexity):''}
+   ${!c.unavailable?window.pixelDiscount33?.controls(r,c)||'':''}
   <div class="h12-grid">
     <label><span>Аванс, грн</span><input type="text" inputmode="none" readonly value="${f.advance||''}" placeholder="0" onclick="event.preventDefault();event.stopPropagation();openFinanceAmountEditorH12('advance',this.value)"></label>
     <label><span>Передоплата, грн</span><input type="text" inputmode="none" readonly value="${f.prepayment||''}" placeholder="0" onclick="event.preventDefault();event.stopPropagation();openFinanceAmountEditorH12('prepayment',this.value)"></label>
@@ -40485,7 +40502,7 @@ window.setCeilingFinanceH12=function(key,value){const r=activeRoomH12(),f=ensure
   else if(key==='prepaymentNote')f.prepaymentNote=String(value||'');else return;
   f.updatedAt=new Date().toISOString();saveH12();
 };
-window.resetCeilingFinanceH12=function(){const r=activeRoomH12();if(!r)return;if(!confirm('Скинути аванс, передоплату та статус розрахунку цієї кімнати?'))return;r.ceilingFinanceH12={advance:0,prepayment:0,prepaymentNote:'',workStatus:'done',partialWork:0,materialsWithClient:false};saveH12()};
+window.resetCeilingFinanceH12=function(){const r=activeRoomH12();if(!r)return;if(!confirm('Скинути знижку, аванс, передоплату та статус розрахунку цієї кімнати?'))return;r.ceilingFinanceH12={advance:0,prepayment:0,prepaymentNote:'',workStatus:'done',partialWork:0,materialsWithClient:false};saveH12()};
 
 /* Keep finance state when legacy captureCurrentRoom rebuilds the room object. */
 const captureBaseH12=window.captureCurrentRoom;
@@ -43992,7 +44009,7 @@ window.__pixelQA25Checks={geometry,quantities,materials,orders};
 <script id="pixel-qa22-permanent-diagnostics">
 (()=>{'use strict';
 if(window.__PIXEL_QA22__)return;
-const diagnosticBuild=()=>document.getElementById('pixelTest17Mark')?.textContent?.trim()||'PIXEL MASTER 7.9.14.30';
+const diagnosticBuild=()=>document.getElementById('pixelTest17Mark')?.textContent?.trim()||'PIXEL MASTER 7.9.14.33';
 const events=[],results=[];let panel,badge,scheduled=0,scanning=false,previous=new Map(),lastRun=0;
 const add=(type,message)=>{const entry={at:new Date().toISOString(),type,message:String(message).slice(0,700)};events.push(entry);if(events.length>200)events.shift();};
 window.addEventListener('error',e=>{add('JS_ERROR',(e.message||'Unknown error')+' '+(e.filename||'')+':'+(e.lineno||''));schedule();});
@@ -44419,7 +44436,7 @@ function wrapSave(){const old=window.saveProductionOrder4408;if(typeof old!=='fu
     return null;
   }
   if(arguments[0]!==true){let msg=el('pixelTest20SaveNotice');if(!msg){msg=document.createElement('div');msg.id='pixelTest20SaveNotice';msg.setAttribute('role','status');msg.style.cssText='position:fixed;left:12px;right:12px;top:70px;z-index:2147483646;margin:auto;max-width:600px;padding:15px;border:2px solid #16a34a;border-radius:12px;background:#f0fdf4;color:#166534;font:900 13px system-ui;box-shadow:0 12px 30px #0003';document.body.appendChild(msg)}if(msg){msg.textContent='✅ Замовлення '+String(result.number||'')+' збережено · '+String(result.roomName||'кімната')+' · '+new Date().toLocaleTimeString('uk-UA');msg.onclick=()=>msg.remove();setTimeout(()=>msg?.remove(),5000)}}return result}return null};fn.__t17=true;window.saveProductionOrder4408=fn}
-function boot(){if(!el('pixelTest17Mark')){const mark=document.createElement('div');mark.id='pixelTest17Mark';mark.textContent='PIXEL MASTER 7.9.14.30';document.body.insertBefore(mark,document.body.firstChild)}else{el('pixelTest17Mark').textContent='PIXEL MASTER 7.9.14.30'}wrapSave();install()}
+function boot(){if(!el('pixelTest17Mark')){const mark=document.createElement('div');mark.id='pixelTest17Mark';mark.textContent='PIXEL MASTER 7.9.14.33';document.body.insertBefore(mark,document.body.firstChild)}else{el('pixelTest17Mark').textContent='PIXEL MASTER 7.9.14.33'}wrapSave();install()}
 const open=window.openProductionFromPlanner4408;if(typeof open==='function')window.openProductionFromPlanner4408=function(){const ret=open.apply(this,arguments);setTimeout(boot,50);return ret};
 document.addEventListener('pixelCatalogBindingChanged',()=>{if(el('pixelTest17Order')){render();updatePlanLegend()}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
@@ -44553,7 +44570,7 @@ window.toggleMaterialSourceH126W=function(button,event){
  return false;
 };
 window.pixelTest21FinanceAudit=roomId=>{const room=rooms().find(r=>String(r.id)===String(roomId||active()));return room?breakdown(room):null};
-function mark(){const el=document.getElementById('pixelTest17Mark');if(el)el.textContent='PIXEL MASTER 7.9.14.30';document.title='PIXEL MASTER 7.9.14.30'}
+function mark(){const el=document.getElementById('pixelTest17Mark');if(el)el.textContent='PIXEL MASTER 7.9.14.33';document.title='PIXEL MASTER 7.9.14.33'}
 mark();document.addEventListener('DOMContentLoaded',mark,{once:true});window.addEventListener('pageshow',mark);
 })();
 </script>
@@ -44786,7 +44803,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <script id="pixelTest33NewWayWallAuto">
 (function(){'use strict';
-const KEY='pixel_catalog_room_bindings_v1',VERSION='PIXEL MASTER 7.9.14.30';
+const KEY='pixel_catalog_room_bindings_v1',VERSION='PIXEL MASTER 7.9.14.33';
 const CORE=new Set(['baseH','baseP','shadow','floating','cornice','corniceLed']);
 const INSERTS=new Set(['insertWhite','insertBlack']);
 const round=n=>Math.round((n+Number.EPSILON)*100)/100;
@@ -45285,7 +45302,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){'use strict';
 /* TEST33 7.9: only write existing purchase selectors, or the TEST33 wall stock mode.
    Never alter client tariffs, plan geometry, older orders, or original QA35 engines. */
-const V='PIXEL MASTER 7.9.14.30';
+const V='PIXEL MASTER 7.9.14.33';
 const KEY='pixel_catalog_room_bindings_v1';
 const R=x=>Math.round((Number(x)||0)*100)/100;
 const $=id=>document.getElementById(id);
@@ -45877,7 +45894,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <script id="pixelDual795Script">
 (function(){'use strict';
-const BUILD='PIXEL MASTER 7.9.14.30';
+const BUILD='PIXEL MASTER 7.9.14.33';
 const R=n=>Math.round((Number(n)||0)*100)/100;
 const N=v=>{const n=Number(String(v??'').replace(',','.'));return Number.isFinite(n)&&n>=0?n:0};
 const M=n=>R(n).toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2})+' грн';
@@ -46061,7 +46078,7 @@ function compute(r){
  const applied=cfg.mode==='catalog'&&!ready?base:proposed;
  return {r,fin,cfg,complexity,classic:base,materials,tl,corners,tlSale:sale.fixed,catalogMaterialsSubtotal:sale.otherSale,workMarkup,independent,catalog,proposed,applied,issues,accepted,ready,snapshot:snap,optional:[...optional,...automatic],automatic,works};
 }
-function all(){const data=rooms().map(compute);return {data,grand:R(data.reduce((s,x)=>s+x.proposed,0)),classic:R(data.reduce((s,x)=>s+x.classic,0)),pending:data.filter(x=>x.cfg.mode==='catalog'&&!x.ready).length}}
+function all(){const data=rooms().map(r=>{const x=compute(r),d=window.pixelDiscount33?.fromDual(r,x);return d?.discount?{...x,proposed:d.net,discount33:d}:x});return {data,grand:R(data.reduce((s,x)=>s+x.proposed,0)),classic:R(data.reduce((s,x)=>s+x.classic,0)),pending:data.filter(x=>x.cfg.mode==='catalog'&&!x.ready).length}}
 function save(room,patch){room.productionDraft4408=room.productionDraft4408||{};room.productionDraft4408.dualPricing795={...state(room),...patch,updatedAt:new Date().toISOString()};try{if(typeof autosave==='function')autosave()}catch(e){console.warn('7.9.5 autosave',e)}}
 function toast(text,error=false){let n=$('pixel795Toast');if(!n){n=document.createElement('div');n.id='pixel795Toast';n.setAttribute('role','status');n.innerHTML='<span></span><button type="button" aria-label="Закрити" onclick="this.parentElement.remove()">×</button>';document.body.appendChild(n)}n.dataset.error=error?'1':'0';n.querySelector('span').textContent=text;}
 window.pixelConfirm795={show:toast};
@@ -46117,7 +46134,7 @@ function modeHtml(x){const r=x.r,c=x.cfg;const warn=x.issues.length?'<div class=
  '<button type="button" data-pd795-action="save">Зберегти режим та коефіцієнт кімнати</button>'+
  (c.mode==='catalog'?'<button type="button" data-pd795-action="confirm" '+(x.issues.length?'disabled style="opacity:.55"':'')+'>✓ Підтвердити повноту матеріалів для каталогу</button>':'')+
  (x.draftPending?'<div class="pd795-error">⚠️ Режим або коефіцієнт змінено, але ще НЕ ЗБЕРЕЖЕНО. Натисніть кнопку «Зберегти режим та коефіцієнт кімнати».</div>':(x.cfg.mode==='catalog'?(x.ready?'<div class="pd795-ok">✅ Каталожний режим підтверджено для єдиного кошторису: '+M(x.applied)+'</div>':'<div class="pd795-error">⚠️ Каталожний режим збережено. Потрібно підтвердити комплектність закупки; каталожна ціна попередня.</div>'):'<div class="pd795-ok">✅ Збережений класичний режим. Каталожна ціна залишається орієнтиром.</div>'))+
- '<div class="pd795-badge">Перед надсиланням клієнту перевірте склад робіт, обраний режим та підсумкову суму.</div>';
+ (window.pixelDiscount33?.state(r).enabled?'<div class="pd795-choice-note">Ціна вище — до знижки. Знижка та остаточна сума — у фінансах кімнати.</div>':'')+'<div class="pd795-badge">Перед надсиланням клієнту перевірте склад робіт, обраний режим та підсумкову суму.</div>';
 }
 // 7.9.8: The native room-summary renderer replaces its entire innerHTML when
 // the user changes rooms. Place this panel immediately BEFORE the currently
@@ -46159,7 +46176,7 @@ function renderRoom(){
     }
   }
  if(panel.nextElementSibling!==target||panel.parentNode!==target.parentNode)target.before(panel);
- const x=view(r,compute(r)),sig=JSON.stringify([String(r.id),String(r.name||''),rooms().map(room=>[String(room?.id),String(room?.name)]),x.cfg,x.complexity,x.draftPending,x.classic,x.materials,x.issues,x.catalog,x.catalogMaterialsSubtotal,x.tl,x.corners,x.snapshot,x.works.map(w=>[w.key,w.price])]);
+ const x=view(r,compute(r)),sig=JSON.stringify([window.pixelDiscount33?.state(r),String(r.id),String(r.name||''),rooms().map(room=>[String(room?.id),String(room?.name)]),x.cfg,x.complexity,x.draftPending,x.classic,x.materials,x.issues,x.catalog,x.catalogMaterialsSubtotal,x.tl,x.corners,x.snapshot,x.works.map(w=>[w.key,w.price])]);
  if(panel.dataset.renderSig!==sig){panel.innerHTML=modeHtml(x);panel.dataset.renderSig=sig}
 }
 function renderObject(){const box=$('objectCenterPanel4325');if(!box)return;const title=box.querySelector(':scope > .object-center-head4325 h4')?.textContent?.trim();let p=$('pixelDual795Object');if(title!=='Весь об’єкт'){p?.remove();return}
@@ -46896,7 +46913,7 @@ function selectedWarnings29(m){
 function supplierNote30(m){return m.rows.some(a=>/^Полотно(?:\s|·|$)/iu.test(a.name))?'Перед виготовленням звірити розміри, маркування полотна та комплектацію.':'Перед відвантаженням звірити модель, колір та кількість вибраних позицій.';}
 function photoCaption29(m){const c=m.room?.filmColorRC35||m.room?.productionDraft4408?.filmColorRC35;return 'Фото кольору полотна із каталогу'+(c?.text?' · '+String(c.text).trim():'');}
 function orderPhotoHTML27(m){const photo=orderFilmPhoto27(m);return photo?`<figure class="px-order-photo27"><figcaption>${esc(photoCaption29(m))}</figcaption><img src="${esc(photo)}" alt="Фото зразка кольору полотна" style="display:block;max-width:100%;max-height:540px;width:auto;height:auto;object-fit:contain;margin:0 auto"></figure>`:'';}
-function orderScope27(m){return m.partial27?'ВИБІРКОВЕ ЗАМОВЛЕННЯ · замовляти тільки зазначені нижче позиції. Креслення — довідково. Інші матеріали не замовляти.':'ПОВНЕ ЗАМОВЛЕННЯ · усі позиції комплектації.';}
+function orderScope27(m){const base=m.partial27?'ВИБІРКОВЕ ЗАМОВЛЕННЯ · замовляти тільки зазначені нижче позиції. Креслення — довідково. Інші матеріали не замовляти.':'ПОВНЕ ЗАМОВЛЕННЯ · усі позиції комплектації.';const f=m.room?.planner?.flex31;return base+(f?.enabled&&f.diagonal==null?' Увага: гнучкий контур орієнтовний. Перед розкроєм потрібна виміряна діагональ A–C.':'');}
 function orderScopeHTML27(m){return `<p style="font-weight:800;color:#17458d">${esc(orderScope27(m))}</p>`;}
 function orderHTML(models,svgStrings,technical){
  const cards=models.map((m,i)=>`<article><h2>${esc(m.name)}</h2><p>${esc(m.address||'Без адреси')} · ${m.mode==='catalog'?'Каталог':'Класичний'}</p>${orderScopeHTML27(m)}${technicalFigure07(technical[i],m.partial27)}<p><b>${fmt(m.area)} м² · ${fmt(m.perimeter)} м · ${m.points.length} кутів</b></p>${orderPhotoHTML27(m)}${m.partial27?selectedChecks29(m,technical[i]):technicalTables07(technical[i])}<h3>${m.partial27?'ЗАМОВИТИ ТІЛЬКИ ЦІ ПОЗИЦІЇ':'Комплектація без цін'}</h3>${m.rows.map(a=>`<div class="item"><b>${esc(a.name)} — ${fmt(a.qty)} ${esc(a.unit)}</b>${a.sku?`<small>Артикул: ${esc(a.sku)}</small>`:''}${a.detail?`<small>${esc(a.detail)}</small>`:''}</div>`).join('')||'<p>Позицій немає</p>'}${!m.partial27&&m.note?`<p>Примітка: ${esc(m.note)}</p>`:''}${m.partial27?`<p style="color:#9a3412;font-size:14px;break-inside:avoid">${esc(supplierNote30(m))}</p>`:selectedWarnings29(m).length?`<aside><b>Потребує звірки:</b>${selectedWarnings29(m).map(w=>`<div>• ${esc(w)}</div>`).join('')}</aside>`:''}</article>`).join('');
@@ -46985,11 +47002,117 @@ for(const name of ['savePlannerRoom','applyFingerDrawing4405','restoreRoom']){co
 </script>
 
 <script id="pixelProductionClean25">
-(()=>{const v="PIXEL MASTER 7.9.14.30";const mark=()=>{if(document.title!==v)document.title=v;const b=document.getElementById("pixelTest17Mark");if(b&&b.textContent!==v)b.textContent=v;};mark();window.addEventListener("pageshow",mark);const t=document.querySelector("title");if(t)new MutationObserver(mark).observe(t,{childList:true,characterData:true,subtree:true});})();
+(()=>{const v="PIXEL MASTER 7.9.14.33";const mark=()=>{if(document.title!==v)document.title=v;const b=document.getElementById("pixelTest17Mark");if(b&&b.textContent!==v)b.textContent=v;};mark();window.addEventListener("pageshow",mark);const t=document.querySelector("title");if(t)new MutationObserver(mark).observe(t,{childList:true,characterData:true,subtree:true});})();
 </script>
 
 <style id="pixelMasterPublicBanner">
 body #pixelTest17Mark[role="status"]{font-size:0!important;line-height:0!important;padding:8px 8px 7px!important;}
 body #pixelTest17Mark[role="status"]::before{content:"PIXEL MASTER";display:block;font:900 23px/1.2 Arial,sans-serif;letter-spacing:.045em;color:#fff;}
-body #pixelTest17Mark[role="status"]::after{content:"7.9.14.30";display:block;font:500 11px/1.35 Arial,sans-serif;letter-spacing:.02em;color:#dbeafe;margin-top:2px;}
+body #pixelTest17Mark[role="status"]::after{content:"7.9.14.33";display:block;font:500 11px/1.35 Arial,sans-serif;letter-spacing:.02em;color:#dbeafe;margin-top:2px;}
 </style>
+
+<style>#pxFlex31{display:grid;gap:9px;margin:10px 0;padding:12px;background:#eff6ff;border:1px solid #93c5fd;border-radius:12px}#pxFlex31[hidden],#pxFlexDiagRow31[hidden]{display:none!important}#pxFlexNote31{font-size:13px;color:#17458d}#pxFlexDiagRow31{display:grid;gap:6px}</style>
+<script id="pixelFlexible31">
+(()=>{'use strict';
+const $=id=>document.getElementById(id), N=v=>Number(String(v??'').replace(',','.')), C=v=>JSON.parse(JSON.stringify(v));
+const room=()=>projectRooms.find(r=>String(r.id)===String(activeRoomId));
+const lengths=()=>segmentLengths.map(N), sig=a=>JSON.stringify(a.map(N));
+const sum=a=>a.reduce((s,x)=>s+x,0), dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function quad(l,diagonal){
+ if(l.length!==4||l.some(x=>!Number.isFinite(x)||x<=0)||2*Math.max(...l)>=sum(l))return null;
+ const [a,b,c,d]=l,lo=Math.max(Math.abs(a-b),Math.abs(c-d)),hi=Math.min(a+b,c+d);
+ const q=diagonal==null?Math.max(lo+(hi-lo)*.0001,Math.min(hi-(hi-lo)*.0001,Math.hypot(a,b))):N(diagonal);
+ if(!(q>lo&&q<hi))return null;
+ const x=(a*a+q*q-b*b)/(2*q),y=Math.sqrt(Math.max(0,a*a-x*x)),u=(d*d+q*q-c*c)/(2*q),v=Math.sqrt(Math.max(0,d*d-u*u));
+ if(!(y>0&&v>0))return null;
+ const pts=[[0,0],[x,-y],[q,0],[u,v]];
+ // rotate so A–B is horizontal, preserve clockwise screen orientation
+ const cos=x/a,sin=-y/a;const out=pts.map(([X,Y])=>[X*cos+Y*sin,-X*sin+Y*cos]);
+ const cross=(A,B,D)=>(B[0]-A[0])*(D[1]-A[1])-(B[1]-A[1])*(D[0]-A[0]);
+ if(!out.every((p,i)=>cross(p,out[(i+1)%4],out[(i+2)%4])>1e-8))return null;
+ if(out.some((p,i)=>Math.abs(dist(p,out[(i+1)%4])-l[i])>1e-7))return null;
+ return {points:out,area:q*(y+v)/2,perimeter:sum(l),diagonal:q,approx:diagonal==null,valid:true,closeError:0};
+}
+const flexible=r=>r?.planner?.flex31?.enabled===true;
+const measured=r=>r?.planner?.measured31===true;
+const blank=r=>r?.planner?.pendingStart31===true&&roomTemplate==='rect'&&sig(lengths())===sig(templateDefaults('rect'))&&!(N($('preArea56')?.value)>0)&&!(N($('prePerimeter56')?.value)>0);
+function pre(r,m){if(!r)return;r.planner=r.planner||{};r.planner.measured31=true;delete r.planner.pendingStart31;r.preliminary={...(r.preliminary||{}),startShapeSourceH123:'plan',startShapeH122:'rect',startShapeExplicitH126F:true,h126gNeedsPlanSync:false};if(m){r.preliminary.area=m.valid?+m.area.toFixed(2):0;r.preliminary.perimeter=+m.perimeter.toFixed(2);r.preliminary.planDraftH123={source:'plan',points:C(roomPoints),segments:C(segmentLengths),area:r.preliminary.area,perimeter:r.preliminary.perimeter,corners:roomPoints.length};}}
+function put(id,v){const e=$(id);if(e)e.value=String(v)}
+function stamp(r,m){if(!r||!m)return;pre(r,m);const a=m.valid?+m.area.toFixed(2):0,p=+m.perimeter.toFixed(2);r.area=a;r.perimeter=p;r.metrics={...(r.metrics||{}),area:a,perimeter:p};r.planner.points=C(roomPoints);r.planner.segments=C(segmentLengths);r.planner.template=roomTemplate;r.planner.measurementPending31=!m.valid;put('area',a);put('perimeter',p);put('preArea56',a);put('prePerimeter56',p);}
+function currentFlex(){const r=room();if(!flexible(r)||roomTemplate!=='rect'||lengths().length!==4)return null;const f=r.planner.flex31;return quad(lengths(),f.signature===sig(lengths())?f.diagonal:null);}
+const baseMetric=window.polygonMetrics;window.polygonMetrics=function(){const r=room();if(blank(r))return {area:0,perimeter:0,approx:true,valid:false,closeError:0};if(flexible(r)&&roomTemplate==='rect'&&lengths().length===4){return currentFlex()||{area:0,perimeter:sum(lengths()),valid:false,approx:true,closeError:Infinity};}return baseMetric.apply(this,arguments);};
+function fit(pts){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y,k=Math.min(560/w,400/h);return pts.map(p=>[120+(560-w*k)/2+(p[0]-x)*k,90+(400-h*k)/2+(p[1]-y)*k]);}
+function bbox(pts){const x=pts.map(p=>p[0]),y=pts.map(p=>p[1]);return [Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)];}
+function fitFlexible(move){const m=currentFlex();if(!m)return false;const next=fit(m.points);if(move&&roomPoints.length===4){const a=bbox(roomPoints),b=bbox(next);if(a[2]>a[0]&&a[3]>a[1]){const map=(o,k,lo,hi,nlo,nhi)=>{if(Number.isFinite(o[k]))o[k]=nlo+(o[k]-lo)/(hi-lo)*(nhi-nlo)};for(const o of plannerObjects||[]){map(o,'x',a[0],a[2],b[0],b[2]);map(o,'y',a[1],a[3],b[1],b[3]);}}}roomPoints=next;roomPoints._real=m.points;return true;}
+function notice(){const e=$('closureStatus');if(!e)return;let host=$('pxFlex31');if(!host){host=document.createElement('div');host.id='pxFlex31';e.insertAdjacentElement('afterend',host);}const r=room(),m=window.polygonMetrics(),on=flexible(r)&&roomTemplate==='rect'&&lengths().length===4,can=roomTemplate==='rect'&&lengths().length===4&&!m.valid;
+ if(blank(r)){host.hidden=true;e.className='planner-hint';e.textContent='Введіть фактичні довжини стін. Стартовий шаблон не є заміром.';return;}host.hidden=!(on||can);if(!on&&!can)return;
+ if(!host.firstChild){host.innerHTML='<button type="button" id="pxFlexToggle31" class="btn blue btn-full"></button><div id="pxFlexNote31"></div><div id="pxFlexDiagRow31"><label for="pxFlexDiag31">Діагональ A–C, м (необов’язково для кошторису)</label><input id="pxFlexDiag31" type="number" min="0.01" step="0.01" inputmode="decimal"><button type="button" id="pxFlexApply31" class="btn outline">Застосувати діагональ</button></div>'; $('pxFlexToggle31').onclick=toggle;$('pxFlexApply31').onclick=applyDiag;}
+ $('pxFlexToggle31').textContent=on?'🔒 Повернути обмеження кутів 90°':'🔓 Зняти обмеження кутів 90°';$('pxFlexDiagRow31').hidden=!on;const f=r?.planner?.flex31;if(document.activeElement!==$('pxFlexDiag31'))$('pxFlexDiag31').value=f?.signature===sig(lengths())&&f.diagonal!=null?f.diagonal:'';
+ $('pxFlexNote31').textContent=on?(m.valid?(m.approx?'Контур замкнений зі збереженням усіх стін. Площа орієнтовна. Перед розкроєм звірте виміряну діагональ.':'Контур побудовано за довжинами стін та діагоналлю A–C.'):'Ці розміри не утворюють допустимий опуклий контур. Перевірте заміри.'):'Довжини стін не змінюються. Кути підбираються для замикання контуру.';
+ if(on){e.className='planner-hint '+(m.valid?'closure-ok':'closure-bad');e.textContent=m.valid?(m.approx?'✅ Гнучкий контур замкнений · площа орієнтовна':'✅ Гнучкий контур замкнений за діагоналлю'):'⚠️ Гнучкий контур не побудовано';}
+}
+let busy=false;function refresh(save=true){const r=room();if(!r||busy)return;busy=true;try{const m=window.polygonMetrics();stamp(r,m);window.renderPlanner();stamp(room(),m);if(save){window.recalc();window.syncActiveRoomFromUI(false);window.renderRooms();window.autosave();}window.pixelRefreshUpperMiniRoomInfo196e?.();notice();}finally{busy=false}}
+function toggle(){const r=room();if(!r)return;if(flexible(r)){r.planner.flex31={enabled:false};window.buildRoomFromSegments(false);}else{if(!quad(lengths(),null))return alert('Перевірте довжини стін: гнучкий контур не може бути побудований.');pre(r);r.planner.flex31={enabled:true,signature:sig(lengths()),diagonal:null};fitFlexible(true);}refresh();}
+function applyDiag(){const r=room();if(!flexible(r))return;const val=$('pxFlexDiag31').value.trim(),d=val===''?null:N(val);if(!quad(lengths(),d))return alert('Діагональ не узгоджується з довжинами стін. Перевірте замір.');r.planner.flex31={enabled:true,signature:sig(lengths()),diagonal:d};fitFlexible(true);refresh();}
+const build=window.buildRoomFromSegments;window.buildRoomFromSegments=function(){if(flexible(room())&&roomTemplate==='rect'&&lengths().length===4&&fitFlexible(false)){window.renderPlanner();return;}return build.apply(this,arguments);};
+const update=window.updateSegment;window.updateSegment=function(i,v){const n=N(v),r=room();if(!r||!Number.isFinite(n)||n<=0||i<0||i>=lengths().length)return update.apply(this,arguments);if(r.planner)delete r.planner.pendingStart31;if(roomTemplate==='rect'&&lengths().length===4){pre(r);if(flexible(r)){segmentLengths[i]=n;r.planner.flex31={enabled:true,signature:sig(lengths()),diagonal:null};fitFlexible(true);refresh();return;}const result=update.apply(this,arguments);refresh();return result;}return update.apply(this,arguments);};
+const render=window.renderPlanner;window.renderPlanner=function(){const out=render.apply(this,arguments);if(blank(room())){put('area',0);put('perimeter',0);}notice();return out;};
+const capture=window.captureCurrentRoom;window.captureCurrentRoom=function(){const r=room(),empty=blank(r),use=measured(r)&&roomTemplate==='rect'&&lengths().length===4,m=use?window.polygonMetrics():null;if(use)stamp(r,m);const out=capture.apply(this,arguments);if(use){stamp(out,m);out.planner.flex31=C(r.planner.flex31||{enabled:false});if(!m.valid){out.planner.geometryStatus196f='draft';out.planner.geometryStatus196g='draft';}}if(empty){out.area=0;out.perimeter=0;out.planner.pendingStart31=true;out.preliminary.area=0;out.preliminary.perimeter=0;}return out;};
+const expected=window.qa32ExpectedRoomGeometry;window.qa32ExpectedRoomGeometry=function(r){if(measured(r)&&r.planner?.template==='rect'&&r.planner.segments?.length===4){const l=r.planner.segments.map(N),f=r.planner.flex31,m=f?.enabled?quad(l,f.signature===sig(l)?f.diagonal:null):{valid:Math.hypot(l[0]-l[2],l[1]-l[3])<.03,area:(l[0]+l[2])*l[1]/2,perimeter:sum(l)};return {area:m?.valid?+m.area.toFixed(2):0,perimeter:+sum(l).toFixed(2)};}return expected.apply(this,arguments);};
+const restore=window.restoreRoom;window.restoreRoom=function(r){const out=restore.apply(this,arguments);if(measured(r)&&r.planner?.template==='rect'&&r.planner.segments?.length===4){const id=String(r.id);const fix=()=>{if(String(activeRoomId)!==id||!measured(room()))return;if(flexible(room()))fitFlexible(false);refresh(false);};fix();setTimeout(fix,180);}return out;};
+const reset=window.resetRoomWorkspace;window.resetRoomWorkspace=function(){const r=room(),fresh=r&&!r.planner;function clear(){for(const id of ['area','perimeter','preArea56','prePerimeter56','preShapeLength4368','preShapeWidth4368'])put(id,0);const a=room();if(a){a.area=0;a.perimeter=0;a.planner={...(a.planner||{}),pendingStart31:true};a.preliminary={...(a.preliminary||{}),area:0,perimeter:0,startShapeExplicitH126F:true,h126gNeedsPlanSync:false};}}if(fresh)clear();const out=reset.apply(this,arguments);if(fresh){clear();window.renderPlanner();}return out;};
+// Prevent accepting a measured, open contour as a manufacturing plan.
+document.addEventListener('click',e=>{const b=e.target?.closest?.('button');if(!b||(!measured(room())&&!blank(room()))||window.polygonMetrics().valid)return;if(b.id==='qa13AcceptContour'||/^(?:💾\s*)?Зберегти план(?: кімнати)?$/u.test(b.textContent.trim())||/Зберегти замовлення|Переглянути замовлення/.test(b.textContent)){e.preventDefault();e.stopImmediatePropagation();alert('Контур не замкнений. Перевірте заміри або зніміть обмеження кутів 90°.');}},true);
+const setTemplate=window.setTemplate;window.setTemplate=function(t){const r=room();if(r?.planner){delete r.planner.flex31;delete r.planner.measured31;if(t!=='rect')delete r.planner.pendingStart31;}return setTemplate.apply(this,arguments);};
+window.pixelFlex31={quad,refresh,notice};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',notice,{once:true});else notice();
+})();
+
+</script>
+
+<style id="pxContourModesStyle32">
+body #tab_planner #pxContourModes32 > button[data-template][aria-pressed="false"]{background:#f1f5f9!important;background-image:none!important;color:#334155!important;border:1px solid #cbd5e1!important;box-shadow:none!important;opacity:1!important;}
+body #tab_planner #pxContourModes32 > button[data-template][aria-pressed="true"]{background:#075bff!important;background-image:none!important;color:#fff!important;border:1px solid #075bff!important;box-shadow:0 3px 9px rgba(7,91,255,.16)!important;opacity:1!important;}
+</style>
+<script id="pxContourModesScript32">
+(()=>{'use strict';
+ const group=document.getElementById('pxContourModes32');if(!group)return;
+ const buttons=Array.from(group.querySelectorAll('button[data-template]'));
+ const valid=new Set(['rect','lshape','custom']);
+ function sync(){const mode=typeof roomTemplate!=='undefined'&&valid.has(roomTemplate)?roomTemplate:'rect';for(const b of buttons){const on=b.dataset.template===mode;if(b.classList.contains('active')!==on)b.classList.toggle('active',on);if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',String(on));}return mode;}
+ function wrap(name,guard=false){const base=window[name];if(typeof base!=='function')return;window[name]=function(...args){if(guard&&buttons.includes(args[1])&&args[0]===sync())return;try{return base.apply(this,args);}finally{sync();}};}
+ for(const name of ['renderPlanner','restoreRoom','resetRoomWorkspace','generateCustomContour','addContourPoint','removeContourPoint','undoPlanner','redoPlanner'])wrap(name);
+ wrap('setTemplate',true);
+ new MutationObserver(sync).observe(group,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed']});
+ sync();document.addEventListener('DOMContentLoaded',sync,{once:true});window.addEventListener('pageshow',sync);
+ window.pixelContourModes32={sync};
+})();
+</script>
+
+<style id="pixelDiscount33Style">
+.px-discount33{border:1px solid #a5c3ed;border-radius:14px;padding:13px;margin:12px 0;background:#f3f8ff;display:grid;gap:10px;color:#0f172a}.px-discount33 h4{margin:0;color:#17458d;font-size:17px}.px-discount33 label{display:grid;gap:5px;font-weight:700}.px-discount33 input:not([type=checkbox]),.px-discount33 select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b7cce5;border-radius:9px;background:white;color:#0f172a;font:inherit}.px-discount33 label.px-disc-check{display:flex;align-items:center;gap:9px}.px-disc-check input{width:22px;height:22px;accent-color:#075bff}.px-discount33 .px-disc-line{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.px-discount33 .px-disc-net{background:#0b192c;color:white;border-radius:10px;padding:12px;font-weight:800}.px-discount33 button{background:#1d4ed8;color:white;border:0;border-radius:10px;padding:12px;font-weight:800;min-height:44px}.px-discount33 [data-d-warning]{color:#9a3412;font-weight:700}.px-discount33 small{color:#475569;line-height:1.45}.px-discount33 [data-d-saved]{color:#166534;font-weight:700}
+</style>
+<script id="pixelDiscount33Script">
+(()=>{'use strict';
+ const R=n=>Math.round((Number(n)||0)*100)/100, N=v=>{const t=String(v??'').trim().replace(/\s/g,'').replace(',','.');return t===''?NaN:Number(t)}, M=n=>R(n).toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2})+' грн';
+ const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const modes=['fixed','percent','target'];
+ function state(r){const z=r?.ceilingFinanceH12?.discount33||{},mode=modes.includes(z.mode)?z.mode:'fixed',value=N(z.value),valid=Number.isFinite(value)&&value>=0&&(mode!=='percent'||value<=100);return {enabled:z.enabled===true&&valid,mode,value:valid?R(value):0,reason:String(z.reason||'').slice(0,240)};}
+ function calculate(z,gross,cap=gross){gross=R(Math.max(0,gross));cap=R(Math.max(0,Math.min(gross,cap)));const wanted=!z.enabled?0:z.mode==='target'?Math.max(0,gross-z.value):z.mode==='percent'?gross*z.value/100:z.value;const discount=R(Math.min(cap,Math.max(0,wanted)));return {gross,cap,discount,net:R(gross-discount),requested:R(wanted),limited:R(wanted)>cap,targetAbove:z.enabled&&z.mode==='target'&&z.value>gross};}
+ function apply(r,gross,cap){return calculate(state(r),gross,cap);}
+ const works=r=>(Array.isArray(r?.additionalWorks4349)?r.additionalWorks4349:[]).reduce((a,w)=>a+Math.max(0,Number(w.quantity)||0)*(Number(w.price)||0),0);
+ function capFor(r,gross){if(r?.productionDraft4408?.dualPricing795?.mode==='catalog'){const p=window.pixelClientModeExport791411?.get(r);return p?.available?p.ceiling:0;}return R(Math.max(0,gross-works(r)));}
+ function fromFinance(r,c){return apply(r,c.sale,capFor(r,c.sale));}
+ function fromDual(r,x){return apply(r,x.proposed, x.cfg?.mode==='catalog'?R(x.catalog-(x.optional||[]).filter(w=>!String(w.key).startsWith('catalog-plan-work24:')).reduce((a,w)=>a+w.price,0)):R(x.proposed-works(r)));}
+ function active(){try{return projectRooms.find(r=>String(r.id)===String(activeRoomId))||null}catch(_){return null}}
+ function controls(r,c){const z=state(r),d=c.discount33||fromFinance(r,c);return `<section class="px-discount33" data-discount33 data-room="${E(r.id)}" data-gross="${d.gross}" data-cap="${d.cap}" data-materials="${c.materials}" data-materials-known="${!!c.mat.complete&&c.materials>0}"><h4>Індивідуальна знижка клієнту</h4><small>Після коефіцієнта складності. Лише для цієї кімнати; закупка, окремі додаткові роботи та оздоблення не змінюються.</small><label class="px-disc-check"><input data-d-enable type="checkbox" ${z.enabled?'checked':''} onchange="pixelDiscount33.preview(this)"> Застосувати знижку</label><label>Спосіб знижки<select data-d-mode onchange="pixelDiscount33.preview(this)"><option value="fixed" ${z.mode==='fixed'?'selected':''}>Сума знижки, грн</option><option value="percent" ${z.mode==='percent'?'selected':''}>Відсоток, %</option><option value="target" ${z.mode==='target'?'selected':''}>Узгоджена кінцева ціна, грн</option></select></label><label><span data-d-label>${z.mode==='target'?'Узгоджена ціна, грн':z.mode==='percent'?'Знижка, %':'Знижка, грн'}</span><input data-d-value type="text" inputmode="decimal" value="${z.value}" oninput="pixelDiscount33.preview(this)"></label><label>Причина (для себе)<input data-d-reason type="text" maxlength="240" value="${E(z.reason)}" placeholder="Індивідуальна домовленість"></label><div class="px-disc-line">До знижки <b>${M(d.gross)}</b></div><div class="px-disc-line">Знижка <b data-d-cut>−${M(d.discount)}</b></div><div class="px-disc-line">Закупка (без змін) <b>${M(c.materials)}</b></div><div class="px-disc-line">Залишок після закупки <b data-d-work>${M(d.net-c.materials)}</b></div><div class="px-disc-net px-disc-line">Кінцева ціна <b data-d-net>${M(d.net)}</b></div><small data-d-warning>${d.net<c.materials?'⚠️ Ціна нижча за враховану закупку.':!c.materials?'Закупку ще не внесено або вона неповна.':''}</small><button type="button" onclick="event.stopPropagation();pixelDiscount33.save(this)">Зберегти знижку кімнати</button><small data-d-saved>${z.enabled?'✓ Знижку збережено':'Знижку не застосовано'}</small></section>`;}
+ function read(b){return {enabled:b.querySelector('[data-d-enable]').checked,mode:b.querySelector('[data-d-mode]').value,value:N(b.querySelector('[data-d-value]').value),reason:b.querySelector('[data-d-reason]').value.trim().slice(0,240)};}
+ function valid(z,d){return !z.enabled||(modes.includes(z.mode)&&Number.isFinite(z.value)&&z.value>=0&&(z.mode!=='percent'||z.value<=100)&&!d.limited&&!d.targetAbove);}
+ function preview(el){const b=el.closest('[data-discount33]');if(!b)return;const z=read(b),d=calculate(z,N(b.dataset.gross),N(b.dataset.cap)),ok=valid(z,d),mat=N(b.dataset.materials);b.querySelector('[data-d-label]').textContent=z.mode==='target'?'Узгоджена ціна, грн':z.mode==='percent'?'Знижка, %':'Знижка, грн';b.querySelector('[data-d-cut]').textContent=ok?'−'+M(d.discount):'—';b.querySelector('[data-d-net]').textContent=ok?M(d.net):'—';b.querySelector('[data-d-work]').textContent=ok?M(d.net-mat):'—';b.querySelector('[data-d-warning]').textContent=!ok?'Перевірте значення. Ціна не може перевищувати кошторис або бути нижчою за окремі роботи.':d.net<mat?'⚠️ Ціна нижча за враховану закупку.':b.dataset.materialsKnown!=='true'?'Закупку ще не внесено або вона неповна.':'';b.querySelector('[data-d-saved]').textContent='Попередньо · натисніть «Зберегти знижку кімнати»';}
+ function save(el){const b=el.closest('[data-discount33]'),r=active();if(!b||!r||String(r.id)!==b.dataset.room)return alert('Кімната змінилася.');const z=read(b),c=window.__pixelFinanceH12.grossCalc(r);if(c.unavailable||c.preliminary&&z.enabled)return alert('Спочатку підтвердьте каталожний кошторис.');const d=calculate(z,c.sale,capFor(r,c.sale));if(!valid(z,d))return alert('Перевірте суму знижки.');if(z.enabled&&d.net<c.materials&&!confirm('Ціна нижча за враховану закупку. Зберегти?'))return;r.ceilingFinanceH12=r.ceilingFinanceH12||{};r.ceilingFinanceH12.discount33={...z,value:Number.isFinite(z.value)?R(z.value):0};const id=String(r.id);try{window.autosave();const live=active();if(String(live?.id)!==id||JSON.stringify(state(live))!==JSON.stringify(state(r)))throw Error('Не підтверджено збереження');window.renderRooms();window.pixelDualPricing795?.render();window.__pixelFinanceH12.render(true);document.querySelectorAll('[data-discount33] [data-d-saved]').forEach(e=>e.textContent=z.enabled?'✓ Знижку збережено':'✓ Знижку вимкнено');}catch(e){alert('Не вдалося підтвердити збереження: '+e.message);}}
+ function cardText(r){const c=window.__pixelFinanceH12.activeCalc(r);return Number(r.area||0).toFixed(2)+' м² • '+Number(r.perimeter||0).toFixed(2)+' м • '+M(c.sale)+(c.discount33?.discount?' · зі знижкою':'');}
+ window.pixelDiscount33={state,calculate,apply,fromFinance,fromDual,controls,preview,save,cardText};
+ const old=window.pixelActiveCeiling08;window.pixelActiveCeiling08=function(r,scope){const gross=old.apply(this,arguments);if(!state(r).enabled)return gross;const catalog=r?.productionDraft4408?.dualPricing795?.mode==='catalog',p=catalog?window.pixelClientModeExport791411?.get(r):null;const d=apply(r,catalog?(p?.catalog||gross):gross+works(r),gross);return R(gross-d.discount);};
+ // Preserve the original financial inputs in saved room data; object totals use the active client price.
+ const collect=window.collectObject;window.collectObject=function(){const o=collect.apply(this,arguments);const list=Array.isArray(o?.rooms)?o.rooms:[];if(list.some(r=>state(r).enabled)){let total=0;for(const r of list){const c=window.__pixelFinanceH12.activeCalc(r);const finishing=(r.finishingWorks?.items||[]).reduce((a,w)=>a+(w.enabled?Number(w.quantity||0)*Number(w.price||0):0),0);total+=c.sale+finishing;}const mats=(o.objectMaterials4345||[]).reduce((a,w)=>a+Number(w.quantity||0)*Number(w.price||0),0);o.total=R(total+mats);}return o;};
+})();
+</script>
