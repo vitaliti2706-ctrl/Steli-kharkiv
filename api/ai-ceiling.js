@@ -246,7 +246,7 @@ Make the result photorealistic, clean and suitable for showing a client.
       mimeType === "image/png" ? "room.png" : "room.jpg"
     );
 
-    formData.append("model", "gpt-image-1");
+    formData.append("model", "gpt-image-2.6-sunburst");
     formData.append("prompt", prompt);
     formData.append("size", "1024x1024");
     formData.append("n", "1");
