@@ -484,7 +484,7 @@ h2{font-size:25px}
 <div aria-label="Акції та пропозиції" class="promo-slider">
 <button aria-label="Попередня акція" class="promo-arrow" id="promoPrev" type="button">‹</button>
 <div class="promo-center">
-<a class="promo-link" href="/ai-pro/pixel5.html" id="promoLink"></a>
+<a class="promo-link" href="/ai-pro/" id="promoLink"></a>
 <div aria-hidden="true" class="promo-dots" id="promoDots"></div>
 </div>
 <button aria-label="Наступна акція" class="promo-arrow" id="promoNext" type="button">›</button>
@@ -1263,7 +1263,7 @@ h2{font-size:25px}
 'use strict';
 const root=document.getElementById('potolok-visualization');
 if(!root)return;
-const palette=[{"manufacturer":"MSD Premium","name":"Білий 303","hex":"#ffffff","cat":"white"},{"manufacturer":"MSD Premium","name":"Теплий білий 303","hex":"#fff8ed","cat":"white"},{"manufacturer":"MSD Premium","name":"Світло-сірий 510","hex":"#cbd5e1","cat":"gray"},{"manufacturer":"MSD Premium","name":"Сріблястий 512","hex":"#aeb8c6","cat":"gray"},{"manufacturer":"MSD Premium","name":"Графіт 700","hex":"#374151","cat":"dark"},{"manufacturer":"MSD Premium","name":"Чорний 305","hex":"#000000","cat":"dark"},{"manufacturer":"MSD Premium","name":"Бежевий 571","hex":"#d8c4a3","cat":"beige"},{"manufacturer":"MSD Premium","name":"Кремовий 210","hex":"#ead8bd","cat":"beige"},{"manufacturer":"MSD Evolution","name":"Білий Evolution","hex":"#fafafa","cat":"white"},{"manufacturer":"MSD Evolution","name":"Перламутр","hex":"#e8e5df","cat":"beige"},{"manufacturer":"BAUF","name":"Білий BAUF","hex":"#ffffff","cat":"white"},{"manufacturer":"BAUF","name":"Антрацит","hex":"#343a40","cat":"dark"},{"manufacturer":"Pongs","name":"Pongs White","hex":"#fcfcfc","cat":"white"},{"manufacturer":"Pongs","name":"Pongs Beige","hex":"#d9c7a7","cat":"beige"},{"manufacturer":"Teqtum","name":"Teqtum Euro White","hex":"#fdfdfd","cat":"white"},{"manufacturer":"Descor","name":"Descor White","hex":"#f8f8f6","cat":"white"},{"manufacturer":"MSD Premium","name":"Пісочний 220","hex":"#c9ad86","cat":"beige"},{"manufacturer":"MSD Premium","name":"Латте 230","hex":"#b79b7b","cat":"beige"},{"manufacturer":"MSD Premium","name":"Синій 420","hex":"#2563eb","cat":"color"},{"manufacturer":"MSD Premium","name":"Небесний 430","hex":"#38bdf8","cat":"color"},{"manufacturer":"MSD Premium","name":"Зелений 330","hex":"#16a34a","cat":"color"},{"manufacturer":"MSD Premium","name":"М’ята 335","hex":"#7dd3aa","cat":"color"},{"manufacturer":"MSD Premium","name":"Бордо 130","hex":"#7f1d1d","cat":"dark"},{"manufacturer":"MSD Premium","name":"Фіолетовий 810","hex":"#7c3aed","cat":"color"}];
+const palette=[{"manufacturer":"MSD Premium","name":"Білий 303","hex":"#ffffff","cat":"white"},{"manufacturer":"MSD Premium","name":"Теплий білий","hex":"#fff8ed","cat":"white"},{"manufacturer":"MSD Premium","name":"Світло-сірий 510","hex":"#cbd5e1","cat":"gray"},{"manufacturer":"MSD Premium","name":"Сріблястий 512","hex":"#aeb8c6","cat":"gray"},{"manufacturer":"MSD Premium","name":"Графіт 700","hex":"#374151","cat":"dark"},{"manufacturer":"MSD Premium","name":"Чорний 305","hex":"#000000","cat":"dark"},{"manufacturer":"MSD Premium","name":"Бежевий 571","hex":"#d8c4a3","cat":"beige"},{"manufacturer":"MSD Premium","name":"Кремовий 210","hex":"#ead8bd","cat":"beige"},{"manufacturer":"MSD Evolution","name":"Білий Evolution","hex":"#fafafa","cat":"white"},{"manufacturer":"MSD Evolution","name":"Перламутр","hex":"#e8e5df","cat":"beige"},{"manufacturer":"BAUF","name":"Білий BAUF","hex":"#ffffff","cat":"white"},{"manufacturer":"BAUF","name":"Антрацит","hex":"#343a40","cat":"dark"},{"manufacturer":"Pongs","name":"Pongs White","hex":"#fcfcfc","cat":"white"},{"manufacturer":"Pongs","name":"Pongs Beige","hex":"#d9c7a7","cat":"beige"},{"manufacturer":"Teqtum","name":"Teqtum Euro White","hex":"#fdfdfd","cat":"white"},{"manufacturer":"Descor","name":"Descor White","hex":"#f8f8f6","cat":"white"},{"manufacturer":"MSD Premium","name":"Пісочний 220","hex":"#c9ad86","cat":"beige"},{"manufacturer":"MSD Premium","name":"Латте 230","hex":"#b79b7b","cat":"beige"},{"manufacturer":"MSD Premium","name":"Синій 420","hex":"#2563eb","cat":"color"},{"manufacturer":"MSD Premium","name":"Небесний 430","hex":"#38bdf8","cat":"color"},{"manufacturer":"MSD Premium","name":"Зелений 330","hex":"#16a34a","cat":"color"},{"manufacturer":"MSD Premium","name":"М’ята 335","hex":"#7dd3aa","cat":"color"},{"manufacturer":"MSD Premium","name":"Бордо 130","hex":"#7f1d1d","cat":"dark"},{"manufacturer":"MSD Premium","name":"Фіолетовий 810","hex":"#7c3aed","cat":"color"}];
 const q=id=>root.querySelector('#'+id);
 const scene=q('pv-scene'), colorGrid=q('pv-colors'), manufacturer=q('pv-manufacturer'), category=q('pv-category');
 const finishes={matte:'Матова',satin:'Сатинова',gloss:'Глянцева'};
@@ -3046,17 +3046,17 @@ matchMedia('(max-width:520px)').addEventListener('change',drawReviews);drawPhoto
     {
       icon:'🎁',
       text:'До кінця тижня заходь на <strong>Potolok AI</strong>, роби розрахунок та отримай знижку <strong>15%!</strong>',
-      href:'/ai-pro/pixel5.html'
+      href:'/ai-pro/'
     },
     {
       icon:'✨',
       text:'Створи візуалізацію майбутньої стелі у <strong>Potolok AI</strong> лише за кілька хвилин',
-      href:'/ai-pro/pixel5.html'
+      href:'/ai-pro/'
     },
     {
       icon:'📷',
       text:'Завантаж фото кімнати — <strong>Potolok AI</strong> покаже, як виглядатиме нова стеля',
-      href:'/ai-pro/pixel5.html'
+      href:'/ai-pro/'
     },
     {
       icon:'📐',
