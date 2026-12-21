@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>POTOLOK-MASTER · AUTH TEST 1.0.14</title>
+<style>
+:root{color-scheme:dark;--ink:#f3f8ff;--muted:#aec6e3;--cyan:#95dcff;--line:rgba(158,204,255,.20);--deep:#081c37;--accent:#58c8f8;--danger:#ffb6b6;--ok:#9beacb}
+*{box-sizing:border-box}html{min-height:100%;background:#071a33}body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:radial-gradient(ellipse at 88% 4%,#245e9a 0,transparent 40%),radial-gradient(ellipse at 1% 95%,#143c69 0,transparent 45%),linear-gradient(150deg,#0b2545,#06162d 75%);padding:clamp(12px,4vw,52px);-webkit-font-smoothing:antialiased}
+main{width:100%;max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);align-items:start;isolation:isolate;border:1px solid rgba(160,209,255,.23);border-radius:30px;overflow:hidden;background:linear-gradient(150deg,rgba(28,69,113,.52),rgba(8,27,53,.92));box-shadow:0 26px 90px #010b1d80,inset 0 1px 0 #ffffff12}
+.brand{position:relative;overflow:hidden;min-height:100%;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start;background:radial-gradient(ellipse at 95% 0%,#2f75b35c,transparent 56%),linear-gradient(148deg,#12365c,#0a2345 70%);border-right:1px solid var(--line)}
+.brand::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(154deg,transparent 9%,#c7ebff0b 18%,#b2e5ff47 19%,#73c9ff0c 22%,transparent 34%);opacity:.8}.brand>*{position:relative}
+.brand-mark{display:flex;align-items:center;gap:12px;margin-bottom:34px;color:#a5e4ff}.brand-mark svg{width:52px;height:52px;filter:drop-shadow(0 0 14px #75d6ff45)}.brand-domain{font-size:13px;font-weight:700;letter-spacing:.035em;color:#c7ddf5}.brand-domain span{color:#83d8ff}.version{font-size:11px;letter-spacing:.08em;font-weight:700;color:#b1cfec;display:inline-block;border:1px solid #b4d8ff30;border-radius:7px;padding:5px 9px;background:#091f3b70;margin-bottom:14px}
+h1{font-size:clamp(31px,3.8vw,46px);line-height:1.04;letter-spacing:-.045em;margin:0;color:#fff;font-weight:800}.brand-sub{font-size:17px;line-height:1.45;color:#a7d5f8;font-weight:650;margin:14px 0 0;max-width:27ch}.brand-rule{display:block;width:48px;height:3px;border-radius:4px;background:#f1d49e;box-shadow:0 0 14px #e8c88840;margin:27px 0}.brand-line{color:#d9eaff;font-size:15px;margin:0 0 24px;max-width:30ch}.brand-features{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:0 0 32px}.brand-feature{border:1px solid #8bcaff22;border-radius:13px;background:linear-gradient(140deg,#68baff14,#68baff03);padding:13px 11px;display:flex;align-items:center;gap:9px;color:#dceeff;font-size:12px;font-weight:650;min-width:0}.brand-feature svg{width:22px;height:22px;flex:0 0 22px;color:#9ddfff}.brand-foot{font-size:12px;color:#b4cce7;margin-top:auto;padding-top:18px;border-top:1px solid #b3d7ff25;width:100%}
+.workspace{min-width:0;padding:clamp(22px,3.8vw,46px);background:linear-gradient(150deg,#102d50d9,#091e3ad9)}.eyebrow{font-size:11px;letter-spacing:.13em;font-weight:750;color:#8bcff3;display:flex;align-items:center;gap:8px;margin:0 0 16px}.eyebrow svg{width:16px;height:16px}h2{font-size:clamp(24px,3vw,30px);line-height:1.2;letter-spacing:-.035em;margin:0 0 12px;font-weight:750;color:#f4f9ff;overflow-wrap:anywhere}p{margin:8px 0 16px}.helper{font-size:14px;color:var(--muted);line-height:1.6}.workspace form{margin-top:20px}label{display:block;font-size:13px;color:#d6e7fb;font-weight:650;letter-spacing:.01em;margin:15px 0}input{display:block;width:100%;min-width:0;margin-top:7px;padding:13px 14px;min-height:51px;font:400 16px/1.45 system-ui,sans-serif;color:#f4f9ff;background:#071b34b5;border:1px solid #8ebce94a;border-radius:12px;box-shadow:inset 0 2px 6px #00000012;transition:border-color .15s,box-shadow .15s}input::placeholder{color:#91aecb;opacity:1}input:focus{border-color:#75ccff;box-shadow:0 0 0 3px #69bfff20}input:-webkit-autofill{-webkit-text-fill-color:#f4f9ff;box-shadow:0 0 0 1000px #122f50 inset!important}input[name=otp]{font-weight:700;letter-spacing:.18em;font-variant-numeric:tabular-nums}input[name=otp]::placeholder{letter-spacing:normal;font-weight:400}
+button{font:700 15px/1.4 system-ui,sans-serif;border:1px solid #79d4ff80;border-radius:13px;padding:14px 16px;min-height:50px;color:#fff;background:linear-gradient(115deg,#167ea8,#175bd3 65%,#1749b8);box-shadow:0 7px 20px #020b2160,inset 0 1px 0 #dcf6ff45;cursor:pointer;width:100%;margin:7px 0;transition:filter .15s,transform .15s;overflow-wrap:anywhere}button:hover:not(:disabled){filter:brightness(1.11)}button:active:not(:disabled){transform:translateY(1px)}button.secondary{color:#d6eaff;background:linear-gradient(135deg,#274d74a0,#173654a0);border:1px solid #9bc9ff38;box-shadow:none}button:disabled{opacity:.55;cursor:not-allowed}[hidden]{display:none!important}.linklike{background:transparent!important;border:0!important;box-shadow:none!important;color:#a5dcff!important;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9bd4ff66;margin:0;padding:9px 5px;font-size:14px;font-weight:600;min-height:44px}.pw-wrap{position:relative;display:block}.pw-wrap input{padding-right:52px}.pw-toggle{position:absolute;right:4px;top:4px;bottom:4px;width:44px;min-height:0;margin:0;padding:0;background:transparent;border:0;box-shadow:none;color:#a5d8ff;display:grid;place-items:center}.pw-toggle svg{width:22px;height:22px}button:focus-visible,input:focus-visible{outline:3px solid #93d9ff;outline-offset:3px}
+#showRegister{margin-top:14px}#loginPanel .helper{margin-bottom:0}.register-caption{text-align:center;font-size:12px;color:#aec6e3;margin:5px 0 0}#accountEmail{color:#aec6e3;font-size:14px;overflow-wrap:anywhere;margin:0 0 18px}.role-card{position:relative;overflow:hidden;border:1px solid #93d1ff52;border-radius:19px;padding:21px;margin:12px 0 20px;background:radial-gradient(ellipse at 95% 0%,#428bd159,transparent 65%),linear-gradient(135deg,#194e83,#0e315e);box-shadow:inset 0 1px 0 #ffffff15,0 8px 24px #020e2650}.role-tag{color:#b9eaff;font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;margin-bottom:10px}.role-access{font-size:clamp(23px,3vw,30px);line-height:1.18;letter-spacing:-.035em;font-weight:780;margin:5px 0 12px;color:#fff;overflow-wrap:anywhere}.role-card .helper{margin:0;color:#c4ddf4;font-size:13px}.role-card.owner{background:linear-gradient(140deg,#164e64,#103450);border-color:#8de0c34d}.role-card.owner .role-access{color:var(--ok)}.role-card.denied{background:linear-gradient(140deg,#542d42,#242b46);border-color:#ffb0ad45}.role-card.denied .role-access{color:var(--danger)}dl{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:0;margin:0 0 15px;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#0a203c70}dt,dd{padding:12px 13px;border-bottom:1px solid #a4cdf018;margin:0;font-size:13px;min-width:0;overflow-wrap:anywhere}dt{color:#aec6e3}dd{color:#f1f7ff;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}dt:last-of-type,dd:last-of-type{border-bottom:0}#trialRemaining{color:#b2e5ff;font-size:18px;font-weight:750}
+.status{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 14px;min-height:0;color:#b7dbff;font-size:13px;margin:15px 0 0;border:1px solid #a4cdf024;border-radius:12px;background:#081c354d}.status:empty{display:none}.status.error{color:var(--danger);border-color:#f6a6a63d;background:#61314440}.status.ok{color:var(--ok);border-color:#8de0c32e;background:#194b4b35}.note{display:flex;gap:9px;align-items:flex-start;margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);color:#a8c0dc;font-size:11px;line-height:1.6}.note svg{width:16px;height:16px;flex:0 0 16px;margin-top:2px;color:#9ac9ed}.note strong{display:block;color:#d4e7fb;font-size:12px;margin-bottom:3px}
+@media(max-width:720px){body{padding:12px}main{grid-template-columns:1fr;border-radius:23px;max-width:530px}.brand{padding:22px 23px 24px;border-right:0;border-bottom:1px solid var(--line)}.brand-mark{margin-bottom:16px}.brand-mark svg{width:37px;height:37px}.brand-domain{font-size:12px}.version{font-size:10px;margin-bottom:11px}.brand-sub{font-size:15px;margin-top:9px;max-width:unset}.brand-rule{margin:15px 0 0;width:38px}.brand-line,.brand-features,.brand-foot{display:none}.workspace{padding:24px 21px}.eyebrow{margin-bottom:13px}h2{font-size:25px}.workspace form{margin-top:15px}.role-card{padding:18px}.role-access{font-size:25px}}
+@media(max-width:350px){body{padding:7px}.workspace{padding:21px 15px}.brand{padding:19px 16px}h1{font-size:28px}dt,dd{padding:10px 8px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.pm-objects{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:19px;background:#081c354d}.pm-objects h2{font-size:24px}.pm-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.pm-item-info{min-width:0;flex:1;overflow-wrap:anywhere}.pm-item-info strong{display:block}.pm-item-info small{color:var(--muted)}.pm-item button{width:auto;min-height:42px;padding:8px 12px;font-size:13px;flex-shrink:0}.pm-objects form{margin-top:12px}.pm-objects .status{margin-top:10px}
+
+#brandTitle{display:block;width:100%;min-width:0}#brandTitle span{white-space:nowrap}#brandTitle:not(.single-line)>span{display:block}#brandTitle:not(.single-line)>.brand-hyphen{display:none}#brandTitle.single-line{white-space:nowrap}.brand-measure{position:absolute!important;visibility:hidden;pointer-events:none;white-space:nowrap;width:max-content!important;max-width:none!important}
+#pmTariffList .pm-item-info small{display:block;margin:5px 0}.pm-tariff-meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:5px 10px;margin-top:9px;font-size:13px}.pm-tariff-meta span:nth-child(odd){color:var(--muted)}.pm-tariff-meta span:nth-child(even){text-align:right;overflow-wrap:anywhere}.pm-owner-section{margin:16px 0;padding:15px;border:1px solid var(--line);border-radius:15px;background:#071b344d;min-width:0}.pm-owner-section h3{margin:0 0 8px;font-size:17px}.pm-owner-section label{margin:10px 0}.pm-owner-section select,.pm-owner-section textarea{width:100%;min-width:0;background:#071b34;color:var(--ink);border:1px solid #8ebce94a;border-radius:10px;padding:10px;font:inherit;margin-top:6px}.pm-owner-section input[type=checkbox]{display:inline-block;width:19px;min-height:19px;margin:0 8px 0 0;vertical-align:middle;accent-color:#58c8f8}.pm-owner-section textarea{resize:vertical;min-height:70px}.pm-owner-section button{font-size:13px}.pm-owner-section .pm-item{display:block}.pm-owner-section .pm-item small{display:block}.pm-owner-section .pm-item strong{overflow-wrap:anywhere}.pm-owner-section .pm-owner-actions{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.pm-owner-section .pm-owner-actions button{margin:0}.pm-owner-section .pm-owner-actions button:last-child:nth-child(odd){grid-column:1/-1}.pm-owner-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pm-owner-menu button{margin:0;font-size:13px;padding:10px}.pm-owner-menu button[aria-pressed=true]{border-color:#95dcff;background:#175c9a}.pm-owner-section .pm-warning{color:#f1d49e;font-size:12px}.pm-owner-section .pm-item-info{width:100%}@media(max-width:350px){.pm-owner-menu,.pm-owner-section .pm-owner-actions{grid-template-columns:1fr}.pm-owner-section{padding:10px}.pm-objects{padding:12px}}
+#pmPlanFields{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0}
+#pmPlanDimensions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pm-test-plan{margin:8px 0}
+.pm-test-plan figcaption{color:var(--muted);font-size:13px}
+.pm-test-plan canvas{display:block;max-width:100%;height:auto;margin-bottom:5px}
+</style></head><body><main>
+<header class="brand"><div class="brand-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 6-10 6L2 8 12 2Z"/><path d="m2 13 10 6 10-6M2 18l10 6 10-6" transform="translate(0 -1)"/></svg><span class="brand-domain">Potolok<span>.in.ua</span></span></div><div class="version">AUTH TEST 1.0.14 · 21.12.2026</div><h1 id="brandTitle" aria-label="POTOLOK-MASTER"><span>POTOLOK</span><span class="brand-hyphen" aria-hidden="true">-</span><span>MASTER</span></h1><p class="brand-sub">Професійний інструмент для майстрів натяжних стель</p><span class="brand-rule" aria-hidden="true"></span><p class="brand-line">Від першого заміру до готового замовлення матеріалів — усе в одній програмі.</p><div class="brand-features" aria-label="Можливості основної програми"><div class="brand-feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 15 12-12 6 6L9 21 3 15Z"/><path d="m7 11 3 3m1-7 3 3m1-7 3 3"/></svg><span>Креслення</span></div><div class="brand-feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/></svg><span>Кошториси</span></div><div class="brand-feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5m-9 5L3 7m9 5v10"/></svg><span>Матеріали</span></div><div class="brand-feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 6 4 8.5 10 10-6 1.5-8.5 4-10 10-1.5-6-4-8.5-10-10 6-1.5 8.5-4 10-10Z"/></svg><span>AI-візуалізація</span></div></div><div class="brand-foot">Створено майстром для майстрів.<br>POTOLOK-MASTER · Potolok.in.ua</div></header><section class="workspace" aria-label="Авторизація"><div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> ОСОБИСТИЙ ПРОСТІР</div>
+<div id="auth" hidden><div id="registerPanel"><h2>Створити обліковий запис</h2><p class="helper">Почніть із 30-денного пробного періоду. Без картки та автоматичних списань.</p><form id="register"><label>Ваше ім’я<input name="displayName" required maxlength="80" autocomplete="name"></label><label>Електронна пошта<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Пароль<input name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label><label>Підтвердження пароля<input name="confirm" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label><button type="submit">Зареєструватися</button></form><button class="secondary" id="showLogin">Вже маю обліковий запис</button></div>
+<div id="loginPanel" hidden><h2>Вхід до кабінету</h2><p class="helper">Вітаємо! Увійдіть до свого облікового запису.</p><form id="login"><label>Електронна пошта<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Пароль<input name="password" type="password" required maxlength="128" autocomplete="current-password"></label><button type="submit">Увійти до кабінету</button></form><button class="linklike" id="showForgot">Забули пароль?</button><button class="linklike" id="showEmailCode">Ввести код підтвердження з листа</button><button class="linklike" id="showResend">Повторно надіслати лист підтвердження</button><button class="secondary" id="showRegister">Створити обліковий запис</button><p class="register-caption">30 днів пробного доступу · без банківської картки</p></div>
+<div id="forgotPanel" hidden><h2>Відновлення пароля</h2><p class="helper">Вкажіть електронну пошту вашого облікового запису POTOLOK-MASTER.</p><form id="forgot"><label>Електронна пошта<input name="email" type="email" required maxlength="254" autocomplete="email"></label><button type="submit">Надіслати лист для відновлення</button></form><button class="linklike" id="showRecoveryCode">Вже маю код відновлення</button><button class="secondary" id="forgotBack">Повернутися до входу</button></div>
+<div id="resendPanel" hidden><h2>Підтвердження пошти</h2><form id="resendForm"><label>Електронна пошта<input name="email" type="email" required maxlength="254" autocomplete="email"></label><button type="submit">Надіслати новий лист</button></form><button class="linklike" id="resendCode">Ввести код із листа</button><button class="secondary" id="resendBack">Повернутися до входу</button></div>
+<div id="verifyPanel" hidden><h2 id="verifyTitle">Підтвердження</h2><p id="verifyText"></p><button id="verifyButton">Підтвердити</button><button class="linklike" id="verifyUseCode">Ввести код із листа</button><button class="secondary" id="verifyBack">Скасувати та повернутися до входу</button></div>
+<div id="codePanel" hidden><h2 id="codeTitle">Підтвердження пошти</h2><p id="codeHint" class="helper"></p><form id="codeForm"><label>Електронна пошта<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Одноразовий код із листа<input name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" required maxlength="20" placeholder="Введіть код"></label><button type="submit" id="codeSubmit">Підтвердити код</button></form><button class="linklike" id="codeResend">Надіслати новий лист</button><button class="secondary" id="codeBack">Повернутися до входу</button></div>
+<div id="resetPanel" hidden><h2>Створити новий пароль</h2><p class="helper">Це пароль саме від POTOLOK-MASTER. Не використовуйте пароль від вашої пошти.</p><form id="resetForm"><label>Новий пароль<input name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label><label>Підтвердження нового пароля<input name="confirm" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label><button type="submit">Зберегти новий пароль</button></form><button class="secondary" id="resetCancel">Скасувати та вийти</button></div></div>
+<section id="account" hidden><h2>Особистий кабінет</h2><p id="accountEmail"></p><div id="roleCard" class="role-card" hidden><div id="roleTag" class="role-tag"></div><div id="roleAccess" class="role-access"></div><p id="roleHint" class="helper"></p></div><form id="activate" hidden><label>Ім’я майстра<input name="displayName" required maxlength="80" autocomplete="name"></label><button type="submit">Активувати 30 днів</button></form><dl id="trial" hidden><dt>Ім’я</dt><dd id="trialName"></dd><dt>Роль</dt><dd id="trialRole"></dd><dt>Статус</dt><dd id="trialStatus"></dd><dt id="trialStartLabel">Початок пробного періоду</dt><dd id="trialStart"></dd><dt id="trialEndLabel">Завершення пробного періоду</dt><dd id="trialEnd"></dd><dt id="trialRemainingLabel">Залишилось</dt><dd id="trialRemaining"></dd><dt id="pmSubEndLabel" hidden>Доступ до</dt><dd id="pmSubEnd" hidden></dd></dl><button type="button" class="secondary" id="pmAccessRefresh" hidden>Оновити статус доступу</button><section class="pm-objects" id="pmObjects" hidden aria-labelledby="pmHeading">
+<h2 id="pmHeading">Мої об’єкти</h2>
+<p class="helper">Створіть тестову картку, потім натисніть «Змінити», щоб додати прямокутний план.</p>
+<p id="pmAccess" class="helper"></p>
+<button type="button" id="pmRefresh" class="secondary">Оновити список</button>
+<form id="pmForm" hidden><label id="pmTitleLabel" for="pmTitle">Назва нового об’єкта</label><input id="pmTitle" name="title" maxlength="120" required placeholder="Наприклад, тестова кімната" autocomplete="off"><fieldset id="pmPlanFields" hidden>
+ <legend>Тестовий план кімнати</legend>
+ <button id="pmPlanAdd" type="button" class="secondary">Додати тестовий план</button>
+ <div id="pmPlanDimensions" hidden>
+  <label>Ширина, м<input type="number" id="pmPlanWidth" min="0.1" max="100" step="0.01" inputmode="decimal" disabled></label>
+  <label>Довжина, м<input type="number" id="pmPlanLength" min="0.1" max="100" step="0.01" inputmode="decimal" disabled></label>
+ </div>
+</fieldset><button id="pmSave" type="submit">Створити об’єкт</button><button type="button" id="pmCancel" class="secondary" hidden>Скасувати редагування</button></form>
+<p id="pmStatus" class="status" role="status" aria-live="polite"></p>
+<div id="pmList" aria-live="polite"></div><button id="pmMore" type="button" class="secondary" hidden>Показати ще</button>
+</section><section class="pm-objects" id="pmTariffs" hidden aria-labelledby="pmTariffHeading"><h2 id="pmTariffHeading">Тарифні плани</h2><p class="helper" id="pmTariffHint"></p><div id="pmTariffList" aria-live="polite"></div></section><section class="pm-objects" id="pmOwner" hidden aria-labelledby="pmOwnerHeading"><h2 id="pmOwnerHeading">Панель керування</h2><p class="helper">Доступ лише для власника. Зміни доступу виконуються на сервері. Оплату та AI-баланс ще не підключено.</p><nav class="pm-owner-menu" aria-label="Розділи керування"><button type="button" class="secondary" id="ownTabMasters" aria-pressed="true">Майстри / підписки</button><button type="button" class="secondary" id="ownTabTariffs" aria-pressed="false">Тарифні плани</button><button type="button" class="secondary" id="ownTabHistory" aria-pressed="false">Журнал дій</button></nav><div class="status" id="ownStatus" role="status" aria-live="polite"></div><section id="ownMasters" class="pm-owner-section"><h3>Майстри та підписки</h3><button type="button" class="secondary" id="ownRefreshMasters">Оновити майстрів</button><label>Оберіть майстра<select id="ownMasterSelect"></select></label><div id="ownMasterInfo"></div><form id="ownActionForm" hidden><label>Дія<select id="ownAction" required></select></label><label id="ownDaysWrap" hidden>Кількість днів<input type="number" id="ownDays" min="1" max="3650" step="1" value="7"></label><label id="ownPlanWrap" hidden>Тариф<select id="ownPlan"></select></label><label>Причина дії<textarea id="ownReason" required maxlength="500" placeholder="Наприклад, індивідуальне продовження"></textarea></label><p class="pm-warning" id="ownActionHint"></p><button type="submit">Підтвердити дію</button></form></section><section id="ownTariffs" class="pm-owner-section" hidden><h3>Редагування тарифів</h3><p class="helper">Ціна за весь період, AI-ліміт на місяць. Увімкнені тарифи стають видимими майстрам. Нарахування AI та оплата ще не працюють.</p><button type="button" id="ownRefreshTariffs" class="secondary">Оновити тарифи</button><div id="ownTariffForms"></div></section><section id="ownHistory" class="pm-owner-section" hidden><h3>Історія змін доступу</h3><p class="helper">Останні 100 записів. Зміни цін та платежі тут поки не реєструються.</p><button type="button" class="secondary" id="ownRefreshHistory">Оновити журнал</button><div id="ownHistoryList"></div></section><p class="helper">Статистика, фінанси, AI, підтримка, адміністратори та налаштування — наступні етапи.</p></section><button class="secondary" id="logout">Вийти з кабінету</button></section>
+<p id="status" class="status" role="status" aria-live="polite">Завантаження сервісу авторизації…</p>
+<noscript>Для реєстрації необхідно увімкнути JavaScript.</noscript><aside class="note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg><div><strong>Тестова версія авторизації</strong>Серверні статуси доступу та перелік тарифів підключено. Тестова сторінка. Особисті картки зберігаються в окремій захищеній таблиці. Старі робочі об’єкти та кошториси не змінюються. Основна програма, AI-ліміти та оплата ще не підключені.</div></aside></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function(){'use strict';
+const $=id=>document.getElementById(id);
+const URL='https://veepcrfwctnymabfbryj.supabase.co';
+const KEY='sb_publishable_EBrk1gSPfynqPx2JCHQVOA_Z1yWndCw';
+const REDIRECT='https://www.potolok.in.ua/pixel-master-auth-test.html';
+const RECOVERY_MARK='pixel-master-auth-recovery-v104';
+const panels=['registerPanel','loginPanel','forgotPanel','resendPanel','verifyPanel','codePanel','resetPanel'];
+function status(message,error=false,ok=false){$('status').textContent=message;$('status').classList.toggle('error',error);$('status').classList.toggle('ok',ok&&!error);}
+if(!window.supabase?.createClient){status('Не вдалося завантажити сервіс авторизації. Перевірте з’єднання та оновіть сторінку.',true);return;}
+if(location.protocol!=='https:'||location.hostname!=='www.potolok.in.ua'){status('Відкрийте тестову сторінку за адресою '+REDIRECT,true);return;}
+// Capture callbacks before the SDK can clear the address. Custom links are verified only after an explicit click.
+const query=new URLSearchParams(location.search), fragment=new URLSearchParams(location.hash.slice(1));
+const tokenHash=query.get('token_hash')||fragment.get('token_hash');
+const tokenType=query.has('token_hash')?query.get('type'):fragment.get('type');
+const hasLinkError=query.has('error')||query.has('error_code')||fragment.has('error')||fragment.has('error_code');
+const hadCode=query.has('code');
+const hadRecoveryFragment=fragment.get('type')==='recovery'&&fragment.has('access_token');
+const directLink=query.has('token_hash')||fragment.has('token_hash');
+function cleanUrl(){history.replaceState(null,'',location.pathname);}
+if(directLink||hasLinkError)cleanUrl();
+const AUTH_KEY='pixel-master-auth-test-v103';
+const client=window.supabase.createClient(URL,KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:!directLink&&!hasLinkError,storageKey:AUTH_KEY}});
+let pending=false,currentUser=null,canActivate=false,recoveryUser=null,recoveryEvent=false,activePanel='registerPanel',verificationToken=tokenHash,codeType='email';
+function markRecovery(id){recoveryUser=id||null;try{if(id)sessionStorage.setItem(RECOVERY_MARK,id);else sessionStorage.removeItem(RECOVERY_MARK);}catch(e){}}
+function savedRecovery(){try{return sessionStorage.getItem(RECOVERY_MARK);}catch(e){return null;}}
+// The session is shared across tabs. Only the verified user may own a loaded workspace.
+// An epoch invalidates pending UI work even if the same user signs back in.
+let sessionEpoch=0, openingUser=null;
+const workspaceId=()=>currentUser?.id||openingUser||recoveryUser;
+function forgetWorkspace(){
+ sessionEpoch++;
+ openingUser=null;
+ recoveryEvent=false;
+ markRecovery(null);
+ for(const id of ['register','login','forgot','resendForm','codeForm','resetForm','activate'])$(id).reset();
+ showLogin('','Сеанс завершено або обліковий запис змінено. Увійдіть знову.');
+ busy(false);
+}
+function checkSessionStorage(){
+ const id=workspaceId();
+ if(!id)return true;
+ // Storage can only invalidate a view. Never grant access using its contents.
+ let raw;
+ try{raw=localStorage.getItem(AUTH_KEY);}catch{return true;}
+ if(!raw){
+   if(storageWasPresent){forgetWorkspace();return false;}
+   return true; // SDK fallback to in-memory storage
+ }
+ storageWasPresent=true;
+ let uid;
+ try{uid=JSON.parse(raw)?.user?.id;}catch{}
+ if(uid!==id){forgetWorkspace();return false;}
+ return true;
+}
+let storageWasPresent=false;
+function sameWorkspace(epoch){
+ return epoch===sessionEpoch&&!!currentUser?.id&&checkSessionStorage();
+}
+function authChange(event,session){
+ const id=workspaceId();
+ if(event==='SIGNED_OUT'){
+   if(id)forgetWorkspace();
+   else{recoveryEvent=false;markRecovery(null);}
+   return;
+ }
+ if(id&&session?.user?.id&&session.user.id!==id)forgetWorkspace();
+ if(event==='PASSWORD_RECOVERY'&&session?.user){
+   recoveryEvent=true;markRecovery(session.user.id);
+ }
+}
+function watchSession(){
+ client.auth.onAuthStateChange(authChange);
+ window.addEventListener('storage',event=>{
+   if((event.key===AUTH_KEY||event.key===null)&&workspaceId()){
+     if(event.newValue===null)forgetWorkspace();
+     else checkSessionStorage();
+   }
+ });
+ window.addEventListener('pageshow',checkSessionStorage);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkSessionStorage();});
+}
+const eye='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>';
+for(const input of document.querySelectorAll('input[type=password]')){const wrap=document.createElement('span');wrap.className='pw-wrap';input.before(wrap);wrap.append(input);const b=document.createElement('button');b.type='button';b.className='pw-toggle';b.innerHTML=eye;b.setAttribute('aria-label','Показати пароль');b.setAttribute('aria-pressed','false');b.onclick=()=>{const show=input.type==='password';input.type=show?'text':'password';b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',show?'Приховати пароль':'Показати пароль');};wrap.append(b);}
+const controls=[...document.querySelectorAll('button')];
+function busy(value){pending=value;controls.forEach(b=>b.disabled=value);document.querySelectorAll('[data-pm-edit], #pmOwner button').forEach(b=>b.disabled=value);}
+function hidePasswords(){for(const b of document.querySelectorAll('.pw-toggle')){const input=b.parentElement.querySelector('input');input.type='password';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Показати пароль');}}
+function showPanel(id){pmClear();activePanel=id;$('auth').hidden=false;$('account').hidden=true;panels.forEach(p=>$(p).hidden=p!==id);hidePasswords();}
+function guest(id='loginPanel'){currentUser=null;openingUser=null;canActivate=false;$('roleCard').hidden=true;$('activate').hidden=true;$('trial').hidden=true;showPanel(id);}
+function showLogin(email='',message='',error=false){guest('loginPanel');if(email)$('login').elements.email.value=email;$('login').elements.password.value='';status(message,error);}
+function errorMessage(e){const code=e?.code;const map={email_not_confirmed:'Спочатку підтвердьте електронну пошту. Можна надіслати новий лист.',invalid_credentials:'Невірна електронна пошта або пароль. Скористайтеся відновленням пароля.',over_email_send_rate_limit:'Забагато запитів на відправку листів. Спробуйте пізніше.',over_request_rate_limit:'Забагато запитів. Спробуйте пізніше.',weak_password:'Пароль не відповідає вимогам безпеки.',signup_disabled:'Реєстрація тимчасово вимкнена.',user_already_exists:'Обліковий запис уже існує. Спробуйте увійти.',otp_expired:'Код або посилання недійсні, прострочені або вже використані. Запросіть новий лист.',same_password:'Виберіть пароль, відмінний від попереднього.',session_not_found:'Сесію не знайдено. Запросіть новий лист.',reauthentication_needed:'Потрібна повторна перевірка. Запросіть новий лист для відновлення.'};return map[code]||('Не вдалося завершити дію. '+(code?'Код: '+code:'Перевірте підключення та повторіть спробу.'));}
+async function run(fn){
+ if(pending||!checkSessionStorage())return;
+ const epoch=sessionEpoch;
+ busy(true);
+ try{await fn();}catch(e){if(epoch===sessionEpoch)status(errorMessage(e),true);}
+ finally{if(epoch===sessionEpoch)busy(false);}
+}
+function roleCard(tag,access,hint,kind=''){
+ $('roleCard').className='role-card'+(kind?' '+kind:'');$('roleTag').textContent=tag;$('roleAccess').textContent=access;$('roleHint').textContent=hint;$('roleCard').hidden=false;
+}
+const pmFmt=x=>{if(!x)return '—';const d=new Date(x);return Number.isFinite(d.getTime())?d.toLocaleString('uk-UA',{timeZone:'Europe/Kyiv'}):'—';};
+const pmStatuses={trial:'Пробний',active:'Активна підписка',unlimited:'Безстроковий доступ',expired:'Термін доступу завершено',frozen:'Підписку заморожено',blocked:'Заблокований',restricted:'Обмежений доступ'};
+function renderTrial(row,state){
+ canActivate=false;$('activate').hidden=true;$('trial').hidden=false;$('pmAccessRefresh').hidden=false;
+ const roles={owner:'Власник',admin:'Адміністратор',master:'Майстер'};
+ const role=row.account_role, st=state?.status;
+ $('trialName').textContent=row.display_name||'—';$('trialRole').textContent=roles[role]||'Невідома роль';
+ const valid=state?.role===role&&Object.hasOwn(pmStatuses,st)&&typeof state.can_write==='boolean'&&Number.isFinite(Date.parse(state.server_time))&&state.can_write===((role==='owner'&&st==='unlimited')||(role==='master'&&['trial','active','unlimited'].includes(st)));
+ const showTrial=role==='master';
+ for(const id of ['trialStartLabel','trialStart','trialEndLabel','trialEnd'])$(id).hidden=!showTrial;
+ $('trialStart').textContent=pmFmt(row.trial_started_at);$('trialEnd').textContent=pmFmt(row.trial_expires_at);
+ const end=Date.parse(state?.access_until), server=Date.parse(state?.server_time);
+ const seconds=st==='frozen'?Number(state.frozen_remaining_seconds):(end-server)/1000;
+ const showRemaining=valid&&role==='master'&&['trial','active','frozen','expired'].includes(st)&&Number.isFinite(seconds);
+ for(const id of ['trialRemainingLabel','trialRemaining'])$(id).hidden=!showRemaining;
+ $('trialRemainingLabel').textContent=st==='frozen'?'Збережено днів':'Залишилось';
+ $('trialRemaining').textContent=showRemaining?Math.max(0,Math.ceil(seconds/86400))+' дн.':'—';
+ const showEnd=valid&&role==='master'&&st!=='unlimited'&&st!=='frozen'&&Number.isFinite(end);
+ $('pmSubEndLabel').hidden=$('pmSubEnd').hidden=!showEnd;$('pmSubEnd').textContent=showEnd?pmFmt(state.access_until):'—';
+ const tag=role==='owner'?'Власник програми':role==='master'?'Профіль майстра':roles[role]||'Обліковий запис';
+ if(!valid){$('trialStatus').textContent='Не визначено';roleCard(tag,'Потрібна перевірка','Не вдалося визначити серверний статус. Оновіть статус доступу.','denied');return false;}
+ $('trialStatus').textContent=pmStatuses[st];
+ const hints={trial:'Пробний період. Особисті тестові картки доступні.',active:'Доступ підтверджено сервером. Особисті тестові картки доступні.',unlimited:role==='owner'?'Пробний період і оплата підписки не застосовуються. Панель керування доступна нижче.':'Індивідуальний безстроковий доступ без адміністративних прав.',expired:'Ваші об’єкти збережені. Для продовження роботи зверніться до власника.',frozen:'Редагування призупинено. Невикористаний час підписки зберігається.',blocked:'Редагування недоступне. Зверніться до власника системи.',restricted:'Адміністративні дозволи ще не підключені.'};
+ const title=st==='trial'?'Пробний доступ · '+Math.max(0,Math.ceil((Date.parse(state.trial_expires_at)-server)/86400000))+' дн.':pmStatuses[st];
+ roleCard(tag,title,hints[st],st==='unlimited'?'owner':state.can_write?'':'denied');return true;
+}
+async function pmReadState(row){
+ const epoch=sessionEpoch,uid=currentUser?.id; if(!uid)throw new Error('Session missing');
+ const {data,error}=await client.rpc('pm_get_access_state');
+ if(!sameWorkspace(epoch)||currentUser?.id!==uid)throw new Error('Session changed');
+ pmState=error?null:data;
+ const valid=renderTrial(row,pmState);
+ if(!valid)pmState=null;
+ pmCheckedAt=Date.now();
+ if(error)throw error;
+ return valid;
+}
+async function pmLoadTariffs(row){
+ const epoch=sessionEpoch;if(!sameWorkspace(epoch))return;
+ const list=$('pmTariffList');list.replaceChildren();$('pmTariffs').hidden=false;
+ const owner=row.account_role==='owner';
+ $('pmTariffHint').textContent=owner?'Перелік тарифів із бази даних. Редагування доступне в панелі керування.':'Доступні тарифні плани. Оплата в тестовій версії ще не підключена.';
+ const {data,error}=await client.from('pixel_master_tariffs').select('name,duration_months,price_uah,ai_per_month,is_enabled').order('duration_months');
+ if(!sameWorkspace(epoch))return;
+ if(error){list.textContent='Не вдалося завантажити тарифи.';return;}
+ const rows=(data||[]).filter(t=>owner||t.is_enabled===true);
+ if(!rows.length){list.textContent='Тарифні плани поки не відкриті для оформлення.';return;}
+ for(const t of rows){const item=document.createElement('div');item.className='pm-item';const info=document.createElement('div');info.className='pm-item-info';const name=document.createElement('strong');name.textContent=t.name;const price=document.createElement('small');price.textContent=t.price_uah===null?'Ціну не встановлено':Number(t.price_uah).toLocaleString('uk-UA',{maximumFractionDigits:2})+' грн за '+t.duration_months+' міс.';const ai=document.createElement('small');ai.textContent=t.ai_per_month===null?'AI-ліміт не встановлено':'AI: '+t.ai_per_month+' на місяць';info.append(name);const meta=document.createElement('div');meta.className='pm-tariff-meta';for(const pair of [['Вартість',price.textContent],['AI-ліміт',ai.textContent],...(owner?[['Статус',t.is_enabled?'Увімкнено':'Вимкнено']]:[])]){for(const val of pair){const span=document.createElement('span');span.textContent=val;meta.append(span);}}info.append(meta);item.append(info);list.append(item);}
+}
+async function loadAccount(expectedId=currentUser?.id){
+ const epoch=sessionEpoch;
+ openingUser=expectedId||null;
+ if(!checkSessionStorage())return false;
+ pmClear();
+ canActivate=false;$('roleCard').hidden=true;$('trial').hidden=true;$('activate').hidden=true;
+ const {data,error}=await client.auth.getUser();if(epoch!==sessionEpoch||!checkSessionStorage())return false;
+ if(error||!data?.user){guest();status('Сесію не знайдено. Увійдіть повторно.',true);return false;}
+ if(expectedId&&data.user.id!==expectedId){forgetWorkspace();return false;}
+ currentUser=data.user;openingUser=null;
+ if(!sameWorkspace(epoch))return false;
+ $('auth').hidden=true;$('account').hidden=false;$('accountEmail').textContent=currentUser.email||'';
+ if(!currentUser.email_confirmed_at){status('Електронна пошта ще не підтверджена.',true);return true;}
+ const {data:row,error:readError}=await client.from('pixel_master_accounts').select('display_name,trial_started_at,trial_expires_at,access_status,account_role').eq('user_id',currentUser.id).maybeSingle();
+ if(!sameWorkspace(epoch))return false;
+ if(readError)throw readError;
+ if(row){
+   let valid=false;
+   try{valid=await pmReadState(row);}catch{}
+   if(!sameWorkspace(epoch))return false;
+   status(valid?'Роль та статус отримано з бази даних.':'Не вдалося визначити доступ. Оновіть статус доступу.',!valid,valid);
+   if(valid&&['owner','master'].includes(row.account_role)&&!['blocked','restricted'].includes(pmState.status)){
+     pmSetAccess(row);
+     try{await pmLoad();}catch(e){if(sameWorkspace(epoch))pmMessage('Не вдалося завантажити об’єкти. '+errorMessage(e),true);}
+     if(!sameWorkspace(epoch))return false;
+     try{await pmLoadTariffs(row);}catch(e){if(sameWorkspace(epoch))$('pmTariffList').textContent='Не вдалося завантажити тарифи.';}
+     if(!sameWorkspace(epoch))return false;
+     if(row.account_role==='owner'&&pmState?.status==='unlimited'){
+       try{await ownOpen();}catch(e){if(sameWorkspace(epoch))ownMessage('Не вдалося завантажити панель. '+errorMessage(e),true);}
+     }
+   }
+ }
+ else{roleCard('НОВИЙ ОБЛІКОВИЙ ЗАПИС','Пробний доступ ще не активовано','Після активації роль майстра визначається сервером.');canActivate=true;$('activate').hidden=false;$('activate').elements.displayName.value=currentUser.user_metadata?.display_name||'';status('Електронну пошту підтверджено. Активуйте пробний період для перевірки серверної функції.');}return true;
+}
+
+// Редагування картки звіряє збережену версію з поточною датою зміни.
+let pmAccount=null,pmState=null,pmCheckedAt=0,pmEdit=null,pmRows=[],pmOffset=0;
+const pmPage=50;
+function pmMessage(message,error=false){$('pmStatus').textContent=message;$('pmStatus').classList.toggle('error',error);$('pmStatus').classList.toggle('ok',!error&&!!message);}
+function pmClear(){
+ for(const id of ['accountEmail','roleTag','roleAccess','roleHint','trialName','trialRole','trialStart','trialEnd','trialStatus','trialRemaining','pmSubEnd','pmAccess','pmTariffHint','ownActionHint'])$(id).textContent='';
+ $('activate').reset();
+ pmAccount=null;pmState=null;pmCheckedAt=0;$('pmAccessRefresh').hidden=true;$('pmTariffs').hidden=true;$('pmTariffList').replaceChildren();ownClear();pmEdit=null;pmRows=[];pmOffset=0;$('pmObjects').hidden=true;$('pmList').replaceChildren();$('pmMore').hidden=true;pmResetForm();$('pmForm').hidden=true;pmMessage('');}
+function pmWritable(){
+ if(!currentUser?.email_confirmed_at||!pmAccount||pmState?.can_write!==true)return false;
+ if(pmState.status==='unlimited')return true;
+ const remaining=Date.parse(pmState.access_until)-Date.parse(pmState.server_time);
+ return ['trial','active'].includes(pmState.status)&&Number.isFinite(remaining)&&remaining>Math.max(0,Date.now()-pmCheckedAt);
+}
+const pmPlanKey='authTestPlan04';
+const pmObjectData=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+const pmDimensionOk=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0.1&&n<=100;
+function pmReadPlan(value){
+ const plan=value?.[pmPlanKey];
+ return plan?.version===1&&plan.kind==='rectangle'&&
+   pmDimensionOk(plan.widthM)&&pmDimensionOk(plan.lengthM)?plan:null;
+}
+function pmPlanInputs(plan){
+ $('pmPlanDimensions').hidden=!plan;
+ $('pmPlanAdd').hidden=!!plan;
+ for(const [id,value] of [['pmPlanWidth',plan?.widthM],['pmPlanLength',plan?.lengthM]]){
+   const field=$(id);
+   field.disabled=!plan;
+   field.required=!!plan;
+   field.value=value??'';
+ }
+}
+function pmPlanPreview(plan){
+ const figure=document.createElement('figure');
+ figure.className='pm-test-plan';
+ const canvas=document.createElement('canvas');
+ canvas.width=200;
+ canvas.height=104;
+ const ctx=canvas.getContext('2d');
+ if(ctx){
+   const scale=Math.min(180/plan.widthM,88/plan.lengthM);
+   const w=plan.widthM*scale,h=plan.lengthM*scale;
+   ctx.fillStyle='#184473';
+   ctx.strokeStyle='#8ad9ff';
+   ctx.lineWidth=2;
+   ctx.fillRect((200-w)/2,(104-h)/2,w,h);
+   ctx.strokeRect((200-w)/2,(104-h)/2,w,h);
+ }
+ canvas.setAttribute('aria-hidden','true');
+ const caption=document.createElement('figcaption');
+ const fmt=new Intl.NumberFormat('uk-UA',{maximumFractionDigits:2});
+ caption.textContent='Тестовий план · '+fmt.format(plan.widthM)+' × '+fmt.format(plan.lengthM)+' м · '+fmt.format(plan.widthM*plan.lengthM)+' м²';
+ figure.append(canvas,caption);
+ return figure;
+}
+$('pmPlanAdd').onclick=()=>{
+ if(pending||!pmEdit||!pmWritable())return;
+ pmPlanInputs({widthM:4,lengthM:3});
+ $('pmPlanWidth').focus();
+};
+function pmResetForm(){pmEdit=null;$('pmPlanFields').hidden=true;pmPlanInputs(null);$('pmForm').reset();$('pmTitleLabel').textContent='Назва нового об’єкта';$('pmSave').textContent='Створити об’єкт';$('pmCancel').hidden=true;}
+function pmSetAccess(row){pmAccount=row;$('pmObjects').hidden=false;const write=pmWritable();$('pmForm').hidden=!write;$('pmAccess').textContent=write?'Доступні назви та прямокутні тестові плани.':'Режим перегляду. Створення та редагування недоступні.';if(!write)pmResetForm();}
+function pmRender(){const list=$('pmList');list.replaceChildren();if(!pmRows.length){const p=document.createElement('p');p.className='helper';p.textContent='Поки немає особистих об’єктів.';list.append(p);return;}
+ for(const row of pmRows){const item=document.createElement('div');item.className='pm-item';const info=document.createElement('div');info.className='pm-item-info';const name=document.createElement('strong');name.textContent=row.title;const date=document.createElement('small');date.textContent='Створено: '+new Date(row.created_at).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv'});info.append(name,date);const plan=pmReadPlan(row.object_data);if(plan)info.append(pmPlanPreview(plan));item.append(info);if(pmWritable()){const b=document.createElement('button');b.type='button';b.className='secondary';b.dataset.pmEdit='1';b.textContent='Змінити';b.disabled=pending;b.onclick=()=>{if(pending||!pmWritable())return;pmEdit={id:row.id,updatedAt:row.updated_at,objectData:row.object_data};
+ $('pmPlanFields').hidden=!pmObjectData(row.object_data);
+ pmPlanInputs(plan);$('pmTitle').value=row.title;$('pmTitleLabel').textContent='Назва об’єкта';$('pmSave').textContent='Зберегти зміни';$('pmCancel').hidden=false;$('pmTitle').focus();};item.append(b);}list.append(item);}
+}
+async function pmLoad(more=false){if(!currentUser||!pmAccount)return;const epoch=sessionEpoch,uid=currentUser.id;const offset=more?pmOffset:0;pmMessage('Завантаження…');const {data,error}=await client.from('pixel_master_objects').select('id,title,created_at,updated_at,object_data').eq('user_id',uid).order('created_at',{ascending:false}).order('id',{ascending:false}).range(offset,offset+pmPage-1);if(!sameWorkspace(epoch))return;if(error)throw error;pmRows=more?[...pmRows,...(data||[])]:data||[];pmOffset=offset+(data||[]).length;$('pmMore').hidden=(data||[]).length<pmPage;pmSetAccess(pmAccount);pmRender();pmMessage('Завантажено карток: '+pmRows.length);}
+function pmRun(fn){const epoch=sessionEpoch;return run(async()=>{try{await fn();}catch(e){if(sameWorkspace(epoch))pmMessage('Не вдалося виконати дію. '+errorMessage(e),true);}});}
+$('pmAccessRefresh').onclick=()=>run(()=>loadAccount());
+$('pmRefresh').onclick=()=>pmRun(async()=>{pmResetForm();await loadAccount();});
+$('pmMore').onclick=()=>pmRun(()=>pmLoad(true));
+$('pmCancel').onclick=pmResetForm;
+$('pmForm').onsubmit=e=>{
+ e.preventDefault();
+ if(pending)return;
+ const title=$('pmTitle').value.trim();
+ if(!title||title.length>120){
+   pmMessage('Вкажіть назву від 1 до 120 символів.',true);
+   return;
+ }
+ if(!pmWritable()){
+   pmMessage('Редагування недоступне. Оновіть список.',true);
+   return;
+ }
+ const edit=pmEdit;
+ if(edit&&!edit.updatedAt){
+   pmMessage('Не вдалося визначити версію картки. Скопіюйте чернетку й оновіть список.',true);
+   return;
+ }
+ const patch={title};
+ const planEdited=!!edit&&!$('pmPlanFields').hidden&&!$('pmPlanDimensions').hidden;
+ if(planEdited){
+   const widthM=$('pmPlanWidth').valueAsNumber;
+   const lengthM=$('pmPlanLength').valueAsNumber;
+   if(!pmDimensionOk(widthM)||!pmDimensionOk(lengthM)){
+     pmMessage('Вкажіть ширину та довжину від 0,1 до 100 м.',true);
+     return;
+   }
+   patch.object_data={...edit.objectData,[pmPlanKey]:{version:1,kind:'rectangle',widthM,lengthM}};
+ }
+ pmRun(async()=>{
+   const epoch=sessionEpoch,uid=currentUser.id;
+   pmMessage('Перевірка доступу…');
+   try{await pmReadState(pmAccount);}catch(e){
+     if(!sameWorkspace(epoch))return;
+     pmState=null;
+     pmSetAccess(pmAccount);
+     pmRender();
+     throw e;
+   }
+   if(!sameWorkspace(epoch))return;
+   if(['blocked','restricted'].includes(pmState?.status)){
+     await loadAccount(uid);
+     return;
+   }
+   if(!pmWritable()){
+     pmSetAccess(pmAccount);
+     pmRender();
+     pmMessage('Редагування недоступне за поточним статусом.',true);
+     return;
+   }
+   pmMessage('Збереження…');
+   // Передаємо дату зміни без округлення, зі всіма мікросекундами.
+   const result=edit
+     ?await client.from('pixel_master_objects').update(patch)
+       .eq('id',edit.id).eq('user_id',uid)
+       .eq('updated_at',edit.updatedAt).select('id')
+     :await client.from('pixel_master_objects').insert({title}).select('id').single();
+   if(!sameWorkspace(epoch))return;
+   if(result.error)throw result.error;
+   const saved=edit?result.data?.length===1:!!result.data;
+   if(!saved){
+     pmMessage('Картка змінилася або стала недоступною. Чернетка залишилася у формі. Запишіть потрібні зміни перед тим, як натиснути «Оновити список».',true);
+     return;
+   }
+   pmResetForm();
+   try{
+     await pmLoad();
+     if(sameWorkspace(epoch))pmMessage(edit?(planEdited?'Зміни плану збережено.':'Назву збережено.'):'Тестовий об’єкт створено.');
+   }catch(e){
+     if(sameWorkspace(epoch))pmMessage('Збережено, але список не оновився. Натисніть «Оновити список».',true);
+   }
+ });
+};
+
+// Responsive brand: measure the unbroken label in its actual font and available width.
+const brandTitle=$('brandTitle');
+const brandMeasure=document.createElement('span');brandMeasure.className='brand-measure';brandMeasure.textContent='POTOLOK-MASTER';brandTitle.append(brandMeasure);brandMeasure.setAttribute('aria-hidden','true');
+function fitBrand(){brandTitle.classList.toggle('single-line',brandMeasure.getBoundingClientRect().width<=brandTitle.clientWidth);}
+if(typeof ResizeObserver==='function'){new ResizeObserver(fitBrand).observe(brandTitle);}window.addEventListener('resize',fitBrand);if(document.fonts)document.fonts.ready.then(fitBrand);fitBrand();
+// OWNER UI. All authority remains in the database RPCs.
+let ownRows=[],ownTariffRows=[],ownTab='Masters',ownRequest=null;
+function ownAllowed(){return !!currentUser?.email_confirmed_at&&pmAccount?.account_role==='owner'&&pmState?.role==='owner'&&pmState?.status==='unlimited'&&pmState?.can_write===true;}
+function ownMessage(msg,err=false){$('ownStatus').textContent=msg;$('ownStatus').classList.toggle('error',err);$('ownStatus').classList.toggle('ok',!err&&!!msg);}
+function ownClear(){ownRows=[];ownTariffRows=[];ownRequest=null;$('pmOwner').hidden=true;for(const id of ['ownMasterSelect','ownMasterInfo','ownTariffForms','ownHistoryList','ownAction','ownPlan'])$(id).replaceChildren();$('ownActionForm').reset();$('ownActionForm').hidden=true;ownMessage('');}
+function ownNode(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function ownOption(select,value,text){const o=ownNode('option',text);o.value=value;select.append(o);}
+function ownDetails(parent,pairs){const d=ownNode('dl');for(const [k,v] of pairs)d.append(ownNode('dt',k),ownNode('dd',v??'—'));parent.append(d);}
+async function ownRpc(name,args={}){if(!ownAllowed())throw {code:'42501'};const epoch=sessionEpoch;const {data,error}=await client.rpc(name,args);if(!sameWorkspace(epoch)||!ownAllowed())throw {code:'42501'};if(error)throw error;return data;}
+function ownRun(fn){const epoch=sessionEpoch;return run(async()=>{try{if(!ownAllowed())throw {code:'42501'};await fn();}catch(e){if(sameWorkspace(epoch))ownMessage('Не вдалося підтвердити дію. '+errorMessage(e)+' Перед повтором оновіть дані та перевірте журнал.',true);}});}
+function ownSwitch(tab){ownTab=tab;for(const t of ['Masters','Tariffs','History']){$('own'+t).hidden=t!==tab;$('ownTab'+t).setAttribute('aria-pressed',String(t===tab));}}
+async function ownOpen(){$('pmOwner').hidden=false;ownSwitch(ownTab);if(ownTab==='Masters')await ownLoadMasters();if(ownTab==='Tariffs')await ownLoadTariffs();if(ownTab==='History')await ownLoadHistory();}
+async function ownFetchTariffs(){if(!ownAllowed())throw {code:'42501'};const epoch=sessionEpoch;const {data,error}=await client.from('pixel_master_tariffs').select('name,duration_months,price_uah,ai_per_month,is_enabled').order('duration_months');if(error)throw error;if(!sameWorkspace(epoch)||!ownAllowed())throw {code:'42501'};ownTariffRows=data||[];}
+async function ownLoadMasters(){const selected=$('ownMasterSelect').value;$('ownActionForm').hidden=true;ownRows=await ownRpc('pm_owner_list_masters')||[];await ownFetchTariffs();const sel=$('ownMasterSelect');sel.replaceChildren();for(const r of ownRows)ownOption(sel,r.user_id,(r.display_name||'Без імені')+' · '+(r.email||'—'));if(ownRows.some(r=>r.user_id===selected))sel.value=selected;ownRenderMaster();}
+const ownActions={extend:'Продовжити доступ (дні)',block:'Заблокувати',unblock:'Розблокувати',freeze:'Заморозити підписку',unfreeze:'Відновити підписку',unlimited:'Надати безстроковий доступ',finite:'Скасувати безстроковий доступ',activate:'Активувати тариф вручну'};
+function ownRenderMaster(){const row=ownRows.find(r=>r.user_id===$('ownMasterSelect').value), info=$('ownMasterInfo');info.replaceChildren();$('ownActionForm').hidden=!row;if(!row){info.textContent='Зареєстрованих майстрів немає.';return;}ownDetails(info,[['Ім’я',row.display_name],['Email',row.email],['Реєстрація',pmFmt(row.registered_at)],['Статус',pmStatuses[row.effective_status]||row.effective_status],['Пробний період до',pmFmt(row.trial_expires_at)],['Доступ до',row.is_unlimited?'Безстроково':pmFmt(row.access_until)],...(row.frozen_at?[['Заморожено',pmFmt(row.frozen_at)]]:[])]);const a=$('ownAction');a.replaceChildren();ownOption(a,'','Оберіть дію');let acts=[];const st=row.effective_status;if(st==='blocked')acts=['unblock'];else if(st==='frozen')acts=['unfreeze','block'];else if(st==='unlimited')acts=['finite','block'];else if(['trial','active','expired'].includes(st)){acts=['extend','unlimited','block'];if(st==='active')acts.push('freeze');if(ownTariffRows.some(t=>t.is_enabled))acts.push('activate');}for(const x of acts)ownOption(a,x,ownActions[x]);$('ownReason').value='';ownRenderAction();}
+function ownRenderAction(){const a=$('ownAction').value;$('ownDaysWrap').hidden=a!=='extend';$('ownDays').required=a==='extend';$('ownPlanWrap').hidden=a!=='activate';$('ownPlan').required=a==='activate';$('ownPlan').replaceChildren();for(const t of ownTariffRows.filter(t=>t.is_enabled))ownOption($('ownPlan'),String(t.duration_months),t.name+' · '+t.price_uah+' грн');$('ownActionHint').textContent=({activate:'Ручна активація доступу. Не є записом про отримання оплати; AI не нараховується.',extend:'Дні додаються до чинного доступу або від поточної дати, якщо доступ завершився.',block:'Редагування буде заборонено. Строк доступу продовжує спливати.',freeze:'Лише чинна скінченна підписка після пробного періоду.',finite:'Попередній строк відновлюється без компенсації часу.',unfreeze:'Невикористаний час підписки відновлюється.'})[a]||'';}
+$('ownMasterSelect').onchange=ownRenderMaster;$('ownAction').onchange=ownRenderAction;
+$('ownActionForm').onsubmit=e=>{e.preventDefault();if(pending||!ownAllowed())return;const row=ownRows.find(r=>r.user_id===$('ownMasterSelect').value);const action=$('ownAction').value,reason=$('ownReason').value.trim(),days=Number($('ownDays').value),months=Number($('ownPlan').value);if(!row||!Object.hasOwn(ownActions,action)||!reason){ownMessage('Оберіть майстра, дію та вкажіть причину.',true);return;}if(action==='extend'&&(!Number.isInteger(days)||days<1||days>3650))return;if(action==='activate'&&!ownTariffRows.some(t=>t.is_enabled&&t.duration_months===months))return;if(!confirm(ownActions[action]+'?\nМайстер: '+(row.email||row.display_name)+'\n'+(action==='extend'?days+' дн.\n':action==='activate'?months+' міс.\n':'')+'Причина: '+reason))return;ownRun(async()=>{const base={p_user_id:row.user_id,p_reason:reason};let name,args;switch(action){case 'extend':name='pm_extend_access';args={...base,p_days:days};break;case 'block':case 'unblock':name='pm_set_block';args={...base,p_block:action==='block'};break;case 'freeze':case 'unfreeze':name='pm_set_freeze';args={...base,p_freeze:action==='freeze'};break;case 'unlimited':case 'finite':name='pm_set_unlimited';args={...base,p_unlimited:action==='unlimited'};break;case 'activate':{name='pm_activate_tariff';const key=JSON.stringify([row.user_id,months,reason]);if(ownRequest?.key!==key)ownRequest={key,id:crypto.randomUUID()};args={...base,p_months:months,p_request_id:ownRequest.id};break;}default:return;}await ownRpc(name,args);if(action==='activate')ownRequest=null;try{await ownLoadMasters();ownMessage('Дію виконано. Список оновлено.');}catch(e){$('ownActionForm').hidden=true;ownMessage('Дію виконано, але список не оновився. Не повторюйте дію; натисніть «Оновити майстрів».',true);}});};
+async function ownLoadTariffs(){await ownFetchTariffs();const list=$('ownTariffForms');list.replaceChildren();for(const t of ownTariffRows){const form=ownNode('form',undefined,'pm-item');form.append(ownNode('strong',t.name));function field(label,type,value){const l=ownNode('label',label),i=ownNode('input');i.type=type;if(type==='checkbox')i.checked=value;else i.value=value??'';l.append(i);form.append(l);return i;}const price=field('Вартість за весь період, грн','number',t.price_uah);price.min='0';price.max='9999999999.99';price.step='0.01';const ai=field('AI-ліміт на місяць','number',t.ai_per_month);ai.min='0';ai.max='2147483647';ai.step='1';const enabled=field('Увімкнути тариф','checkbox',t.is_enabled);const save=ownNode('button','Зберегти тариф');save.type='submit';form.append(save);form.onsubmit=e=>{e.preventDefault();if(pending||!ownAllowed())return;const p=price.value.trim()===''?null:Number(price.value),a=ai.value.trim()===''?null:Number(ai.value),on=enabled.checked;if((p!==null&&(!Number.isFinite(p)||p<0))||(a!==null&&(!Number.isInteger(a)||a<0))||(on&&(p===null||a===null))){ownMessage('Вкажіть коректну ціну та AI-ліміт для увімкненого тарифу.',true);return;}if(!confirm('Зберегти тариф «'+t.name+'»?\n'+(on?'Тариф буде видимий майстрам.':'Тариф буде приховано від майстрів.')))return;ownRun(async()=>{await ownRpc('pm_update_tariff',{p_months:t.duration_months,p_price:p,p_ai:a,p_enabled:on});try{await ownLoadTariffs();await pmLoadTariffs(pmAccount);ownMessage('Тариф збережено.');}catch(e){ownMessage('Тариф збережено, але список не оновився. Оновіть тарифи.',true);}});};list.append(form);}if(!ownTariffRows.length)list.textContent='Тарифи відсутні.';}
+async function ownLoadHistory(){const rows=await ownRpc('pm_owner_access_history',{p_limit:100})||[],list=$('ownHistoryList');list.replaceChildren();if(!rows.length){list.textContent='Журнал поки порожній.';return;}const names={};for(const r of ownRows)names[r.user_id]=r.email||r.display_name;for(const r of rows){const item=ownNode('div',undefined,'pm-item');item.append(ownNode('strong',r.action),ownNode('p',pmFmt(r.created_at),'helper'));ownDetails(item,[['Майстер',names[r.user_id]||r.user_id],['Виконавець',r.actor_id===currentUser.id?'Ви':r.actor_id],['Причина',r.reason],['Днів додано',String(r.days_added)],['Попередній строк',pmFmt(r.previous_until)],['Новий строк',pmFmt(r.new_until)],...(r.tariff_months?[['Тариф',r.tariff_months+' міс.'],['Ціна тарифу',r.tariff_price_uah+' грн'],['AI на місяць',String(r.tariff_ai_per_month)]]:[])]);list.append(item);}}
+for(const t of ['Masters','Tariffs','History'])$('ownTab'+t).onclick=()=>ownRun(async()=>{ownMessage('');ownSwitch(t);if(t==='Masters')await ownLoadMasters();if(t==='Tariffs')await ownLoadTariffs();if(t==='History')await ownLoadHistory();});
+$('ownRefreshMasters').onclick=()=>ownRun(async()=>{await ownLoadMasters();ownMessage('Список оновлено.');});$('ownRefreshTariffs').onclick=()=>ownRun(async()=>{await ownLoadTariffs();ownMessage('Тарифи оновлено.');});$('ownRefreshHistory').onclick=()=>ownRun(async()=>{await ownLoadHistory();ownMessage('Журнал оновлено.');});
+
+function showCode(type,email='',message=''){
+ verificationToken=null;codeType=type==='recovery'?'recovery':'email';
+ $('codeForm').reset();$('codeForm').elements.email.value=email;
+ $('codeTitle').textContent=codeType==='recovery'?'Код відновлення пароля':'Підтвердження електронної пошти';
+ $('codeHint').textContent='Введіть код з останнього листа POTOLOK-MASTER. Код і кнопка в листі — два способи однієї перевірки. Після використання одного інший стає недійсним.';
+ $('codeSubmit').textContent=codeType==='recovery'?'Продовжити відновлення':'Підтвердити пошту';
+ guest('codePanel');status(message);
+}
+async function finishVerification(data,type){
+ if(!data?.session)throw {code:'session_not_found'};
+ if(type==='recovery'){beginReset(data.user||data.session.user);return;}
+ const email=data.user?.email||data.session.user?.email||'';
+ const {error:outError}=await client.auth.signOut({scope:'local'});
+ if(outError){await loadAccount();return;}
+ markRecovery(null);showLogin(email);status('Електронну пошту підтверджено! Тепер увійдіть зі своїм паролем.',false,true);
+}
+function beginReset(user){if(!user?.id){showLogin('','Сесію відновлення не знайдено. Запросіть новий лист.',true);return;}markRecovery(user.id);$('resetForm').reset();showPanel('resetPanel');status('Встановіть новий пароль для POTOLOK-MASTER.',false,true);}
+$('showLogin').onclick=()=>showLogin($('register').elements.email.value.trim());
+$('showRegister').onclick=()=>{showPanel('registerPanel');status('');};
+$('showForgot').onclick=()=>{$('forgot').elements.email.value=$('login').elements.email.value.trim();showPanel('forgotPanel');status('');};
+$('showResend').onclick=()=>{$('resendForm').elements.email.value=$('login').elements.email.value.trim();showPanel('resendPanel');status('');};
+$('forgotBack').onclick=()=>showLogin($('forgot').elements.email.value.trim());
+$('resendBack').onclick=()=>showLogin($('resendForm').elements.email.value.trim());
+$('verifyBack').onclick=()=>{verificationToken=null;showLogin();};
+$('showEmailCode').onclick=()=>showCode('email',$('login').elements.email.value.trim());
+$('showRecoveryCode').onclick=()=>showCode('recovery',$('forgot').elements.email.value.trim());
+$('resendCode').onclick=()=>showCode('email',$('resendForm').elements.email.value.trim());
+$('verifyUseCode').onclick=()=>showCode(tokenType);
+$('codeBack').onclick=()=>{const email=$('codeForm').elements.email.value.trim();$('codeForm').reset();showLogin(email);};
+$('codeResend').onclick=()=>{const email=$('codeForm').elements.email.value.trim();$('codeForm').reset();if(codeType==='recovery'){$('forgot').elements.email.value=email;showPanel('forgotPanel');}else{$('resendForm').elements.email.value=email;showPanel('resendPanel');}status('');};
+$('codeForm').onsubmit=e=>{e.preventDefault();const f=e.currentTarget.elements;const email=f.email.value.trim(),token=f.otp.value.replace(/\s/g,'');if(!/^\d{6,10}$/.test(token)){status('Введіть цифровий код із листа без сторонніх символів.',true);return;}const type=codeType;run(async()=>{status('Перевірка коду…');const {data,error}=await client.auth.verifyOtp({email,token,type});f.otp.value='';if(error)throw error;await finishVerification(data,type);});};
+$('register').onsubmit=e=>{e.preventDefault();const f=e.currentTarget.elements;if(f.password.value!==f.confirm.value){status('Паролі не збігаються.',true);return;}const name=f.displayName.value.trim();if(!name){status('Вкажіть ім’я.',true);return;}run(async()=>{status('Надсилання запиту…');const email=f.email.value.trim();const {data,error}=await client.auth.signUp({email,password:f.password.value,options:{data:{display_name:name},emailRedirectTo:REDIRECT}});if(error)throw error;$('register').reset();if(data.session){markRecovery(null);await loadAccount(data.session.user?.id);return;}showCode('email',email,'Запит прийнято. Перевірте пошту та «Спам». Натисніть кнопку в останньому листі або введіть код тут. Повторна реєстрація не замінює пароль.');});};
+$('login').onsubmit=e=>{e.preventDefault();const f=e.currentTarget.elements;run(async()=>{status('Вхід…');const {data,error}=await client.auth.signInWithPassword({email:f.email.value.trim(),password:f.password.value});f.password.value='';if(error)throw error;markRecovery(null);await loadAccount(data.user?.id);});};
+$('forgot').onsubmit=e=>{e.preventDefault();const email=e.currentTarget.elements.email.value.trim();run(async()=>{status('Надсилання запиту…');const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:REDIRECT});if(error)throw error;showCode('recovery',email,'Якщо обліковий запис існує, лист для відновлення надіслано. Відкрийте останній лист або введіть код тут.');});};
+$('resendForm').onsubmit=e=>{e.preventDefault();const email=e.currentTarget.elements.email.value.trim();run(async()=>{status('Надсилання запиту…');const {error}=await client.auth.resend({type:'signup',email,options:{emailRedirectTo:REDIRECT}});if(error)throw error;showCode('email',email,'Якщо пошту ще не підтверджено, новий лист надіслано. Використовуйте кнопку або код з останнього листа.');});};
+$('verifyButton').onclick=()=>run(async()=>{if(!verificationToken)return;status('Перевірка посилання…');const token=verificationToken;const {data,error}=await client.auth.verifyOtp({token_hash:token,type:tokenType});if(error||!data?.session){showCode(tokenType,'',errorMessage(error||{code:'session_not_found'}));status(errorMessage(error||{code:'session_not_found'}),true);return;}verificationToken=null;await finishVerification(data,tokenType);});
+$('resetForm').onsubmit=e=>{e.preventDefault();const f=e.currentTarget.elements;if(f.password.value!==f.confirm.value){status('Паролі не збігаються.',true);return;}run(async()=>{status('Збереження нового пароля…');const epoch=sessionEpoch;const {data:userData,error:userError}=await client.auth.getUser();if(epoch!==sessionEpoch||!checkSessionStorage())return;if(userError||!userData?.user||userData.user.id!==recoveryUser){showLogin('','Сесія відновлення недійсна. Запросіть новий лист.',true);return;}const {error}=await client.auth.updateUser({password:f.password.value});if(epoch!==sessionEpoch||!checkSessionStorage())return;if(error)throw error;const email=userData.user.email||'';$('resetForm').reset();markRecovery(null);const {error:outError}=await client.auth.signOut({scope:'local'});if(outError){await loadAccount();status('Пароль оновлено. Ви увійшли в кабінет.',false,true);return;}showLogin(email,'Пароль змінено. Увійдіть із новим паролем.');status('Пароль змінено. Увійдіть із новим паролем.',false,true);});};
+$('resetCancel').onclick=()=>run(async()=>{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;markRecovery(null);$('resetForm').reset();showLogin('','Відновлення скасовано.');});
+$('activate').onsubmit=e=>{e.preventDefault();const name=e.currentTarget.elements.displayName.value.trim();if(!name)return;run(async()=>{if(!currentUser?.email_confirmed_at)throw {code:'email_not_confirmed'};if(!canActivate){status('Активація недоступна для цього облікового запису.',true);return;}status('Активація…');const epoch=sessionEpoch;const {error}=await client.rpc('pixel_master_activate_trial',{p_display_name:name});if(!sameWorkspace(epoch))return;if(error)throw error;await loadAccount();});};
+$('logout').onclick=()=>run(async()=>{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;markRecovery(null);showLogin('','Ви вийшли з тестового кабінету.');});
+watchSession();
+run(async()=>{
+ if(directLink){if(!verificationToken||!['email','recovery'].includes(tokenType)){showLogin('','Посилання недійсне. Запросіть новий лист.',true);return;}$('verifyTitle').textContent=tokenType==='recovery'?'Відновлення пароля':'Підтвердження реєстрації';$('verifyText').textContent=tokenType==='recovery'?'Натисніть кнопку, щоб перейти до створення нового пароля.':'Натисніть кнопку, щоб підтвердити свою електронну пошту.';$('verifyButton').textContent=tokenType==='recovery'?'Продовжити відновлення':'Підтвердити електронну пошту';showPanel('verifyPanel');status('');return;}
+ if(hasLinkError){showLogin('','Посилання недійсне або вже використане. Запросіть новий лист, або увійдіть, якщо пошту підтверджено.',true);return;}
+ const {data,error}=await client.auth.getSession();
+ if(error||((hadCode||hadRecoveryFragment)&&!data?.session)){cleanUrl();showLogin('','Не вдалося відновити сесію за посиланням. Якщо пошту підтверджено, увійдіть або відновіть пароль.',true);return;}
+ if(data?.session){const user=data.session.user;if(recoveryEvent||hadRecoveryFragment||savedRecovery()===user.id){beginReset(user);return;}await loadAccount(user.id);return;}
+ if(hadCode){cleanUrl();showLogin('','Якщо пошту вже підтверджено, увійдіть або відновіть пароль.');return;}
+ guest('loginPanel');status('Готово до тестового входу або реєстрації.');
+});
+})();
+</script></body></html>
+
