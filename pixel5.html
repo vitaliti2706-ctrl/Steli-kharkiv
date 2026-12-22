@@ -183,7 +183,7 @@ function pixelClientEstimateNameQA36(item) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- RC3 CUT VISUAL ARC: canonical radius + local production scale -->
-<title>POTOLOK MASTER 7.9.14.39</title>
+<title>POTOLOK MASTER 7.9.14.42</title>
 <!-- TEST 8: repair catalog save ReferenceError (undefined existingManualIndex); preserve drawing and price calculation. -->
 <!-- 43(23): room 3/custom contour opening fixed -->
 <!-- 43(22): decimal input fixed for narrow areas and projections -->
@@ -1020,7 +1020,7 @@ th:nth-child(2),th:nth-child(3),th:nth-child(4),td:nth-child(2),td:nth-child(3),
 </head>
 <!-- B4.8: DRAW LINE SCALE X4 ONLY; PX_PER_METER4407=320; no other logic changed -->
 <body>
-<div id="pixelTest17Mark" role="status" aria-label="POTOLOK MASTER 7.9.14.39">POTOLOK MASTER 7.9.14.39</div>
+<div id="pixelTest17Mark" role="status" aria-label="POTOLOK MASTER 7.9.14.42">POTOLOK MASTER 7.9.14.42</div>
 <!-- QA35 CONTROL MARKER: visual-only; source logic unchanged -->
 <header class="header"><div class="wrap nav"><a class="logo" href="../index.html">Potolok<span>.in.ua</span></a><div class="menu"><a href="../index.html">Головна</a><a href="../gallery.html">Наші роботи</a><a href="#app">POTOLOK MASTER</a></div><a class="phone" href="tel:+380974546713">097 454 67 13</a><a class="tg-top" href="https://t.me/Potolok_in_ua">Фото в TG</a></div></header>
 
@@ -1756,7 +1756,7 @@ let selectedObjectIndex=-1,objectDragIndex=-1,objectDragOffset=[0,0],customPoint
 let plannerZoom=1,plannerView={x:0,y:0,w:800,h:600};
 let rotationDragIndex=-1,rotationStartAngle=0,rotationBase=0,resizeDragIndex=-1;
 let projectRooms=[],activeRoomId=null,roomSyncLock=false;
-/* POTOLOK MASTER 7.9.14.39. Editor lifetime and ownership of room geometry.
+/* POTOLOK MASTER 7.9.14.42. Editor lifetime and ownership of room geometry.
    Each opening has its own generation, including A -> B -> A. */
 const pxPlan34=(()=>{
   const copy=x=>JSON.parse(JSON.stringify(x));
@@ -2356,6 +2356,34 @@ function resetRoomWorkspace(name='Нова кімната'){
   renderSegmentInputs();buildRoomFromSegments(false);renderPalette();updateAISpec();recalc();
   roomSyncLock=false;
 }
+function procurementReplacement(r, extras, kind, amount) {
+  const draft = r?.productionDraft4408 || {};
+  if (draft.dualPricing795?.mode === 'catalog' || !(amount > 0)) return null;
+  const order = draft.test17Order || {};
+  const normalize = value => String(value || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const override = order.overrides?.['perimeter:'+kind];
+  const catalogName = normalize(override?.catalogName || override?.catalogTitle);
+  const matches = extras.filter(item => {
+    const name = item.name || item.title || '';
+    const qty = Number(String(item.qty ?? '').replace(',', '.'));
+    const unit = normalize(item.unit);
+    if (!(qty >= amount - .015) || !name) return false;
+    if (kind === 'canvas') {
+      const purchased = Number(draft.test33Procurement79?.filmPurchaseArea);
+      const color = r.filmColorRC35 || draft.filmColorRC35;
+      const texture = r.filmPackage4317?.texture || r.calcTexture || r.texture;
+      return /^(м2|м²|m2|m²)$/u.test(unit) && (color?.white !== false) &&
+        (!texture || /matte|мат/iu.test(texture)) &&
+        /^полотно.*msd\s*premium.*мат.*білий\s+30[13]$/iu.test(name.trim()) &&
+        qty >= (purchased || amount) - .015;
+    }
+    if (!/^(м|мп|m)$/u.test(unit) || !catalogName || normalize(name) !== catalogName) return false;
+    const ordered = Number(override.qty);
+    return qty >= (ordered > 0 ? ordered : amount) - .015;
+  });
+  return matches.length === 1 ? matches[0] : null;
+}
+
 function currentWhiteFilmLabel(label){
   if(typeof label!=='string')return label;
   return label
@@ -3530,7 +3558,7 @@ loadMarkupFromRoom();drawMarkupCanvas();renderHistory();
   'use strict';
 
   // Version labels
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
   document.querySelectorAll('.hero-badge').forEach(el => {
     el.textContent = el.textContent.replace(/PIXEL\s*5\.[34]/gi, 'PIXEL 5.5');
   });
@@ -4083,7 +4111,7 @@ loadMarkupFromRoom();drawMarkupCanvas();renderHistory();
   `;
   document.head.appendChild(css);
 
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
   document.querySelectorAll('.hero-badge').forEach(el=>el.textContent='✨ POTOLOK AI PRO — PIXEL 5.5');
 
   let roomPhotos55=[];
@@ -4372,8 +4400,8 @@ loadMarkupFromRoom();drawMarkupCanvas();renderHistory();
 (() => {
   'use strict';
 
-  document.title='POTOLOK MASTER 7.9.14.39';
-  document.querySelectorAll('.hero-badge').forEach(el=>el.textContent='✨ POTOLOK MASTER 7.9.14.39');
+  document.title='POTOLOK MASTER 7.9.14.42';
+  document.querySelectorAll('.hero-badge').forEach(el=>el.textContent='✨ POTOLOK MASTER 7.9.14.42');
 
   const style=document.createElement('style');
   style.textContent=`
@@ -15310,7 +15338,7 @@ document.addEventListener('pointerdown',plannerTemplatePointer4325,true);
 /* Wrap common renderers only for UI refresh. */
 ['renderRooms','recalc'].forEach(name=>{const base=window[name];if(typeof base==='function')window[name]=function(){const out=base.apply(this,arguments);requestAnimationFrame(renderObjectCenter4325);return out}});
 
-function initialize4325(){installNavigation4325();installObjectCenter4325();installTemplateUi4325();try{const draft=JSON.parse(__pixelPPlusLocal.getItem('potolok_pixel51_draft')||__pixelPPlusLocal.getItem('potolok_pixel5_draft')||'null');objectWorks4325=copy4325(draft?.objectWorks4325||[])}catch(_){}const r=activeRoom4325();contourPreference4325=r?.contourLocked4325!==false;forceOldContourUnlocked4325();applyContourUi4325();renderObjectCenter4325();refreshLegacyTotals4328();fixLabels4325();document.title='POTOLOK MASTER 7.9.14.39'}
+function initialize4325(){installNavigation4325();installObjectCenter4325();installTemplateUi4325();try{const draft=JSON.parse(__pixelPPlusLocal.getItem('potolok_pixel51_draft')||__pixelPPlusLocal.getItem('potolok_pixel5_draft')||'null');objectWorks4325=copy4325(draft?.objectWorks4325||[])}catch(_){}const r=activeRoom4325();contourPreference4325=r?.contourLocked4325!==false;forceOldContourUnlocked4325();applyContourUi4325();renderObjectCenter4325();refreshLegacyTotals4328();fixLabels4325();document.title='POTOLOK MASTER 7.9.14.42'}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(initialize4325,0));else setTimeout(initialize4325,0);
 })();
 </script>
@@ -15511,7 +15539,7 @@ window.addEventListener('pointerdown',function(e){
 setTimeout(()=>{
   if(isAddingTool4330(window.plannerTool))stopWallPicking4330();
   clearStalePointerState4330();
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 },80);
 })();
 </script>
@@ -15535,7 +15563,7 @@ if(typeof restoreBase4332==='function')window.restoreRoom=function(){
   setTimeout(refresh4332,80);
   return out;
 };
-setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.39'},30);
+setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.42'},30);
 })();
 </script>
 
@@ -15639,7 +15667,7 @@ for(const name of ['restoreRoom','toggleBoundSide','bindMaterialAll']){
   wrapped.__pixel4333Wrapped=true;window[name]=wrapped;
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(install4333,120));else setTimeout(install4333,120);
-setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.39'},30);
+setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.42'},30);
 })();
 </script>
 
@@ -15796,7 +15824,7 @@ window.removeSelectedWallType4333=removeSelected4334;
 window.clearWallStates4328=clearAll4334;
 for(const fn of ['restoreRoom','renderPlanner']){const base=window[fn];if(typeof base!=='function'||base.__pixel4334Wrapped)continue;function wrapped(){const out=base.apply(this,arguments);setTimeout(update4334,0);return out}wrapped.__pixel4334Wrapped=true;window[fn]=wrapped}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(install4334,180));else setTimeout(install4334,180);
-setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.39'},40);
+setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.42'},40);
 })();
 </script>
 
@@ -15937,7 +15965,7 @@ if(document.readyState==='loading'){
 }else{
   setTimeout(()=>refresh4335(true),180);
 }
-setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.39'},40);
+setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.42'},40);
 })();
 </script>
 
@@ -15971,7 +15999,7 @@ function install4336(){
     });
   }
   refresh4336();
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(install4336,350));
@@ -16766,7 +16794,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script id="pixelRC1DocumentTitle">
-(function(){const title='POTOLOK MASTER 7.9.14.39';document.title=title;window.addEventListener('load',()=>{document.title=title},{once:true});})();
+(function(){const title='POTOLOK MASTER 7.9.14.42';document.title=title;window.addEventListener('load',()=>{document.title=title},{once:true});})();
 </script>
 <style id="pixelFilmRC35Styles">
 .film-manual-color-rc35{margin:10px 0;padding:11px;border:1px solid #bfdbfe;border-radius:11px;background:#f8fbff;font-size:11px;color:#0f172a}
@@ -16909,13 +16937,13 @@ window.__pixelQA33Bindings={inspect(){const r=room();return {room:r?.name,live:l
   const mark=()=>{
     document.querySelectorAll('body *').forEach(el=>{
       if(el.children.length||!el.textContent)return;
-      if(/^PIXEL V19\.6\s*[–-]\s*RC2$/i.test(el.textContent.trim()))el.textContent='POTOLOK MASTER 7.9.14.39';
+      if(/^PIXEL V19\.6\s*[–-]\s*RC2$/i.test(el.textContent.trim()))el.textContent='POTOLOK MASTER 7.9.14.42';
     });
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();
 })();
 </script>
-<script>document.title="POTOLOK MASTER 7.9.14.39";</script>
+<script>document.title="POTOLOK MASTER 7.9.14.42";</script>
 
 
 
@@ -17266,7 +17294,7 @@ setTimeout(bootR8,1300);
     try{
       document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6W';
       document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6w-material-source-help';
-      document.title='POTOLOK MASTER 7.9.14.39';
+      document.title='POTOLOK MASTER 7.9.14.42';
     }catch(_){}
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>setTimeout(fix,0),{once:true});
@@ -17527,7 +17555,7 @@ setTimeout(bootR8,1300);
   }
 })();
 </script>
-<script id="pixel43340Title">setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.39'},80);</script>
+<script id="pixel43340Title">setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.42'},80);</script>
 
 
 <!-- PIXEL 43(42): mutually exclusive room/object focus -->
@@ -17613,7 +17641,7 @@ body.object-focus4342 #objectModeNotice4342{display:block}
 
   function start4344(){
     applyFocus4344();
-    setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.39'},100);
+    setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.42'},100);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start4344,{once:true});
   else start4344();
@@ -17871,7 +17899,7 @@ document.addEventListener('input',event=>{
     ensureRoomSummary4343();
     renderRoomSummary4343();
     setTimeout(scheduleRoomSummary4343,150);
-    setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.39'},120);
+    setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.42'},120);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start4343,{once:true});
   else start4343();
@@ -18087,7 +18115,7 @@ function queueRefresh4345(){
     const list=document.getElementById('fin79MaterialsList');
     const cardCount=list?.querySelectorAll('[data-material79]').length||0;
     if(list&&(!materialListReady4345||cardCount!==materials4345.length))window.renderMaterials79?.();
-    refreshFinance4345();patchRoomSummary4345();patchObjectPanel4345();document.title='POTOLOK MASTER 7.9.14.39';
+    refreshFinance4345();patchRoomSummary4345();patchObjectPanel4345();document.title='POTOLOK MASTER 7.9.14.42';
   }finally{patching4345=false}});
 }
 
@@ -18665,7 +18693,7 @@ function patchAll4346(){
     patchFinishingHeader4346();
     patchFinance4346();
   }
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function queuePatch4346(){
   if(patchQueued4346)return;
@@ -19015,7 +19043,7 @@ function patchAll4347(){
   patchRoomSummaryText4347();
   renderPlannerSummary4347();
   setTimeout(patchElementsRoomView4347,40);
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function queue4347(delay=0){
   if(delay){setTimeout(queue4347,delay);return}
@@ -19177,7 +19205,7 @@ function decorateCards4348(){
     card.setAttribute('tabindex','0');
     card.setAttribute('aria-label','Переключити на '+(card.querySelector('b')?.textContent?.trim()||'кімнату'));
   });
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 
 function actionType4348(target){
@@ -19566,7 +19594,7 @@ function patchAll4349(){
   patchObjectAll4349();
   patchFinishingFinance4349();
   if(document.querySelector('[data-object-panel4325="works"]')?.classList.contains('active') && document.getElementById('objectCenterPanel4325')?.dataset?.roomWorks4371!=='1')renderRoomWorksPanel4349();
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function queue4349(delay=0){
   if(delay){setTimeout(()=>queue4349(),delay);return}
@@ -19975,7 +20003,7 @@ function renderPlannerStable4350(){
 function patchAll4350(){
   renderPlannerStable4350();
   patchObjectSwitcher4350();
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function queue4350(delay=0){
   if(delay){setTimeout(()=>queue4350(),delay);return}
@@ -20222,7 +20250,7 @@ function decorateBox4352(box){
 }
 function patch4352(){
   if(patching4352)return;patching4352=true;
-  try{decorateBox4352(document.getElementById('plannerRoomFinance4350'));decorateBox4352(document.getElementById('roomFinance4343'));document.title='POTOLOK MASTER 7.9.14.39'}
+  try{decorateBox4352(document.getElementById('plannerRoomFinance4350'));decorateBox4352(document.getElementById('roomFinance4343'));document.title='POTOLOK MASTER 7.9.14.42'}
   finally{patching4352=false}
 }
 function queue4352(delay=0){if(delay){setTimeout(()=>queue4352(),delay);return}cancelAnimationFrame(frame4352);frame4352=requestAnimationFrame(patch4352)}
@@ -20541,7 +20569,7 @@ function persist4374(){
   try{if(typeof updateSummary==='function')updateSummary();}catch(_){ }
   try{if(typeof renderObjectCenter4325==='function')renderObjectCenter4325();}catch(_){ }
   try{if(typeof autosave==='function')autosave();}catch(_){ }
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function resolveSpotsCount4374(pre,askUser){
   let count=Math.round(num4374(pre?.spotsCount||0));
@@ -20729,7 +20757,7 @@ function save4375(){
   try{if(typeof updateSummary==='function')updateSummary();}catch(_){ }
   try{if(typeof renderObjectCenter4325==='function')renderObjectCenter4325();}catch(_){ }
   try{if(typeof autosave==='function')autosave();}catch(_){ }
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function requestLength4375(pre,forcePrompt){
   let length=num4375(pre?.trackLength);
@@ -20967,7 +20995,7 @@ function render4377(){
 
   const next=rows.join('');
   if(block.innerHTML!==next)block.innerHTML=next;
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function queue4377(delay=0){
   if(delay){setTimeout(()=>queue4377(),delay);return;}
@@ -21123,7 +21151,7 @@ function patch4358(){
   grid.querySelectorAll('[data-planner-section4358="elements"],[data-planner-section4358="works"],[data-planner-section4358="finishing"]').forEach(button=>{
     if(button.disabled!==disabled)button.disabled=disabled;
   });
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function queue4358(delay=0){
   if(delay){setTimeout(()=>queue4358(),delay);return}
@@ -21320,7 +21348,7 @@ function patchSummary4359(){
       if(total.textContent!==text)total.textContent=text;
     }
   });
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function queue4359(delay=0){
   if(delay){setTimeout(()=>queue4359(),delay);return}
@@ -21484,7 +21512,7 @@ function ensureWholeObjectActions4360(){
 
   /* Always keep the controls at the absolute bottom of the whole-object panel. */
   if(actions.parentElement!==panel||panel.lastElementChild!==actions)panel.appendChild(actions);
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 
 function queueWholeObjectActions4360(delay=0){
@@ -21593,7 +21621,7 @@ else start4360();
 </style>
 <script id="pixel4362VersionScript">
 (function(){
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 })();
 </script>
 
@@ -21819,7 +21847,7 @@ else start4360();
     openPlanner4363();
   };
 
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 })();
 </script>
 
@@ -22130,7 +22158,7 @@ else start4360();
       if(id)clearedIds4364.add(id);
       room.clearedForNewObject4364=true;
     }
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }
 
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(recover4364,350),{once:true});
@@ -22230,7 +22258,7 @@ function patch4365(){
   grid.querySelectorAll('[data-object-summary-jump4365="elements"],[data-object-summary-jump4365="works"],[data-object-summary-jump4365="finishing"]').forEach(button=>{
     if(button.disabled!==disabled)button.disabled=disabled;
   });
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function queue4365(delay=0){
   if(delay){setTimeout(()=>queue4365(),delay);return}
@@ -22469,7 +22497,7 @@ window.preliminaryToPlan56=function(){
     try{if(typeof autosave==='function')autosave()}catch(_){ }
     showStatus4366('Попередні параметри вже відповідають плану: '+actualArea.toFixed(2)+' м² · '+actualPerimeter.toFixed(2)+' м/пог.',false);
     openPlanner4366();
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
     return true;
   }
 
@@ -22528,11 +22556,11 @@ window.preliminaryToPlan56=function(){
   }
   showStatus4366(message,rectangle.correctedPerimeter);
   openPlanner4366();
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
   return true;
 };
 
-function markVersion4366(){document.title='POTOLOK MASTER 7.9.14.39'}
+function markVersion4366(){document.title='POTOLOK MASTER 7.9.14.42'}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(markVersion4366,350),{once:true});
 else setTimeout(markVersion4366,350);
 })();
@@ -22771,7 +22799,7 @@ function patchSummaries4367(){
   ensureCornerBreakdown4367(plannerBox);
   syncSummaryTotal4367(objectBox);
   syncSummaryTotal4367(plannerBox);
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function queue4367(delay=0){
   if(delay){setTimeout(()=>queue4367(),delay);return}
@@ -23047,7 +23075,7 @@ function ensureControls4368(){
     textNode.insertAdjacentElement('afterend',wrap);
   }
   syncControlsFromFields4368();
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
   return true;
 }
 function scheduleInstall4368(delay=0){
@@ -23395,7 +23423,7 @@ function queueRefresh4370(delay=0){
     ensureObjectRoomActions4370();
     decorateWorkBasis4370();
     cleanObjectElementsPanel4370();
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   },delay);
 }
 
@@ -23667,7 +23695,7 @@ function patch4371(){
   updateSummaries4371();
   ensureCrossNavigation4371();
   renderWorksPanel4371(false);
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function queueRender4371(delay=0){clearTimeout(renderTimer4371);renderTimer4371=setTimeout(patch4371,delay)}
 
@@ -23890,7 +23918,7 @@ function decorateInsertLine4372(box){
 function patch4372(){
   decorateInsertLine4372(document.getElementById('roomFinance4343'));
   decorateInsertLine4372(document.getElementById('plannerRoomFinance4350'));
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function queuePatch4372(){
   cancelAnimationFrame(patchFrame4372);
@@ -24246,7 +24274,7 @@ function save4376(pre){
   try{if(typeof updateSummary==='function')updateSummary();}catch(_){ }
   try{if(typeof renderObjectCenter4325==='function')renderObjectCenter4325();}catch(_){ }
   try{if(typeof autosave==='function')autosave();}catch(_){ }
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 function apply4376(options){
   const opts=options||{};
@@ -24302,7 +24330,7 @@ function bind4376(){
 function start4376(){
   bind4376();
   setTimeout(bind4376,250);setTimeout(bind4376,900);
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start4376,{once:true});
 else start4376();
@@ -24776,7 +24804,7 @@ function apply78(options){
     try{if(typeof updateSummary==='function')updateSummary()}catch(_){ }
     try{if(typeof renderRoomPlanElements4318==='function')renderRoomPlanElements4318()}catch(_){ }
     try{if(typeof autosave==='function')autosave()}catch(_){ }
-    syncUi78();removeDuplicateActions78();document.title='POTOLOK MASTER 7.9.14.39';return true;
+    syncUi78();removeDuplicateActions78();document.title='POTOLOK MASTER 7.9.14.42';return true;
   }finally{applying78=false}
 }
 function ensurePreview78(){
@@ -24844,7 +24872,7 @@ const observer78=new MutationObserver(mutations=>{
   let relevant=false;for(const mutation of mutations){for(const node of mutation.addedNodes||[]){if(node?.nodeType===1&&(node.id==='objectRoomFinanceActions4370'||node.id==='plannerFinanceActions4349'||node.querySelector?.('#objectRoomFinanceActions4370,#plannerFinanceActions4349,#preShapeCard4367'))){relevant=true;break}}if(relevant)break}
   if(relevant){removeDuplicateActions78();queueUi78(40)}
 });
-function start78(){ensureUi78();syncUi78();removeDuplicateActions78();false && observer78.observe(document.body,{subtree:true,childList:true});queueUi78(250);queueUi78(800);setTimeout(()=>{if(livePoints78().length>=3)apply78({quiet:true})},360);setTimeout(()=>{if(livePoints78().length>=3)apply78({quiet:true})},980);document.title='POTOLOK MASTER 7.9.14.39';setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.39'},1600)}
+function start78(){ensureUi78();syncUi78();removeDuplicateActions78();false && observer78.observe(document.body,{subtree:true,childList:true});queueUi78(250);queueUi78(800);setTimeout(()=>{if(livePoints78().length>=3)apply78({quiet:true})},360);setTimeout(()=>{if(livePoints78().length>=3)apply78({quiet:true})},980);document.title='POTOLOK MASTER 7.9.14.42';setTimeout(()=>{document.title='POTOLOK MASTER 7.9.14.42'},1600)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start78,{once:true});else start78();
 })();
 </script>
@@ -25053,7 +25081,7 @@ function refresh4381(){
   try{if(typeof window.renderRoomPlanElements4318==='function')window.renderRoomPlanElements4318()}catch(_){ }
   try{if(typeof window.syncActiveRoomFromUI==='function')window.syncActiveRoomFromUI(false)}catch(_){ }
   try{if(typeof window.autosave==='function')window.autosave()}catch(_){ }
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 
 document.addEventListener('input',event=>{
@@ -25184,7 +25212,7 @@ function ensureNavigation4384(){
 }
 function schedule4384(){
   if(frame4384)return;
-  frame4384=requestAnimationFrame(()=>{frame4384=0;ensureNavigation4384();document.title='POTOLOK MASTER 7.9.14.39'});
+  frame4384=requestAnimationFrame(()=>{frame4384=0;ensureNavigation4384();document.title='POTOLOK MASTER 7.9.14.42'});
 }
 
 /* Keep calculator quantities synchronized when an item is removed directly on the plan. */
@@ -25275,7 +25303,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const VERSION4386='43.86';
   /* The app already autosaves after edits. Two synchronous exit-save chains
      were keeping Android busy while the tab was hidden and again on return. */
-  function mark4386(){document.title='POTOLOK MASTER 7.9.14.39';}
+  function mark4386(){document.title='POTOLOK MASTER 7.9.14.42';}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark4386,{once:true});
   else mark4386();
   window.addEventListener('pageshow',mark4386,{passive:true});
@@ -25385,7 +25413,7 @@ window.addEventListener('keydown',event=>{
   input.blur();
 },true);
 
-document.title='POTOLOK MASTER 7.9.14.39';
+document.title='POTOLOK MASTER 7.9.14.42';
 })();
 </script>
 
@@ -25396,7 +25424,7 @@ document.title='POTOLOK MASTER 7.9.14.39';
 window.__pixel4388EmergencyRepair=true;
 function mark4388(){
   document.documentElement.dataset.pixelVersion='43.88';
-  try{document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }
+  try{document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark4388,{once:true});else mark4388();
 })();
@@ -25542,12 +25570,12 @@ window.clearRoomElements4389=function(id){
   }
   refresh4389();
   document.documentElement.dataset.pixelVersion='43.89';
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 };
 
 function mark4389(){
   document.documentElement.dataset.pixelVersion='43.89';
-  try{document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }
+  try{document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark4389,{once:true});else mark4389();
 })();
@@ -25564,7 +25592,7 @@ window.__pixel4390AntiFreeze=true;
 const VERSION4390='43.93';
 function mark4390(){
   document.documentElement.dataset.pixelVersion=VERSION4390;
-  const wanted='POTOLOK MASTER 7.9.14.39';
+  const wanted='POTOLOK MASTER 7.9.14.42';
   if(document.title!==wanted)document.title=wanted;
 }
 function install4390(){
@@ -25685,7 +25713,7 @@ window.deletePlanElement4319=function(key){
 };
 
 document.documentElement.dataset.pixelVersion='43.93';
-document.title='POTOLOK MASTER 7.9.14.39';
+document.title='POTOLOK MASTER 7.9.14.42';
 })();
 </script>
 
@@ -25802,7 +25830,7 @@ function install4393(){
 
 function mark4393(){
   document.documentElement.dataset.pixelVersion='43.93';
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{install4393();mark4393()},{once:true});
 else{install4393();mark4393()}
@@ -25948,7 +25976,7 @@ function start4394(){
   relocate4394();
   [60,180,500,1000].forEach(delay=>setTimeout(relocate4394,delay));
   document.documentElement.dataset.pixelVersion='43.94';
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start4394,{once:true});else start4394();
 window.addEventListener('pageshow',start4394,{passive:true});
@@ -26136,7 +26164,7 @@ window.renderOpenings78=function(){
 
 function mark4395(){
   document.documentElement.dataset.pixelVersion='43.96';
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
   try{if(document.getElementById('tab_finishing')?.classList.contains('active'))window.renderOpenings78()}catch(_){ }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark4395,{once:true});else mark4395();
@@ -26574,7 +26602,7 @@ function start4397(){
     window.renderOpenings78();window.renderWindowWalls78();window.renderNarrow78();refreshMetrics4397();
   }
   document.documentElement.dataset.pixelVersion='43.98';
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start4397,{once:true});else start4397();
 window.addEventListener('pageshow',start4397,{passive:true});
@@ -26922,7 +26950,7 @@ function start98(){
   }
   syncAll98();
   if(document.getElementById('tab_finishing'))build98();
-  document.documentElement.dataset.pixelVersion=VERSION98;document.title='POTOLOK MASTER 7.9.14.39';
+  document.documentElement.dataset.pixelVersion=VERSION98;document.title='POTOLOK MASTER 7.9.14.42';
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start98,{once:true});else start98();
 window.addEventListener('pageshow',start98,{passive:true});
@@ -27513,7 +27541,7 @@ setTimeout(patchAndAttach4401,1200);
 window.addEventListener('pageshow',()=>queuePatchAdminButtons4401(80));
 
 document.documentElement.dataset.pixelVersion=VERSION4401;
-try{document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }
+try{document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }
 })();
 
 </script>
@@ -28007,7 +28035,7 @@ window.__pixelEstimateBridge4402={
   exportItems4473,ceilingRows4402,finishing4402,additional4402,ceiling4402,
   materials4402,selectedTotal4402,prepareSelected4402,setStatus4402
 };
-document.documentElement.dataset.pixelVersion=VERSION4402;try{document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }
+document.documentElement.dataset.pixelVersion=VERSION4402;try{document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }
 })();
 </script>
 
@@ -28139,7 +28167,7 @@ if(typeof baseUndo4404==='function')window.undoPlanner=function(){if(!pxPlan34.o
 const baseRedo4404=window.redoPlanner;
 if(typeof baseRedo4404==='function')window.redoPlanner=function(){if(!pxPlan34.owns()||!plannerRedo.length||JSON.parse(plannerRedo[plannerRedo.length-1]).room34!==String(activeRoomId??''))return;let target=null,current=clone4404(plannerDiagonals4404),orientationBefore=JSON.stringify(plannerHistorySnapshot28().ops28||[]);try{if(Array.isArray(plannerRedo)&&plannerRedo.length)target=JSON.parse(plannerRedo[plannerRedo.length-1])}catch(_){ }const out=baseRedo4404.apply(this,arguments);try{if(Array.isArray(plannerHistory)&&plannerHistory.length){const i=plannerHistory.length-1,d=JSON.parse(plannerHistory[i]);d.diagonals=current;plannerHistory[i]=JSON.stringify(d)}}catch(_){ }plannerDiagonals4404=clone4404(target?.diagonals||[]);plannerGeometry4404=null;renderRows4404();if(typeof roomTemplate!=='undefined'&&roomTemplate==='custom'&&validRows4404().length&&orientationBefore===JSON.stringify(target?.ops28||[]))solve4404(true);else renderPlannerSafe4404();return out};
 
-function start4404(){installUi4404();renderRows4404();try{document.documentElement.dataset.pixelVersion='44.04';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }renderPlannerSafe4404()}
+function start4404(){installUi4404();renderRows4404();try{document.documentElement.dataset.pixelVersion='44.04';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }renderPlannerSafe4404()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start4404,{once:true});else start4404();
 })();
 </script>
@@ -28970,7 +28998,7 @@ if(typeof baseResetRoom4405==='function')window.resetRoomWorkspace=function(){re
 const baseSetTemplate4405=window.setTemplate;
 if(typeof baseSetTemplate4405==='function')window.setTemplate=function(){freeDrawRoom4405=false;contourUnlocked4405=false;const out=baseSetTemplate4405.apply(this,arguments);setTimeout(updateState4405,0);return out};
 
-function start4405(){installUi4405();try{document.documentElement.dataset.pixelVersion='44.05';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }}
+function start4405(){installUi4405();try{document.documentElement.dataset.pixelVersion='44.05';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start4405,{once:true});else start4405();
 })();
 </script>
@@ -29064,7 +29092,7 @@ if(typeof renderBase4406==='function')window.renderPlanner=function(){const out=
 document.addEventListener('input',e=>{if(!pending4406||!e.target?.closest?.('#diagonalList4404'))return;if(e.target.tagName==='INPUT'&&Number(String(e.target.value||'').replace(',','.'))>0){pending4406=null;setTimeout(()=>{try{renderPlanner()}catch(_){draw4406()}},0)}},true);
 document.addEventListener('change',e=>{if(pending4406&&e.target?.closest?.('#diagonalList4404')&&e.target.tagName==='SELECT'){pending4406=null;draw4406()}},true);
 const mo4406=new MutationObserver(()=>{if(!document.getElementById('diagonalFingerBtn4406'))install4406()});
-function start4406(){install4406();const host=document.getElementById('plannerDiagonals4404')?.parentElement;if(host)mo4406.observe(host,{childList:true,subtree:true});try{document.documentElement.dataset.pixelVersion='44.06';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }}
+function start4406(){install4406();const host=document.getElementById('plannerDiagonals4404')?.parentElement;if(host)mo4406.observe(host,{childList:true,subtree:true});try{document.documentElement.dataset.pixelVersion='44.06';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start4406,{once:true});else start4406();
 })();
 </script>
@@ -29073,7 +29101,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- 44.07: live wall dimensions while finger drawing -->
 <script id="pixel4407VersionMarker">
 (function(){
-  function mark4407(){try{document.documentElement.dataset.pixelVersion='44.07';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+  function mark4407(){try{document.documentElement.dataset.pixelVersion='44.07';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark4407,{once:true});else mark4407();
 })();
 </script>
@@ -29241,7 +29269,7 @@ window.shareProductionOrder4408=async function(){
 /* preserve production order history during ordinary room captures */
 const captureBase4408=window.captureCurrentRoom;
 if(typeof captureBase4408==='function')window.captureCurrentRoom=function(){const existing=currentRoom4408(),room=captureBase4408.apply(this,arguments);room.productionOrders4408=copy4408(existing?.productionOrders4408||[]);room.productionDraft4408=copy4408(existing?.productionDraft4408||{});return room};
-function start4408(){installPanel4408();try{document.documentElement.dataset.pixelVersion='44.08';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }setTimeout(syncProductionOrder4408,120)}
+function start4408(){installPanel4408();try{document.documentElement.dataset.pixelVersion='44.08';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }setTimeout(syncProductionOrder4408,120)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start4408,{once:true});else start4408();
 })();
 </script>
@@ -29385,7 +29413,7 @@ window.shareProductionOrder4408=async function(){const order=window.saveProducti
 const captureBase4409=window.captureCurrentRoom;if(typeof captureBase4409==='function')window.captureCurrentRoom=function(){const existing=room4409(),out=captureBase4409.apply(this,arguments);out.productionReceipts4409=copy4409(existing?.productionReceipts4409||[]);out.productionDraft4408=copy4409(existing?.productionDraft4408||out.productionDraft4408||{});out.productionOrders4408=copy4409(existing?.productionOrders4408||out.productionOrders4408||[]);return out};
 window.syncProductionWorkspace4409=function(){syncRoomMeta4409();renderMaterials4409();renderReceipts4409();renderCurrentFolder4409();renderArchive4409()};
 const syncBase4409=window.syncProductionOrder4408;if(typeof syncBase4409==='function')window.syncProductionOrder4408=function(){const out=syncBase4409.apply(this,arguments);setTimeout(window.syncProductionWorkspace4409,0);return out};
-function start4409(){installTransform4409();installPanelExtras4409();window.syncProductionWorkspace4409();try{document.documentElement.dataset.pixelVersion='44.09';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function start4409(){installTransform4409();installPanelExtras4409();window.syncProductionWorkspace4409();try{document.documentElement.dataset.pixelVersion='44.09';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start4409,0),{once:true});else setTimeout(start4409,0);
 })();
 </script>
@@ -29396,7 +29424,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .production-roommeta4409 #prodFolderAddress4409{font-weight:900;color:#0f172a}
 </style>
 <script id="productionOrder4410Marker">
-(function(){function mark(){try{document.documentElement.dataset.pixelVersion='44.10';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark,{once:true});else mark()})();
+(function(){function mark(){try{document.documentElement.dataset.pixelVersion='44.10';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark,{once:true});else mark()})();
 </script>
 
 <style id="productionPrice4411Styles">
@@ -29447,7 +29475,7 @@ window.updateMaterialSummary4411=function(){
  const priced=list.filter(m=>Number(m.price||0)>0).length;
  el.innerHTML='<span><strong>🔩 Додаткові елементи замовлення:</strong> <b>'+list.length+'</b> позицій · з ціною: '+priced+'</span><b>'+uah.toFixed(2)+' грн'+(usd>0?' + $'+usd.toFixed(2):'')+'</b>'
 };
-function install4411(){const sub=[...document.querySelectorAll('.production-subhead4409')].find(x=>x.textContent.includes('Додаткові матеріали'));if(sub&&!document.getElementById('openPriceList4411')){const actions=document.createElement('div');actions.className='production-subhead-actions4411';const manual=sub.querySelector('button');if(manual){manual.remove();actions.appendChild(manual)}const b=document.createElement('button');b.id='openPriceList4411';b.type='button';b.className='production-add4409';b.textContent='📋 Прайс-лист';b.onclick=window.openPriceList4411;actions.appendChild(b);sub.appendChild(actions);const total=document.createElement('div');total.id='productionMaterialTotal4411';total.className='production-material-total4411';sub.parentElement?.appendChild(total)}if(!document.getElementById('priceModal4411')){const m=document.createElement('div');m.id='priceModal4411';m.className='price-modal4411';m.innerHTML='<div class="price-sheet4411"><div class="price-head4411"><div><h3>📋 Прайс матеріалів</h3><p>Google Sheets · актуальні позиції підтягуються у виробниче замовлення.</p></div><button class="price-close4411" type="button" onclick="closePriceList4411()">×</button></div><div class="price-tools4411"><input id="priceSearch4411" placeholder="Пошук: профіль, саморіз, вставка…" oninput="renderPrice4411()"><button type="button" onclick="refreshPriceList4411()">↻ Оновити прайс</button></div><div id="priceStatus4411" class="price-status4411">Прайс ще не завантажено.</div><div id="priceList4411" class="price-list4411"></div></div>';m.addEventListener('click',e=>{if(e.target===m)window.closePriceList4411()});document.body.appendChild(m)}window.updateMaterialSummary4411();try{document.documentElement.dataset.pixelVersion='44.12';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function install4411(){const sub=[...document.querySelectorAll('.production-subhead4409')].find(x=>x.textContent.includes('Додаткові матеріали'));if(sub&&!document.getElementById('openPriceList4411')){const actions=document.createElement('div');actions.className='production-subhead-actions4411';const manual=sub.querySelector('button');if(manual){manual.remove();actions.appendChild(manual)}const b=document.createElement('button');b.id='openPriceList4411';b.type='button';b.className='production-add4409';b.textContent='📋 Прайс-лист';b.onclick=window.openPriceList4411;actions.appendChild(b);sub.appendChild(actions);const total=document.createElement('div');total.id='productionMaterialTotal4411';total.className='production-material-total4411';sub.parentElement?.appendChild(total)}if(!document.getElementById('priceModal4411')){const m=document.createElement('div');m.id='priceModal4411';m.className='price-modal4411';m.innerHTML='<div class="price-sheet4411"><div class="price-head4411"><div><h3>📋 Прайс матеріалів</h3><p>Google Sheets · актуальні позиції підтягуються у виробниче замовлення.</p></div><button class="price-close4411" type="button" onclick="closePriceList4411()">×</button></div><div class="price-tools4411"><input id="priceSearch4411" placeholder="Пошук: профіль, саморіз, вставка…" oninput="renderPrice4411()"><button type="button" onclick="refreshPriceList4411()">↻ Оновити прайс</button></div><div id="priceStatus4411" class="price-status4411">Прайс ще не завантажено.</div><div id="priceList4411" class="price-list4411"></div></div>';m.addEventListener('click',e=>{if(e.target===m)window.closePriceList4411()});document.body.appendChild(m)}window.updateMaterialSummary4411();try{document.documentElement.dataset.pixelVersion='44.12';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 const baseSync4411=window.syncProductionWorkspace4409;if(typeof baseSync4411==='function')window.syncProductionWorkspace4409=function(){const out=baseSync4411.apply(this,arguments);setTimeout(()=>{install4411();window.updateMaterialSummary4411()},0);return out};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(install4411,0),{once:true});else setTimeout(install4411,0);
 })();
@@ -29472,7 +29500,7 @@ function applyNW4413Late(){
       };
     }
     document.documentElement.dataset.pixelVersion='44.27';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 }
 const prev=window.syncProductionWorkspace4409;
@@ -29800,7 +29828,7 @@ addManualItem:(data,favorite=true)=>{
 openFiltered:(category='',query='')=>{buildModal4413();tab4413='all';cat4413=category||'';section4413='';query4413=query||'';limit4413=36;document.getElementById('nwTabAll4413')?.classList.add('active');document.getElementById('nwTabMine4413')?.classList.remove('active');const q=document.getElementById('nwSearch4413');if(q)q.value=query4413;document.getElementById('nwModal4413')?.classList.add('open');renderNW4413(true)}
 };
 window.exportNWCatalog4413=function(){const data={version:3,exportedAt:new Date().toISOString(),favorites:[...favorites4413],manualItems:manual4413},blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NW_miy_catalog.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-function install4413(){buildModal4413();const b=document.getElementById('openPriceList4411');if(b){b.textContent='🛒 Каталог NW';b.onclick=window.openNWCatalog4413}try{document.documentElement.dataset.pixelVersion='44.38';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function install4413(){buildModal4413();const b=document.getElementById('openPriceList4411');if(b){b.textContent='🛒 Каталог NW';b.onclick=window.openNWCatalog4413}try{document.documentElement.dataset.pixelVersion='44.38';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 const baseSync4413=window.syncProductionWorkspace4409;if(typeof baseSync4413==='function')window.syncProductionWorkspace4409=function(){const out=baseSync4413.apply(this,arguments);setTimeout(install4413,0);return out};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(install4413,80),{once:true});else setTimeout(install4413,80);
 })();
@@ -30238,7 +30266,7 @@ function film(){
 }
 window.openNWFilm4413=film;window.openNWFilm4415=film;
 const bs=window.saveProductionOrder4408;if(typeof bs==='function')window.saveProductionOrder4408=function(){const snap=bs.apply(this,arguments);if(snap){const s=C(S())||{};snap.smart4415=s;if(s.profile)snap.profileLabel=s.profile.title;if(s.insert)snap.insertLabel4415=s.insert.title;if(s.cornice)snap.corniceLabel=s.cornice.title;if(s.led)snap.ledLabel=s.led.title;if(s.canvas){snap.canvasLabel4415=s.canvas.title;snap.manufacturer=s.canvas.brand||snap.manufacturer;snap.textureLabel=s.canvas.film||snap.textureLabel;snap.color=s.canvas.color||snap.color}try{autosave?.()}catch(_){}}return snap};
-const sy=window.syncProductionOrder4408;if(typeof sy==='function')window.syncProductionOrder4408=function(){const z=sy.apply(this,arguments);setTimeout(()=>{inject();render()},0);return z};const sw=window.syncProductionWorkspace4409;if(typeof sw==='function')window.syncProductionWorkspace4409=function(){const z=sw.apply(this,arguments);setTimeout(()=>{inject();render()},0);return z};function start(){inject();render();try{window.__pixelQA17Refresh?.()}catch(_){}try{document.documentElement.dataset.pixelVersion='44.40';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{setTimeout(start,100);setTimeout(start,600)},{once:true});else{setTimeout(start,100);setTimeout(start,600)}})();</script>
+const sy=window.syncProductionOrder4408;if(typeof sy==='function')window.syncProductionOrder4408=function(){const z=sy.apply(this,arguments);setTimeout(()=>{inject();render()},0);return z};const sw=window.syncProductionWorkspace4409;if(typeof sw==='function')window.syncProductionWorkspace4409=function(){const z=sw.apply(this,arguments);setTimeout(()=>{inject();render()},0);return z};function start(){inject();render();try{window.__pixelQA17Refresh?.()}catch(_){}try{document.documentElement.dataset.pixelVersion='44.40';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{setTimeout(start,100);setTimeout(start,600)},{once:true});else{setTimeout(start,100);setTimeout(start,600)}})();</script>
 
 <style id="plannerTransfer4415AStyles">
 .production-plan-preview4415a{position:absolute;inset:8px;z-index:12;background:#f8fafc;border-radius:12px;overflow:hidden;display:none;align-items:center;justify-content:center}
@@ -30341,7 +30369,7 @@ if(typeof finger==='function')window.openFingerDrawing4405=function(){
 });
 const close=window.closeFingerDrawing4405;
 if(typeof close==='function')window.closeFingerDrawing4405=function(){active=false;return close.apply(this,arguments)};
-try{document.documentElement.dataset.pixelVersion='44.37';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+try{document.documentElement.dataset.pixelVersion='44.37';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 })();
 </script>
 
@@ -30481,7 +30509,7 @@ function start4415B(){
   installButton4415B();
   try{
     document.documentElement.dataset.pixelVersion='44.27';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 }
 if(document.readyState==='loading'){
@@ -31442,7 +31470,7 @@ function start(){
   build();render();
   try{
     document.documentElement.dataset.pixelVersion='44.27';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
   /* 44.35: background 1.8s catalog redraw disabled; updates are event-driven to prevent mobile jumping. */
 }
@@ -31657,7 +31685,7 @@ if(typeof prevOpen4416D==='function'){
 
 try{
   document.documentElement.dataset.pixelVersion='44.27';
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }catch(_){}
 })();
 </script>
@@ -31825,7 +31853,7 @@ if(typeof baseFilm4418A==='function'){
 
 try{
   document.documentElement.dataset.pixelVersion='44.27';
-  document.title='POTOLOK MASTER 7.9.14.39';
+  document.title='POTOLOK MASTER 7.9.14.42';
 }catch(_){}
 })();
 </script>
@@ -32095,7 +32123,7 @@ for(const key of ['syncProductionWorkspace4409','syncProductionOrder4408']){
   const base=window[key];
   if(typeof base==='function')window[key]=function(){const out=base.apply(this,arguments);setTimeout(decorate,20);return out};
 }
-function mark(){try{document.documentElement.dataset.pixelVersion='44.37';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}decorate()}
+function mark(){try{document.documentElement.dataset.pixelVersion='44.37';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}decorate()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{setTimeout(mark,120);setTimeout(mark,700)},{once:true});else{setTimeout(mark,120);setTimeout(mark,700)}
 })();
 </script>
@@ -32262,7 +32290,7 @@ function decorate(){
   const obj=document.querySelector('button[onclick="shareProductionObject4409()"]');if(obj)obj.textContent='👁 Переглянути замовлення об’єкта';
   const cur=document.querySelector('.production-actions4408 button[onclick="shareProductionOrder4408()"]');if(cur)cur.textContent='👁 Переглянути замовлення кімнати';
   const box=document.getElementById('productionOrder4408');if(box&&!document.getElementById('nwExportNote4428')){const acts=box.querySelector('.production-actions4408');if(acts){const n=document.createElement('div');n.id='nwExportNote4428';n.className='nw-export-note4428';n.textContent='👁 Перегляд замовлення: креслення та комплектація за режимом кімнати. Без автоматичного збереження і відправки.';acts.insertAdjacentElement('afterend',n)}}
-  try{document.documentElement.dataset.pixelVersion='44.32';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }
+  try{document.documentElement.dataset.pixelVersion='44.32';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }
 }
 for(const key of ['syncProductionWorkspace4409','syncProductionOrder4408']){const b=window[key];if(typeof b==='function')window[key]=function(){const out=b.apply(this,arguments);setTimeout(decorate,30);return out}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{setTimeout(decorate,150);setTimeout(decorate,800)},{once:true});else{setTimeout(decorate,150);setTimeout(decorate,800)}
@@ -32312,7 +32340,7 @@ function ensureKit4434(){
     }
   }catch(_){}
 }
-function start(){markCatalog();try{init(false);inject();lastCornice4434=selectedKey4434()}catch(_){}if(!started4433)started4433=true;try{document.documentElement.dataset.pixelVersion='44.43';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function start(){markCatalog();try{init(false);inject();lastCornice4434=selectedKey4434()}catch(_){}if(!started4433)started4433=true;try{document.documentElement.dataset.pixelVersion='44.43';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{setTimeout(start,180);setTimeout(ensureKit4434,900)},{once:true});else{setTimeout(start,180);setTimeout(ensureKit4434,900)}
 /* 44.35: absolutely no background timer. Restore only after a real user action / known catalog update. */
 document.addEventListener('click',e=>{if(e.target?.closest?.('[data-row4416="Карнизи"],#nwCatalog4413,#nwMiniHost4413'))setTimeout(ensureKit4434,120)},true);
@@ -32423,7 +32451,7 @@ window.clearFingerDrawing4405=function(){
   }catch(_){ }
 };
 
-try{document.documentElement.dataset.pixelVersion='44.36-CLEAR-QTY-FILM';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }
+try{document.documentElement.dataset.pixelVersion='44.36-CLEAR-QTY-FILM';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }
 })();
 </script>
 
@@ -32507,7 +32535,7 @@ document.addEventListener('click',function(e){
   window.__lastCanvas4439=null;
 },true);
 
-try{document.documentElement.dataset.pixelVersion='44.39';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+try{document.documentElement.dataset.pixelVersion='44.39';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 })();
 </script>
 <!-- 44.40 CANVAS LIST SYNC: main summary falls back to primary room canvas material if smart state is lost. -->
@@ -32874,7 +32902,7 @@ function inject(){
 function later(){setTimeout(inject,80);setTimeout(inject,350);setTimeout(bridgeLater4465,420);setTimeout(bridgeLater4465,1000)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later,{once:true});else later();
 for(const k of ['syncProductionOrder4408','syncProductionWorkspace4409']){const fn=window[k];if(typeof fn==='function')window[k]=function(){const z=fn.apply(this,arguments);later();return z}}
-try{document.documentElement.dataset.pixelVersion='44.63';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+try{document.documentElement.dataset.pixelVersion='44.63';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 })();
 </script>
 
@@ -33637,7 +33665,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!-- PIXEL 44.72 ESTIMATE MOBILE + ROOM SUMMARY + BOTTOM ADD WORK | base: 44.71 -->
 <script id="pixel4472Marker">
 (function(){
-  function mark4472(){try{document.documentElement.dataset.pixelVersion='44.77';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+  function mark4472(){try{document.documentElement.dataset.pixelVersion='44.77';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark4472,{once:true});else mark4472();
 })();
 </script>
@@ -33697,13 +33725,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   try{
     document.documentElement.dataset.pixelVersion='44.80';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 })();
 </script>
 
 
-<script id="pixel4482FinalMarker">(function(){try{document.documentElement.dataset.pixelVersion='44.86';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}})();</script>
+<script id="pixel4482FinalMarker">(function(){try{document.documentElement.dataset.pixelVersion='44.86';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}})();</script>
 <script id="pixel4483CurrentRoomFinance">
 (function(){
   'use strict';
@@ -33730,7 +33758,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   document.addEventListener('DOMContentLoaded',()=>setTimeout(refresh4483,250),{once:true});
   try{
     document.documentElement.dataset.pixelVersion='44.86';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 })();
 </script>
@@ -33844,7 +33872,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   try{
     document.documentElement.dataset.pixelVersion='44.86';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 })();
 </script>
@@ -33857,7 +33885,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
   try{
     document.documentElement.dataset.pixelVersion='44.86';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 })();
 </script>
@@ -33873,7 +33901,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script id="pixel4486BuildBadgeScript">
 (function(){
   'use strict';
-  const FIXED_BUILD='POTOLOK MASTER 7.9.14.39';
+  const FIXED_BUILD='POTOLOK MASTER 7.9.14.42';
   function lockBadge(el){
     if(!el || el.__h126azBuildLocked) return;
     el.textContent=FIXED_BUILD;
@@ -34085,7 +34113,7 @@ document.addEventListener('change',e=>{
   if(!e.target?.closest?.('#nwNoPlan4463'))return;
   clearTimeout(r12RefreshTimer);r12RefreshTimer=setTimeout(refresh,120);
 },true);
-function boot(){refresh();try{document.documentElement.dataset.pixelVersion='44.90A-R12';document.documentElement.dataset.pixelBuild='44.90A-r12-from-r9-separate-positions-final';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function boot(){refresh();try{document.documentElement.dataset.pixelVersion='44.90A-R12';document.documentElement.dataset.pixelBuild='44.90A-r12-from-r9-separate-positions-final';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,500),{once:true});else setTimeout(boot,500);setTimeout(boot,1600);
 })();
 </script>
@@ -34557,7 +34585,7 @@ document.addEventListener('change',e=>{if(e.target?.closest?.('[data-room-work43
 document.addEventListener('toggle',e=>{const d=e.target?.closest?.('details.r154-stage[data-r154-stage]');if(!d)return;const r=room();if(!r)return;const key=String(r.id||''),sid=String(d.dataset.r154Stage||'');if(d.open)openStageByRoom.set(key,sid);else if(openStageByRoom.get(key)===sid)openStageByRoom.delete(key)},true);
 document.addEventListener('focusout',e=>{if(e.target?.closest?.('#finStagesR154')&&pendingRender)setTimeout(()=>render(false),80)},true);
 window.addEventListener('beforeunload',()=>persist(room()));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist(room())});
-function markR154(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function markR154(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 function boot(){render(true);markR154()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,280),{once:true});else setTimeout(boot,280);window.addEventListener('pageshow',()=>setTimeout(()=>{render(false);markR154()},140));[900,2200,4500].forEach(ms=>setTimeout(markR154,ms));
 })();
 </script>
@@ -34600,7 +34628,7 @@ function markR154T11(){
   try{
     document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6W';
     document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6w-material-source-help';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 }
 function bootR154T11(){finalRehydrateR154T11();markR154T11()}
@@ -34682,7 +34710,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 <script id="pixel4490aR157T4FinalBuildMarker">
-(function(){function mark(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mark,0),{once:true});else setTimeout(mark,0);window.addEventListener('pageshow',()=>setTimeout(mark,100));[300,800,1500,3000,6000,9000].forEach(ms=>setTimeout(mark,ms));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(mark,80)});})();
+(function(){function mark(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mark,0),{once:true});else setTimeout(mark,0);window.addEventListener('pageshow',()=>setTimeout(mark,100));[300,800,1500,3000,6000,9000].forEach(ms=>setTimeout(mark,ms));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(mark,80)});})();
 </script>
 
 
@@ -34855,7 +34883,7 @@ const mo=new MutationObserver(()=>{
   sourceFrame34=requestAnimationFrame(()=>{sourceFrame34=0;if(pre()?.startShapeSourceH123)ensureUi()});
 });
 function boot(){ensureUi();try{mo.observe(document.getElementById('preShapeCard4367')||document.body,{childList:true,subtree:true})}catch(_){}mark()}
-function mark(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function mark(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,700),{once:true});else setTimeout(boot,700);
 window.addEventListener('pageshow',()=>setTimeout(()=>{ensureUi();mark()},260));[1200,2500,5000,9000].forEach(ms=>setTimeout(mark,ms));
 })();
@@ -34926,7 +34954,7 @@ document.addEventListener('click',e=>{
 const mo=new MutationObserver(()=>{if(isSquare())setTimeout(paint,0)});
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 function boot(){
   ['renderRooms','updateSummary','renderObjectCenter4325','syncActiveRoomFromUI'].forEach(wrap);
@@ -35000,7 +35028,7 @@ document.addEventListener('click',e=>{
 },true);
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');if(b&&b.textContent!==BUILD)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 function boot(){reconcileSquare();mark()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,350),{once:true});else setTimeout(boot,350);
@@ -35120,7 +35148,7 @@ function mark(){
   try{
     document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6W';
     document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6w-material-source-help';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){ }
 }
 function boot(){mark();setTimeout(queue,40)}
@@ -35252,7 +35280,7 @@ if(typeof captureBase==='function'&&!captureBase.__h126ELive){
 }
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }
 }
 function boot(){mark();if(rect())queue();const r=room();if(r)syncInsert(N(document.getElementById('prePerimeter56')?.value)||N(r.perimeter))}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,350),{once:true});else setTimeout(boot,350);
@@ -35336,7 +35364,7 @@ if(typeof base==='function'&&!base.__h126i){
 }
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }
 }
 function boot(){mark()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,300),{once:true});else setTimeout(boot,300);
@@ -35400,7 +35428,7 @@ if(typeof base==='function'&&!base.__h126jGuideAll){
 }
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 function boot(){mark()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,350),{once:true});else setTimeout(boot,350);
@@ -35526,7 +35554,7 @@ window.activatePrelimH126M=function(){const s=state();if(!s)return;
   s.prelimLocked=false;s.manualDirty=false;s.noticeShown=false;try{autosave?.()}catch(_){}paintLock();document.getElementById('preShapeCard4367')?.scrollIntoView({behavior:'smooth',block:'center'})};
 window.resetRoomPlanH126M=function(){if(!confirm('Поточний основний план і ручні зміни цієї кімнати будуть скинуті. Почати заново?'))return;const r=room(),s=state(r);if(!r||!s)return;pxPlan34.release(r);plannerHistory=[];plannerRedo=[];transferring=true;try{roomTemplate='rect';segmentLengths=[3.16227766,3.16227766,3.16227766,3.16227766];plannerObjects=[];perimeterBindings=[['insertWhite'],['insertWhite'],['insertWhite'],['insertWhite']];if(typeof buildRoomFromSegments==='function')buildRoomFromSegments(false);const a=document.getElementById('preArea56'),p=document.getElementById('prePerimeter56'),en=document.getElementById('pre78Insert'),it=document.getElementById('pre78InsertType');if(a)a.value='10.00';if(p)p.value='12.65';if(en)en.checked=true;if(it)it.value='white';r.preliminary=r.preliminary&&typeof r.preliminary==='object'?r.preliminary:{};Object.assign(r.preliminary,{area:10,perimeter:12.65,insertType:'white',insertLength:12.65});r.area=10;r.perimeter=12.65;r.insertPackage='white';r.planner={template:'rect',segments:C(segmentLengths),objects:[],points:C(typeof roomPoints!=='undefined'?roomPoints:[]),perimeterBindings:C(perimeterBindings)};r.perimeterBindings=C(perimeterBindings);s.mainCreated=false;s.manualDirty=false;s.prelimLocked=false;s.noticeShown=false;syncInsertToMain();try{renderRooms?.();updateSummary?.();autosave?.()}catch(_){}}finally{transferring=false;paintLock()}};
 document.addEventListener('change',e=>{if(!['pre78Insert','pre78InsertType'].includes(String(e.target?.id||'')))return;const r=room(),s=state(r);if(!r||s?.prelimLocked)return;r.preliminary=r.preliminary&&typeof r.preliminary==='object'?r.preliminary:{};r.preliminary.insertType=selectedInsert();try{autosave?.()}catch(_){}},true);
-function markBuild(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6M';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6m-clean-main-authority';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function markBuild(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6M';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6m-clean-main-authority';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 function boot(){markBuild();ensureLockUi();ensurePlanNote();const r=room(),s=state(r);if(r&&s&&!s.mainCreated){const en=document.getElementById('pre78Insert'),it=document.getElementById('pre78InsertType');if(en)en.checked=true;if(it&&String(it.value)!=='black')it.value='white';r.preliminary=r.preliminary&&typeof r.preliminary==='object'?r.preliminary:{};if(!['white','black'].includes(String(r.preliminary.insertType)))r.preliminary.insertType='white'}paintLock()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,450),{once:true});else setTimeout(boot,450);
 window.addEventListener('pageshow',()=>setTimeout(()=>{markBuild();paintLock()},180));
@@ -35542,7 +35570,7 @@ document.addEventListener('click',e=>{if(e.target?.closest?.('.room-open4391,[da
 @media(max-width:520px){.choice-client-filter-grid-h126n{grid-template-columns:1fr}}
 </style>
 <script id="h126nClientReviewBuildMarker">
-(function(){'use strict';const BUILD='BUILD 44.90A-R15.9-H12.6N · CLIENT REVIEW FILTER · FROM H12.6M';function mark(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6N';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6n-client-review-filter';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mark,500),{once:true});else setTimeout(mark,500);window.addEventListener('pageshow',()=>setTimeout(mark,180));[900,1800,3600,7200,12500,20000].forEach(ms=>setTimeout(mark,ms));})();
+(function(){'use strict';const BUILD='BUILD 44.90A-R15.9-H12.6N · CLIENT REVIEW FILTER · FROM H12.6M';function mark(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6N';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6n-client-review-filter';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mark,500),{once:true});else setTimeout(mark,500);window.addEventListener('pageshow',()=>setTimeout(mark,180));[900,1800,3600,7200,12500,20000].forEach(ms=>setTimeout(mark,ms));})();
 </script>
 
 
@@ -35553,7 +35581,7 @@ document.addEventListener('click',e=>{if(e.target?.closest?.('.room-open4391,[da
 const BUILD='BUILD 44.90A-R15.9-H12.6V · ROOT NO-JITTER · FROM H12.6N';
 function markV(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6V';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6v-root-no-jitter';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6V';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6v-root-no-jitter';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(markV,14500),{once:true});
 else setTimeout(markV,14500);
@@ -35568,7 +35596,7 @@ setTimeout(markV,15000);
   const BUILD='BUILD 44.90A-R15.9-H12.6Y · FINANCE CONTROLS LIVE FIX · FROM H12.6W';
   function mark(){
     const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-    try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+    try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mark,450),{once:true});else setTimeout(mark,450);
   window.addEventListener('pageshow',()=>setTimeout(mark,180));
@@ -35610,7 +35638,7 @@ function canonicalize(save=false){
   if(save){try{autosave?.()}catch(_){}}
   return true;
 }
-function mark(){const b=by('pixel4486BuildBadge');if(b)b.textContent=BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function mark(){const b=by('pixel4486BuildBadge');if(b)b.textContent=BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 // No observer, interval or repaint loop: only real geometry/navigation events.
 document.addEventListener('click',e=>{
   if(e.target?.closest?.('[data-shape-h122="square"]'))setTimeout(()=>{canonicalize(true);mark()},0);
@@ -35677,7 +35705,7 @@ function syncNow(){
 }
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6AD';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6ad-client-total-sync';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6AD';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6ad-client-total-sync';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }
 }
 document.addEventListener('click',e=>{
   if(e.target?.closest?.('[onclick="preliminaryToPlan56()"],.room-open4391,[data-room-switch4350],#tab_planner,#productionOrder4408,[onclick*="openNW"],[data-cat4415]'))setTimeout(()=>{syncNow();mark()},120);
@@ -35691,7 +35719,7 @@ window.addEventListener('pageshow',()=>setTimeout(boot,220));
 
 
 <script id="pixel4490aH126AHBuild">
-(()=>{const BUILD='BUILD 44.90A-R15.9-H12.6AH · CALENDAR SELECTED DAY · FROM H12.6AG';function mark(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6AH';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6ah-calendar-selected-day';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mark,500),{once:true});else setTimeout(mark,500);window.addEventListener('pageshow',()=>setTimeout(mark,180));[900,2200,5000,9000].forEach(ms=>setTimeout(mark,ms));})();
+(()=>{const BUILD='BUILD 44.90A-R15.9-H12.6AH · CALENDAR SELECTED DAY · FROM H12.6AG';function mark(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6AH';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6ah-calendar-selected-day';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mark,500),{once:true});else setTimeout(mark,500);window.addEventListener('pageshow',()=>setTimeout(mark,180));[900,2200,5000,9000].forEach(ms=>setTimeout(mark,ms));})();
 </script>
 
 <!-- SAFE RESTART 04: contain finance interactions + fixed material-help modal; based on SAFE RESTART 03. -->
@@ -36157,7 +36185,7 @@ function clean(){
 }
 function mark(){
   try{
-    document.documentElement.dataset.pixelVersion=VERSION;document.documentElement.dataset.pixelBuild='b4-7-locked-exact-geometry';document.title='POTOLOK MASTER 7.9.14.39';
+    document.documentElement.dataset.pixelVersion=VERSION;document.documentElement.dataset.pixelBuild='b4-7-locked-exact-geometry';document.title='POTOLOK MASTER 7.9.14.42';
     let b=document.getElementById('pixel4486BuildBadge');
     if(!b){b=document.createElement('div');b.id='pixel4486BuildBadge';const h=document.querySelector('.header,header,.site-header,.topbar');(h||document.body).insertAdjacentElement(h?'afterend':'afterbegin',b)}
     b.textContent=BUILD;b.style.cssText='position:static;display:block;margin:7px 16px 10px;padding:2px 0;background:transparent;color:#0f172a;font:900 12px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:.15px;box-shadow:none;opacity:1;pointer-events:none';
@@ -36215,7 +36243,7 @@ const oldRD=window.renderDraw4405;if(typeof oldRD==='function')window.renderDraw
 const oldRP=window.renderPlanner;if(typeof oldRP==='function')window.renderPlanner=function(){restoreLock();const r=oldRP.apply(this,arguments);try{const m=polygonMetrics();hud(document.getElementById('plannerSvg'),m.area,m.perimeter)}catch(_){}return r};
 const oldApply=window.applyFingerDrawing4405;if(typeof oldApply==='function')window.applyFingerDrawing4405=function(){const r=oldApply.apply(this,arguments);if(r===false)return false;lockAcceptedMetric();pxPlan34.later(()=>{try{lockAcceptedMetric();renderPlanner();const m=polygonMetrics();area.value=num(m.area).toFixed(2);perimeter.value=num(m.perimeter).toFixed(2);syncActiveRoomFromUI(false);autosave()}catch(e){console.warn('B4.8 accept lock',e)}},0);return r};
 const oldSave=window.savePlannerRoom;if(typeof oldSave==='function')window.savePlannerRoom=function(){try{restoreLock();lockAcceptedMetric();const m=polygonMetrics();area.value=num(m.area).toFixed(2);perimeter.value=num(m.perimeter).toFixed(2);recalc();syncActiveRoomFromUI(true);autosave();saveStatus.textContent='План кімнати збережено';alert('План, точні розміри та елементи збережено в поточній кімнаті.');return}catch(e){console.warn('B4.8 save',e)}return oldSave.apply(this,arguments)};
-function mark(){try{document.documentElement.dataset.pixelVersion=VERSION;document.documentElement.dataset.pixelBuild='b4-8-metrics-save-fix';document.title='POTOLOK MASTER 7.9.14.39';let b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD}catch(_){}}
+function mark(){try{document.documentElement.dataset.pixelVersion=VERSION;document.documentElement.dataset.pixelBuild='b4-8-metrics-save-fix';document.title='POTOLOK MASTER 7.9.14.42';let b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD}catch(_){}}
 function boot(){mark();restoreLock();try{renderPlanner()}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,0),{once:true});else setTimeout(boot,0);window.addEventListener('pageshow',()=>setTimeout(boot,30));[300,1000,3000,8000,18000,26000].forEach(ms=>setTimeout(mark,ms));
 })();
@@ -36893,9 +36921,9 @@ window.pixelRadiusTopologyAQ={paint:()=>{paintTopology();paintWallTable()},rows:
 try{paintTopology();paintWallTable();document.documentElement.dataset.radiusBuild='V19.6AQ'}catch(_){}
 })();
 </script>\n<!-- /PIXEL V19.6AQ -->
-<script id="pixel-v196ar-marker">try{document.documentElement.dataset.radiusTopologyBuild='V19.6AR';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}</script>\n
+<script id="pixel-v196ar-marker">try{document.documentElement.dataset.radiusTopologyBuild='V19.6AR';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}</script>\n
 <!-- PIXEL V19.6BB3R — ROOT EFFECTIVE SEGMENTS: AB/DE use radius tangency -->
-<script id="pixel-v196bb3-marker">try{document.documentElement.dataset.radiusBuild='V19.6BB3';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}</script>
+<script id="pixel-v196bb3-marker">try{document.documentElement.dataset.radiusBuild='V19.6BB3';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}</script>
 
 <script id="pixel-rc2-native-radius-marker">try{document.documentElement.dataset.cutRadius='RC2-native';}catch(_){}</script>
 
@@ -37676,7 +37704,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    if(snap){const show=()=>{if(token===generation&&document.getElementById('freeDrawModal4405')?.classList.contains('open'))display(snap)};setTimeout(show,110);setTimeout(show,320)}
    return result;
  };
- function mark(){const el=document.getElementById('pixelTest17Mark');if(el)el.textContent='POTOLOK MASTER 7.9.14.39';document.title='POTOLOK MASTER 7.9.14.39';}
+ function mark(){const el=document.getElementById('pixelTest17Mark');if(el)el.textContent='POTOLOK MASTER 7.9.14.42';document.title='POTOLOK MASTER 7.9.14.42';}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark,{once:true});else mark();
  window.addEventListener('pageshow',mark);
 })();
@@ -37718,13 +37746,13 @@ if(typeof rp==='function'&&!rp.__v196at){
 function boot(){try{cleanLegacyPackageAT();window.pixelRadiusUnifiedV6?.paint?.()}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(boot),{once:true});else requestAnimationFrame(boot);
 window.pixelCleanLegacyRadiusPackageAT=cleanLegacyPackageAT;
-try{document.documentElement.dataset.radiusBuild='V19.6AT';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+try{document.documentElement.dataset.radiusBuild='V19.6AT';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 })();
 </script>
 <!-- /PIXEL V19.6AT -->
 
 <!-- PIXEL V19.6AU: direct source fix — legacy polygon no longer paints profile/insert in radius rooms -->
-<script>try{document.documentElement.dataset.radiusBuild='V19.6BA';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}</script>
+<script>try{document.documentElement.dataset.radiusBuild='V19.6BA';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}</script>
 
 
 <!-- PIXEL V19.6BB8BD: safe edit for every bound product; isolated from room geometry -->
@@ -37830,12 +37858,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </html>
 
 <!-- 44.41: surgical NW export fix based strictly on 44.40; selected insert is included in final NW order; no planner/canvas quantity logic changed. -->
-<script id="pixelVersion4449">(function(){try{document.documentElement.dataset.pixelVersion='44.62';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}})();</script>
+<script id="pixelVersion4449">(function(){try{document.documentElement.dataset.pixelVersion='44.62';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}})();</script>
 
 
 <script id="pixel4465Marker">
 (function(){
- function mark(){try{document.documentElement.dataset.pixelVersion='44.65';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+ function mark(){try{document.documentElement.dataset.pixelVersion='44.65';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mark,500),{once:true});else setTimeout(mark,500);
 })();
 </script>
@@ -38009,7 +38037,7 @@ function ensure4466(){
 document.addEventListener('click',()=>setTimeout(ensure4466,0),true);
 
 function mark4466(){
- try{document.documentElement.dataset.pixelVersion='44.66';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+ try{document.documentElement.dataset.pixelVersion='44.66';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 setTimeout(mark4466,2800);
 })();
@@ -38202,7 +38230,7 @@ function watch4467(){
 setTimeout(watch4467,500);
 
 function markVersion4467(){
- try{document.documentElement.dataset.pixelVersion='44.68';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+ try{document.documentElement.dataset.pixelVersion='44.68';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 setTimeout(markVersion4467,3000);
 })();
@@ -38403,7 +38431,7 @@ setTimeout(watch4469,700);
 /* R15.2: removed global every-click order refresh; real add/edit/delete flows refresh themselves. */
 
 function mark4469(){
- try{document.documentElement.dataset.pixelVersion='44.69';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+ try{document.documentElement.dataset.pixelVersion='44.69';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 setTimeout(mark4469,3200);
 })();
@@ -38412,7 +38440,7 @@ setTimeout(mark4469,3200);
 <!-- PIXEL 44.70 NW NO-PLAN TOTAL SUM | base: 44.69 -->
 <script id="pixel4470Marker">
 (function(){
- function mark4470(){try{document.documentElement.dataset.pixelVersion='44.70';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+ function mark4470(){try{document.documentElement.dataset.pixelVersion='44.70';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mark4470,3500),{once:true});else setTimeout(mark4470,3500);
 })();
 </script>
@@ -38420,7 +38448,7 @@ setTimeout(mark4469,3200);
 <!-- PIXEL 44.71 NW NO-PLAN EXPORT WITHOUT PRICES | base: 44.70 -->
 <script id="pixel4471Marker">
 (function(){
- function mark4471(){try{document.documentElement.dataset.pixelVersion='44.71';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+ function mark4471(){try{document.documentElement.dataset.pixelVersion='44.71';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mark4471,3600),{once:true});else setTimeout(mark4471,3600);
 })();
 </script>
@@ -38429,7 +38457,7 @@ setTimeout(mark4469,3200);
 (function(){
   try{
     document.documentElement.dataset.pixelVersion='44.80';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 })();
 </script>
@@ -39467,7 +39495,7 @@ document.addEventListener('click',()=>setTimeout(()=>{if(isOpenR14())terminology
 function markR14(){
   const badge=document.getElementById('pixel4486BuildBadge');
   if(badge)badge.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';
-  try{document.documentElement.dataset.pixelVersion='44.90A-R14';document.documentElement.dataset.pixelBuild='44.90A-r14-fullscreen-nw-catalog';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R14';document.documentElement.dataset.pixelBuild='44.90A-r14-fullscreen-nw-catalog';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 function bootR14(){watchR14();markR14();setTimeout(markR14,700);setTimeout(markR14,1800)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(bootR14,120),{once:true});else setTimeout(bootR14,120);
@@ -39548,7 +39576,7 @@ function sync(){
 const mo=new MutationObserver(()=>setTimeout(sync,20));
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';
-  try{document.documentElement.dataset.pixelVersion='44.90A-R14.1';document.documentElement.dataset.pixelBuild='44.90A-r14-1-large-catalog-area';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R14.1';document.documentElement.dataset.pixelBuild='44.90A-r14-1-large-catalog-area';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 function boot(){
   const m=modal();if(!m){setTimeout(boot,200);return}
@@ -39621,7 +39649,7 @@ function mark(){
   try{
     document.documentElement.dataset.pixelVersion='44.90A-R14.2';
     document.documentElement.dataset.pixelBuild='44.90A-r14-2-tall-selected-items';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 }
 function boot(){mark();setTimeout(mark,700);setTimeout(mark,1800)}
@@ -39706,7 +39734,7 @@ function mark(){
   try{
     document.documentElement.dataset.pixelVersion='44.90A-R14.3';
     document.documentElement.dataset.pixelBuild='44.90A-r14-3-swipe-scroll-catalog';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 }
 function boot(){syncScrollMode();mark();setTimeout(mark,700);setTimeout(mark,1800)}
@@ -39786,7 +39814,7 @@ function mark(){
   try{
     document.documentElement.dataset.pixelVersion='44.90A-R14.4';
     document.documentElement.dataset.pixelBuild='44.90A-r14-4-compact-selected-panel';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 }
 function boot(){mark();setTimeout(mark,700);setTimeout(mark,1800)}
@@ -39887,7 +39915,7 @@ function mark(){
   try{
     document.documentElement.dataset.pixelVersion='44.90A-R14.5';
     document.documentElement.dataset.pixelBuild='44.90A-r14-5-sticky-catalog-controls';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 }
 function boot(){syncR145();mark();setTimeout(mark,700);setTimeout(mark,1800)}
@@ -39958,7 +39986,7 @@ document.addEventListener('click',e=>{
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');
   if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';
-  try{document.documentElement.dataset.pixelVersion='44.90A-R14.6';document.documentElement.dataset.pixelBuild='44.90A-r14-6-total-sync-fixed';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R14.6';document.documentElement.dataset.pixelBuild='44.90A-r14-6-total-sync-fixed';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 function boot(){repaint();mark();setTimeout(repaint,600);setTimeout(repaint,1600);setTimeout(mark,700);setTimeout(mark,1800)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,150),{once:true});else setTimeout(boot,150);
@@ -40150,7 +40178,7 @@ window.shareNoPlan4463=async function(){
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');
   if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 function boot(){healVisibleOrder();mark()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,250),{once:true});else setTimeout(boot,250);
@@ -40204,7 +40232,7 @@ function markR151(){
   try{
     document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6W';
     document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6w-material-source-help';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 }
 /* Hydrate before old total painters get a chance to show a stale zero. */
@@ -40328,7 +40356,7 @@ window.shareNoPlan4463=async function(){
     const u=URL.createObjectURL(blob),link=document.createElement('a');link.href=u;link.download=file.name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),2500);if(st)st.textContent=withPrices?'✅ Картку з цінами збережено у PNG.':'✅ Картку без цін збережено у PNG.';
   }catch(e){console.error('R15.3 export',e);if(st)st.textContent='❌ '+(e?.message||'Помилка формування картки.');alert('Не вдалося сформувати картку: '+(e?.message||'невідома помилка'))}
 };
-function markR153(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function markR153(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 function bootR153(){injectToggleR153();updateToggleR153();markR153()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(bootR153,250),{once:true});else setTimeout(bootR153,250);
 [700,1500,3000,5000].forEach(ms=>setTimeout(bootR153,ms));
@@ -40339,7 +40367,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout
 
 <!-- PIXEL 44.90A-R15.8 TEST1 | SELECT ALL + GROUPED STAGE LIST + PNG STAGE EXPORT | base: current live R15.7 TEST2 -->
 <script id="pixel4490aR157FinalMarker">
-(function(){function mark(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mark,120),{once:true});else setTimeout(mark,120);window.addEventListener('pageshow',()=>setTimeout(mark,150));[500,1200,2500,5000,8000].forEach(ms=>setTimeout(mark,ms));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(mark,100)});})();
+(function(){function mark(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(mark,120),{once:true});else setTimeout(mark,120);window.addEventListener('pageshow',()=>setTimeout(mark,150));[500,1200,2500,5000,8000].forEach(ms=>setTimeout(mark,ms));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(mark,100)});})();
 </script>
 
 
@@ -40539,7 +40567,7 @@ if(typeof baseSaveR159==='function'&&!baseSaveR159.__r159ReturnWrapped){
   }
   saveR159.__r159ReturnWrapped=true;window.saveProductionOrder4408=saveR159;
 }
-function markR159(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function markR159(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(markR159,80),{once:true});else setTimeout(markR159,80);
 window.addEventListener('pageshow',()=>setTimeout(markR159,120));[250,700,1500,3000,6000,9000].forEach(ms=>setTimeout(markR159,ms));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(markR159,100)});
 })();
@@ -40667,7 +40695,7 @@ function financeCalcH12(r){
   const totals20={};
   liveWalls20.forEach((assigned,i)=>{const length=Number(liveLengths20[i]);if(!Array.isArray(assigned)||!(length>0))return;for(const type of new Set(assigned)){if(types20[type])totals20[type]=(totals20[type]||0)+length}});
   for(const [type,amount] of Object.entries(totals20)){
-    if(smart20[types20[type]])continue;
+    if(smart20[types20[type]]||procurementReplacement(r,materialSourceH12(r).extras,type,amount))continue;
     const override=selections20['perimeter:'+type];
     if(!override||!override.catalogId||(type==='ledStrip'&&!override.planAuto09))continue;
     const price=Number(override.catalogPrice),q=override.planAuto09?window.pixelT79.autoQty09(override,amount):override.qty==null?amount:Number(override.qty);
@@ -40676,7 +40704,7 @@ function financeCalcH12(r){
   // Film is selected in the TEST19 automatic NW list, not in smart4415.
   // Only the explicitly selected NW film and valid USD rate are chargeable.
   const filmSelection20=d20.test17Order?.filmPurchase61?.id;
-  if(filmSelection20&&!smart20.canvas){
+  if(filmSelection20&&!smart20.canvas&&!procurementReplacement(r,materialSourceH12(r).extras,'canvas',roomMetricH12(r,'area'))){
     const parts=String(filmSelection20).split('|'),groups=window.__PIXEL_NW_EMBEDDED?.films||[];
     const group=groups.find(g=>String(g.id)===parts[0]);
     const film=group?.items?.[Number(parts[1])];
@@ -40831,7 +40859,7 @@ function wrapAfterH12(name){const base=window[name];if(typeof base!=='function'|
 document.addEventListener('click',e=>{if(e.target?.closest?.('.ceiling-finance-h12,.object-finance-h12'))return;if(e.target?.closest?.('.room-card,[data-room-switch4350],.object-center-tab4325,[onclick*="selectRoom"],#tab_object,#tab_planner'))setTimeout(()=>renderAllH12(false),140)},true);
 document.addEventListener('change',e=>{if(e.target?.closest?.('#productionOrder4408,#nwModal4413,#nwNoPlan4463'))setTimeout(()=>renderAllH12(false),140)},true);
 
-function markH12(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=H12_BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function markH12(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=H12_BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 function bootH12(){renderAllH12(false);markH12()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(bootH12,260),{once:true});else setTimeout(bootH12,260);
 window.addEventListener('pageshow',()=>setTimeout(bootH12,160));[700,1600,3200,6500,9800,12000].forEach(ms=>setTimeout(markH12,ms));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(bootH12,120)});
@@ -41064,7 +41092,7 @@ if(typeof prelimBase==='function'&&!prelimBase.__h122Shape){
   function toPlan(){const m=mode();if(m==='square')applySquare('area');const out=prelimBase.apply(this,arguments);setTimeout(()=>{const p=pre();if(p)p.startShapeH122=m;save();ensureUi();forceLabel()},100);return out}
   toPlan.__h122Shape=true;window.preliminaryToPlan56=toPlan;
 }
-function mark(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){} }
+function mark(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){} }
 function boot(){ensureUi();forceLabel();mark()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,420),{once:true});else setTimeout(boot,420);
 window.addEventListener('pageshow',()=>setTimeout(boot,220));[900,1900,3600,7000,11000].forEach(ms=>setTimeout(mark,ms));
@@ -41215,7 +41243,7 @@ if(typeof baseToPlan==='function'&&!baseToPlan.__h124Square){
 /* H12.6V: legacy background square observer disabled. H12.6 square-state layer below is authoritative. */
 function mark(){
   const b=by('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 function boot(){mark()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,700),{once:true});else setTimeout(boot,700);
@@ -41325,7 +41353,7 @@ document.addEventListener('click',e=>{
 },true);
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 function boot(){commitSquare();try{window.renderRooms?.()}catch(_){patchVisibleCard()}mark()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,300),{once:true});else setTimeout(boot,300);
@@ -41395,7 +41423,7 @@ function mark(){
   try{
     document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6W';
     document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6w-material-source-help';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 }
 // Once the user explicitly chooses a shape, never silently change it afterwards.
@@ -41528,7 +41556,7 @@ if(typeof baseToPlan==='function'&&!baseToPlan.__h126g){
 }
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 function boot(){mark()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,300),{once:true});else setTimeout(boot,300);
@@ -41604,7 +41632,7 @@ if(typeof base==='function'&&!base.__h126hGuide){
 }
 function markBuild(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 function boot(){ensureGuide();paint();markBuild()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,350),{once:true});else setTimeout(boot,350);
@@ -41658,7 +41686,7 @@ window.toggleMaterialSourceH126W=function(button,event){
 const BUILD='BUILD 44.90A-R15.9-H12.6Y · KILL 13.06 · FROM H12.6X';
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Y';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6y-kill-1306';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 mark();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark,{once:true});
@@ -41739,7 +41767,7 @@ document.addEventListener('click',e=>{
 },true);
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Z';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6z-canonical-plan';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6Z';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6z-canonical-plan';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 }
 function boot(){normalize(true);mark()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,500),{once:true});else setTimeout(boot,500);
@@ -41860,7 +41888,7 @@ if(typeof saveBase==='function'&&!saveBase.__h126aePreserve){
 }
 function mark(){
   const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=BUILD;
-  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6AG';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6ag-general-calendar';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){ }
+  try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6AG';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6ag-general-calendar';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){ }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark,{once:true});else mark();
 window.addEventListener('pageshow',mark);
@@ -41938,7 +41966,7 @@ function mark(){
   try{
     document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6AK';
     document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6ak-calendar-button-friendly-label';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 }
 if(document.readyState==='loading'){
@@ -41958,7 +41986,7 @@ window.addEventListener('pageshow',()=>setTimeout(mark,180));
 </style>
 <script id="pixel4490aH126AUMarker">
 (()=>{'use strict';const B='BUILD 44.90A-R15.9-H12.6AZ · ORDER SAVED METRICS · FROM H12.6AY';
-function m(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=B;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6AZ';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6az-order-saved-metrics';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}}
+function m(){const b=document.getElementById('pixel4486BuildBadge');if(b)b.textContent=B;try{document.documentElement.dataset.pixelVersion='44.90A-R15.9-H12.6AZ';document.documentElement.dataset.pixelBuild='44.90A-r15-9-h12-6az-order-saved-metrics';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(m,500),{once:true});else setTimeout(m,500);window.addEventListener('pageshow',()=>setTimeout(m,180));[1000,2500,5000].forEach(x=>setTimeout(m,x));})();
 </script>
 
@@ -41980,7 +42008,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   try{
     document.documentElement.dataset.pixelVersion='H12.6AZ';
     document.documentElement.dataset.pixelBuild='H12.6AZ';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
   }catch(_){}
 })();
 </script>
@@ -42498,7 +42526,7 @@ function mark45(){
   try{
     document.documentElement.dataset.pixelVersion=B45_VERSION;
     document.documentElement.dataset.pixelBuild='b4-5-shared-geometry';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
     const badge=document.getElementById('pixel4486BuildBadge');
     if(badge)badge.textContent='BUILD '+B45_VERSION+' · SHARED GEOMETRY · FROM B4.4';
   }catch(_){}
@@ -42679,7 +42707,7 @@ function mark(){
   try{
     document.documentElement.dataset.pixelVersion=VERSION;
     document.documentElement.dataset.pixelBuild='b4-6-main-exact-safe';
-    document.title='POTOLOK MASTER 7.9.14.39';
+    document.title='POTOLOK MASTER 7.9.14.42';
     const badge=document.getElementById('pixel4486BuildBadge');
     if(badge && badge.textContent!==BUILD)badge.textContent=BUILD;
   }catch(_){}
@@ -42908,7 +42936,7 @@ if(typeof baseRestore==='function')window.restoreRoom=function(r){const z=baseRe
 function refresh(){const m=finalMetrics();if(m)paint(m);else{const b=straight();if(b.area>0&&b.perimeter>0)paint(b)}}
 document.addEventListener('click',e=>{const b=e.target?.closest?.('button');if(!b)return;const t=(b.textContent||'').replace(/\s+/g,' ').trim();if(/Радіус|Напрямок|Скинути|Зберегти|Прийняти/.test(t))setTimeout(refresh,80)},true);document.addEventListener('change',e=>{if(e.target?.closest?.('[id*=radius],[class*=radius]'))setTimeout(refresh,80)},true);
 window.pixelV19RadiusMetrics={calc:()=>finalMetrics(),refresh,commit:()=>{const m=finalMetrics(),r=room();if(m&&r){paint(m);stamp(r,m,'api');try{syncActiveRoomFromUI?.(false)}catch(_){}try{autosave?.()}catch(_){}try{renderRooms?.()}catch(_){}}return m}};
-try{document.documentElement.dataset.pixelVersion='V19.4-radius-room-lifecycle';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}
+try{document.documentElement.dataset.pixelVersion='V19.4-radius-room-lifecycle';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}
 setTimeout(refresh,250);
 })();
 </script>
@@ -42958,13 +42986,13 @@ window.pixelRefreshUpperMiniRoomInfo196e=refresh;
 try{document.documentElement.dataset.pixelStatusBuild='V19.6F';}catch(_){}
 </script>
 
-<script id="pixel-v196ac-marker">try{document.documentElement.dataset.radiusBuild='V19.6AF';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}</script>
+<script id="pixel-v196ac-marker">try{document.documentElement.dataset.radiusBuild='V19.6AF';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}</script>
 
 <!-- PIXEL V19.6AM — live mini-plan radius stub visual cut; base AL. Geometry/metrics/pricing/save unchanged. -->
 
 
 
-<script id="pixel-v196aw-marker">try{document.documentElement.dataset.radiusBuild='V19.6AW';document.title='POTOLOK MASTER 7.9.14.39'}catch(_){}</script>
+<script id="pixel-v196aw-marker">try{document.documentElement.dataset.radiusBuild='V19.6AW';document.title='POTOLOK MASTER 7.9.14.42'}catch(_){}</script>
 
 <!-- Pixel V19.6BB7: CUT radius inward arc + explicit A/E tangent points -->
 <script>try{document.documentElement.dataset.radiusCutBuild='V19.6BB7'}catch(_){}</script>
@@ -43027,7 +43055,7 @@ let busy=false;function update(){if(busy)return;busy=true;requestAnimationFrame(
 const svg=document.getElementById('plannerMiniSvg');if(svg)new MutationObserver(update).observe(svg,{childList:true,subtree:true});
 const oldRender=window.renderPlanner;if(typeof oldRender==='function')window.renderPlanner=function(){const z=oldRender.apply(this,arguments);update();return z};
 setInterval(()=>{try{const g=boundary(),sig=JSON.stringify([activeRoomId,g?.segments?.map(p=>[p.fromName,p.toName,p.length,p.radius]),bindings()]);if(sig!==window.__pixelBB8Lsig){window.__pixelBB8Lsig=sig;update()}}catch(_){}},900);
-update();document.documentElement.dataset.radiusBuild='V19.6BB8L';document.title='POTOLOK MASTER 7.9.14.39';
+update();document.documentElement.dataset.radiusBuild='V19.6BB8L';document.title='POTOLOK MASTER 7.9.14.42';
 })();
 </script>
 
@@ -44377,7 +44405,7 @@ window.__pixelQA25Checks={geometry,quantities,materials,orders};
 <script id="pixel-qa22-permanent-diagnostics">
 (()=>{'use strict';
 if(window.__PIXEL_QA22__)return;
-const diagnosticBuild=()=>document.getElementById('pixelTest17Mark')?.textContent?.trim()||'POTOLOK MASTER 7.9.14.39';
+const diagnosticBuild=()=>document.getElementById('pixelTest17Mark')?.textContent?.trim()||'POTOLOK MASTER 7.9.14.42';
 const events=[],results=[];let panel,badge,scheduled=0,scanning=false,previous=new Map(),lastRun=0;
 const add=(type,message)=>{const entry={at:new Date().toISOString(),type,message:String(message).slice(0,700)};events.push(entry);if(events.length>200)events.shift();};
 window.addEventListener('error',e=>{add('JS_ERROR',(e.message||'Unknown error')+' '+(e.filename||'')+':'+(e.lineno||''));schedule();});
@@ -44804,7 +44832,7 @@ function wrapSave(){const old=window.saveProductionOrder4408;if(typeof old!=='fu
     return null;
   }
   if(arguments[0]!==true){let msg=el('pixelTest20SaveNotice');if(!msg){msg=document.createElement('div');msg.id='pixelTest20SaveNotice';msg.setAttribute('role','status');msg.style.cssText='position:fixed;left:12px;right:12px;top:70px;z-index:2147483646;margin:auto;max-width:600px;padding:15px;border:2px solid #16a34a;border-radius:12px;background:#f0fdf4;color:#166534;font:900 13px system-ui;box-shadow:0 12px 30px #0003';document.body.appendChild(msg)}if(msg){msg.textContent='✅ Замовлення '+String(result.number||'')+' збережено · '+String(result.roomName||'кімната')+' · '+new Date().toLocaleTimeString('uk-UA');msg.onclick=()=>msg.remove();setTimeout(()=>msg?.remove(),5000)}}return result}return null};fn.__t17=true;window.saveProductionOrder4408=fn}
-function boot(){if(!el('pixelTest17Mark')){const mark=document.createElement('div');mark.id='pixelTest17Mark';mark.textContent='POTOLOK MASTER 7.9.14.39';document.body.insertBefore(mark,document.body.firstChild)}else{el('pixelTest17Mark').textContent='POTOLOK MASTER 7.9.14.39'}wrapSave();install()}
+function boot(){if(!el('pixelTest17Mark')){const mark=document.createElement('div');mark.id='pixelTest17Mark';mark.textContent='POTOLOK MASTER 7.9.14.42';document.body.insertBefore(mark,document.body.firstChild)}else{el('pixelTest17Mark').textContent='POTOLOK MASTER 7.9.14.42'}wrapSave();install()}
 const open=window.openProductionFromPlanner4408;if(typeof open==='function')window.openProductionFromPlanner4408=function(){const ret=open.apply(this,arguments);setTimeout(boot,50);return ret};
 document.addEventListener('pixelCatalogBindingChanged',()=>{if(el('pixelTest17Order')){render();updatePlanLegend()}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
@@ -44872,7 +44900,7 @@ function breakdown(room){
  const totals={};
  liveWalls.forEach((assigned,i)=>{const length=Number(liveLengths[i]);if(!Array.isArray(assigned)||!(length>0))return;for(const type of new Set(assigned)){if(types[type])totals[type]=(totals[type]||0)+length}});
  for(const [type,amount] of Object.entries(totals)){
-   if(smart[types[type]])continue;
+   if(smart[types[type]]||procurementReplacement(room,extras,type,amount))continue;
    const override=selections['perimeter:'+type];
    if(!override||!override.catalogId||(type==='ledStrip'&&!override.planAuto09))continue;
    const price=Number(override.catalogPrice),q=override.planAuto09?window.pixelT79.autoQty09(override,amount):override.qty==null?amount:Number(override.qty);
@@ -44880,7 +44908,7 @@ function breakdown(room){
      add(override.catalogName||override.name||({baseH:'Н-профіль',baseP:'П-профіль',insertWhite:'Вставка біла',insertBlack:'Вставка чорна'}[type]||'Периметральний матеріал'),q,'м.п.',price,'UAH',q*price,'Автоматично з плану · NW');
    }
  }
- for(const x of extras){const q=N(x.qty),p=N(x.price),c=x.currency||'UAH';add(x.name||'Додатковий матеріал',q,x.unit||'шт',p,c,convert(q,p,c))}
+ for(const x of extras){const q=N(x.qty),p=N(x.price),c=x.currency||'UAH';add(currentWhiteFilmLabel(x.name)||'Додатковий матеріал',q,x.unit||'шт',p,c,convert(q,p,c))}
  const catalog=window.pixelCatalogExtrasAR?.(room.id);
  for(const x of (catalog?.items||[])){
    const q=N(x.qty),sum=N(x.material);
@@ -44891,7 +44919,7 @@ function breakdown(room){
  for(const x of manual){const key=String(x.key||'');if(!key||seen.has(key))continue;seen.add(key);add(x.name||x.title||'Матеріал замовлення',x.qty,x.unit||'шт',x.purchasePrice,'UAH')}
  // TEST20 automatically priced film, only if it is not already in the smart package.
  const filmId=d.test17Order?.filmPurchase61?.id;
- if(filmId&&!smart.canvas){
+ if(filmId&&!smart.canvas&&!procurementReplacement(room,extras,'canvas',A)){
   const parts=String(filmId).split('|'),g=(window.__PIXEL_NW_EMBEDDED?.films||[]).find(x=>String(x.id)===parts[0]),film=g?.items?.[Number(parts[1])];
   if(film&&N(film.price)>0&&rate>0)add(film.title||film.name||'Полотно NW',A,'м²',film.price,'USD',A*N(film.price)*rate,'Курс '+rate+' грн/USD');
  }
@@ -44938,7 +44966,7 @@ window.toggleMaterialSourceH126W=function(button,event){
  return false;
 };
 window.pixelTest21FinanceAudit=roomId=>{const room=rooms().find(r=>String(r.id)===String(roomId||active()));return room?breakdown(room):null};
-function mark(){const el=document.getElementById('pixelTest17Mark');if(el)el.textContent='POTOLOK MASTER 7.9.14.39';document.title='POTOLOK MASTER 7.9.14.39'}
+function mark(){const el=document.getElementById('pixelTest17Mark');if(el)el.textContent='POTOLOK MASTER 7.9.14.42';document.title='POTOLOK MASTER 7.9.14.42'}
 mark();document.addEventListener('DOMContentLoaded',mark,{once:true});window.addEventListener('pageshow',mark);
 })();
 </script>
@@ -45171,7 +45199,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <script id="pixelTest33NewWayWallAuto">
 (function(){'use strict';
-const KEY='pixel_catalog_room_bindings_v1',VERSION='POTOLOK MASTER 7.9.14.39';
+const KEY='pixel_catalog_room_bindings_v1',VERSION='POTOLOK MASTER 7.9.14.42';
 const CORE=new Set(['baseH','baseP','shadow','floating','cornice','corniceLed']);
 const INSERTS=new Set(['insertWhite','insertBlack']);
 const round=n=>Math.round((n+Number.EPSILON)*100)/100;
@@ -45432,7 +45460,7 @@ window.pixelTest33FinanceDelta=function(r,mat){
   // If TEST20 would independently bill an NW shadow profile via production override,
   // replace only that wall's auto-procurement with the exact catalog entry below.
   if(!smart.profile){const ov=overrides['perimeter:'+main];
-    if(ov?.catalogId){
+    if(ov?.catalogId&&!procurementReplacement(r,r.productionDraft4408?.customMaterials4409||[],main,(lineLengths||[]).reduce((sum,len,i)=>sum+((wallState[i]||[]).includes(main)?Number(len)||0:0),0))){
       if(ov.qty!=null){warnings.push('Новий профіль має ручне перекриття кількості у замовленні — не дублюйте закупівлю');continue;}
       const p=uah(ov.catalogPrice,'UAH');if(p!==null)removeNewOverride=round(qty*p);
     }
@@ -45670,7 +45698,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){'use strict';
 /* TEST33 7.9: only write existing purchase selectors, or the TEST33 wall stock mode.
    Never alter client tariffs, plan geometry, older orders, or original QA35 engines. */
-const V='POTOLOK MASTER 7.9.14.39';
+const V='POTOLOK MASTER 7.9.14.42';
 const KEY='pixel_catalog_room_bindings_v1';
 const R=x=>Math.round((Number(x)||0)*100)/100;
 const $=id=>document.getElementById(id);
@@ -46054,7 +46082,7 @@ window.pixelTest33FinanceDelta=function(r,mat){const out=typeof previousDelta===
  if(!r||!out||!Number.isFinite(out.delta))return out;
  const d=r.productionDraft4408||{},p=d.test33Procurement79||{},f=d.test17Order?.filmPurchase61?.id;
  const stock=smartFor(r),selected=films().find(x=>x.id===f),base=area(r),q=N(p.filmPurchaseArea),ex=N(mat?.rate);
- if(p.filmCatalogId===f&&selected&&!stock.canvas&&q!==null&&q>=base&&ex>0&&selected.price>0){
+ if(p.filmCatalogId===f&&selected&&!stock.canvas&&!procurementReplacement(r,d.customMaterials4409||[],'canvas',base)&&q!==null&&q>=base&&ex>0&&selected.price>0){
   const v=R((q-base)*selected.price*ex);
   if(v>0){out.delta=R(out.delta+v);mat.t33PurchaseAdjustment79={items:[{name:'Докуплена площа полотна NW',q:R(q-base),unit:'м²',unitPrice:R(selected.price*ex),value:v,detail:'Додаткова площа розкрою; базова '+fmt(base)+' м² вже врахована'}]};}
  }
@@ -46262,7 +46290,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <script id="pixelDual795Script">
 (function(){'use strict';
-const BUILD='POTOLOK MASTER 7.9.14.39';
+const BUILD='POTOLOK MASTER 7.9.14.42';
 const R=n=>Math.round((Number(n)||0)*100)/100;
 const N=v=>{const n=Number(String(v??'').replace(',','.'));return Number.isFinite(n)&&n>=0?n:0};
 const M=n=>R(n).toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2})+' грн';
@@ -46835,7 +46863,8 @@ const safeText=(v,w)=>{if(confidential(v)){w?.push('Текст із фінанс
 const roomList=()=>typeof projectRooms!=='undefined'?arr(projectRooms):[];
 function readBindings(){const raw=__pixelPPlusLocal.getItem('pixel_catalog_room_bindings_v1');const obj=JSON.parse(raw||'{}');if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('Некоректні прив’язки каталогу');return obj;}
 function buildRoom(r,bindings,address){
- const d=r.productionDraft4408||{}, t=d.test17Order||{},mode=d.dualPricing795?.mode==='catalog'?'catalog':'classic',p=r.planner||{},warnings=[],rows=[];
+ const d=r.productionDraft4408||{}, t=d.test17Order||{},mode=d.dualPricing795?.mode==='catalog'?'catalog':'classic',p=r.planner||{},warnings=[],rows=[],removed=[];
+ const extras=arr(d.customMaterials4409);
  const add=(name,qty,unit,sku='',detail='',source='')=>{name=safeText(/^Полотно(?:\s|·|$)/iu.test(name)?currentWhiteFilmLabel(name):name,warnings);if(!name||!(N(qty)>0)){warnings.push('Позиція без назви або кількості: '+(name||'невідома'));return}rows.push({name,qty:N(qty),unit:safeText(unit||'шт',warnings),sku:safeText(sku,warnings),detail:safeText(detail,warnings),source});};
  const points=emptyTemplate34(r)?[]:arr(p.points),lengths=emptyTemplate34(r)?[]:arr(p.segments),walls=arr(r.perimeterBindings||p.perimeterBindings),catalog=arr(bindings[String(r.id)]),smart=d.smart4415||{},q=d.qty4414||{},f=t.film||{},color=r.filmColorRC35||d.filmColorRC35;
  const area=N(r.area||p.area),perimeter=N(r.perimeter||p.perimeter);const textureName=v=>({matte:'Матова',satin:'Сатинова',glossy:'Глянцева'}[v]||v);const filmColor=color?(color.white!==false?'Білий 303':color.text):f.color||'Колір уточнити';
@@ -46862,21 +46891,22 @@ function buildRoom(r,bindings,address){
   // Only current classic selections; never pull stale catalog or saved-order positions.
   const labels={profile:'Профіль',insert:'Вставка',cornice:'Карниз',led:'LED',canvas:'Полотно'};
   for(const [key,entry] of Object.entries(smart)){for(const a of Array.isArray(entry)?entry:[entry]){if(!a||typeof a!=='object')continue;const name=a.title||a.name;if(!name)continue;const qty=N(a.q??a.qty??q[key]??(key==='canvas'?area:0));add((labels[key]?labels[key]+' · ':'')+name,qty,a.unit||(key==='canvas'?'м²':['profile','insert','cornice','led'].includes(key)?'м.п.':'шт'),a.sku||a.article,a.comment,'classic');}}
-  if(!smart.canvas) {add('Полотно · '+[r.calcManufacturer,textureName(r.calcTexture),filmColor].filter(Boolean).join(' · '),area,'м²','','Тип та ширину уточнити','classic');warnings.push('Полотно не обрано у базовій комплектації.');}
-  if(!smart.profile)warnings.push('Профіль не обрано у базовій комплектації.');
+  const chosenCanvas = !smart.canvas && procurementReplacement(r,extras,'canvas',area);
+  if(chosenCanvas)removed.push('Полотно · '+currentWhiteFilmLabel(chosenCanvas.name));
+  if(!smart.canvas&&!chosenCanvas) {add('Полотно · '+[r.calcManufacturer,textureName(r.calcTexture),filmColor].filter(Boolean).join(' · '),area,'м²','','Тип та ширину уточнити','classic');warnings.push('Полотно не обрано у базовій комплектації.');}
   if(catalog.length){
    warnings.push('Є прив’язки виробів до плану в класичній кімнаті: звірте їх з базовою комплектацією; не замовляйте дублікати.');
    for(const v of catalog){const nm=clean(v.name);if(!nm)continue;const qty=N(v.qty)||arr(v.freeSegmentLengths).reduce((sum,n)=>sum+N(n),0);if(rows.some(x=>clean(x.name).toLowerCase().includes(nm.toLowerCase()))){warnings.push('Звірити можливий дубль прив’язки: '+safeText(nm,warnings));continue;}const wall=Number(v.edgeId);const detail=[v.scope==='Окрема стіна / ділянка'&&Number.isInteger(wall)&&wall>=0&&wall<points.length?'Стіна: '+String.fromCharCode(65+wall)+'–'+String.fromCharCode(65+(wall+1)%points.length):'',arr(v.freeSegmentLengths).length?'Відрізки: '+v.freeSegmentLengths.map(fmt).join(' + ')+' м':'',v.role==='replace'?'Заміна базового профілю; звірити залишок базового профілю':'Прив’язка з плану; звірити з базовим комплектом'].filter(Boolean).join(' · ');add(nm,qty,v.unit,v.sku||v.article,detail,'plan-review');}
   }
  }
- if(mode==='classic')classicPlanRows(r,points,lengths,catalog,rows,add,warnings);
+ if(mode==='classic')classicPlanRows(r,points,lengths,catalog,rows,add,warnings,removed);
  // Common manual positions: retain individually, flag potential duplicates rather than silently discard.
  for(const a of arr(d.customMaterials4409))if(clean(a?.name))add(a.name,a.qty,a.unit,a.sku||a.article,a.comment,'extra');
  const seen=new Set();for(const a of rows){const k=clean(a.name).toLowerCase()+'|'+a.unit+'|'+a.qty+'|'+a.detail;if(seen.has(k))warnings.push('Можливий дубль: '+a.name+' — звірити кількість.');seen.add(k);}
  if(arr(p.objects).length){const count=arr(p.objects).filter(o=>o.type==='chandelier').length;if(count)warnings.push('Люстри на кресленні: '+count+' шт. Звірте закладні, кільця та кріплення.');warnings.push('Елементи на кресленні: звірте їх комплектацію вручну.');}
  if(!arr(r.productionOrders4408).length)warnings.push('Виробниче замовлення ще не збережено.');
  warnings.push('Розкрій, фактичну ширину полотна та кількість цілих профілів звірити перед виготовленням.');
- const rawName=clean(r.name||'Кімната');const name=/(?:тест|test|каталог|классик|класик|проверка|перевірка|×\s*\d)/iu.test(rawName)?(rawName.match(/(?:кімната|комната)\s*№?\s*\d+/iu)?.[0]||'Кімната'):safeText(rawName,warnings);const note=safeText(d.note,warnings),addr=safeText(address,warnings);return {id:String(r.id),name,mode,area,perimeter,points,lengths,rows,warnings:[...new Set(warnings)],note,room:r,address:addr,previewBindings:catalog};
+ const rawName=clean(r.name||'Кімната');const name=/(?:тест|test|каталог|классик|класик|проверка|перевірка|×\s*\d)/iu.test(rawName)?(rawName.match(/(?:кімната|комната)\s*№?\s*\d+/iu)?.[0]||'Кімната'):safeText(rawName,warnings);const note=safeText(d.note,warnings),addr=safeText(address,warnings);return {removed,id:String(r.id),name,mode,area,perimeter,points,lengths,rows,warnings:[...new Set(warnings)],note,room:r,address:addr,previewBindings:catalog};
 }
 function historyPlanObject444(o,technical=false){
  const x=Number(o?.x),y=Number(o?.y),rot=Number(o?.rotation)||0;
@@ -47126,7 +47156,7 @@ function technicalTables07(t){const table=(title,rows,cols)=>rows.length?`<h3>${
 function selectedChecks29(m,t){return m.rows.some(a=>/^Полотно(?:\s|·|$)/iu.test(a.name))&&t.checks.length?technicalTables07({walls:[],elements:[],checks:t.checks}):'';}
 function technicalFigure07(t,partial=false){return `<button class="px-tech-toggle07" type="button" onclick="var z=this.nextElementSibling.classList.toggle('px-tech-zoom07');this.textContent=z?'Зменшити креслення':'Збільшити креслення';this.setAttribute('aria-expanded',String(z))" aria-expanded="false">Збільшити креслення</button><div class="px-tech-scroll07">${t.svg}</div><p class="px-tech-caption07">Розміри в метрах. ${partial?'Креслення — довідково.':'Позначення стін та елементів — у таблицях.'} <span>Збільшене креслення можна прокрутити горизонтально.</span></p>`;}
 // Stage 7.9.14.16: offline A4 PDF of the exact read-only preview; no order writes.
-function classicPlanRows(r,points,lengths,catalog,rows,add,warnings){
+function classicPlanRows(r,points,lengths,catalog,rows,add,warnings,removed){
  const cleanPoints=points.map(p=>[Number(p?.[0]??p?.x),Number(p?.[1]??p?.y)]);
  if(cleanPoints.length<3||cleanPoints.some(p=>!p.every(Number.isFinite)))return;
  const marks=previewWallPackage({room:r,previewBindings:catalog},cleanPoints,false).marks;
@@ -47143,6 +47173,8 @@ function classicPlanRows(r,points,lengths,catalog,rows,add,warnings){
    if(Math.abs(sum-expected)>.011||[...groups].filter(([k])=>isInsert?/^insert/.test(k):!/^insert/.test(k)).length>1)warnings.push(family+': звірити вибрані позиції ('+fmt(sum)+' м) з прив’язками стін ('+fmt(expected)+' м); не додавати повторно.');
    continue;
   }
+  const replacement = procurementReplacement(r,arr(r.productionDraft4408?.customMaterials4409),type,g.qty);
+  if(replacement){removed.push(names[type]+' · '+fmt(g.qty)+' м → '+clean(replacement.name)+' · '+fmt(replacement.qty)+' м');continue;}
   add(names[type],g.qty,'м.п.','','Стіни: '+g.walls.join(', ')+' · З плану; точний товар уточнити у постачальника','plan-review');
   warnings.push('Уточнити товар: '+names[type]+'.');
  }
@@ -47177,17 +47209,18 @@ function clientVolumes15(m,t){
 }
 // Stage 7.9.14.19: measure room content before drawing; share only the sanitized preview.
 async function makeOrderPages(models,svgStrings,technical,clientOptions=null){
- const pages=[],W=1240,H=1754,L=72,R=W-L,B=H-100;let canvas,ctx,y,roomTitle='',roomIndex=0,roomPage=0,spacing=1,primaryPage=0,readablePage=false;
+ const pages=[],W=1240,H=1754,L=72,R=W-L,B=H-100;
+ const scale=clientOptions?1:2;let canvas,ctx,y,roomTitle='',roomIndex=0,roomPage=0,spacing=1,primaryPage=0;
  function font(sz,bold){ctx.font=(bold?'700 ':'400 ')+sz+'px Arial, sans-serif';}
  function lines(text,width,sz,bold){font(sz,bold);const result=[];for(const para of String(text).split('\n')){let line='';for(const word of para.split(/\s+/)){if(!word)continue;const next=line?line+' '+word:word;if(ctx.measureText(next).width<=width){line=next;continue;}if(line)result.push(line);line='';let chunk='';for(const c of word){if(chunk&&ctx.measureText(chunk+c).width>width){result.push(chunk);chunk='';}chunk+=c;}line=chunk;}result.push(line);}return result;}
- function finish(){if(!canvas)return;ctx.fillStyle='#64748b';font(20,false);if(!readablePage)ctx.fillText('Сторінка '+((clientOptions?.pageOffset||0)+ ++primaryPage),L,H-46);const data=atob(canvas.toDataURL('image/jpeg',.94).split(',')[1]);const bytes=Uint8Array.from(data,c=>c.charCodeAt(0));const pngBytes=clientOptions||readablePage?null:Uint8Array.from(atob(canvas.toDataURL('image/png').split(',')[1]),c=>c.charCodeAt(0));pages.push({w:W,h:H,bytes,pngBytes,roomIndex,roomPage,readablePage});canvas.width=canvas.height=1;canvas=null;}
- function start(continued=false){finish();if(continued)roomPage++;canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas недоступний');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.fillStyle='#1d4ed8';ctx.fillRect(0,0,W,100);ctx.fillStyle='#fff';font(35,true);ctx.fillText(clientOptions?(clientOptions.plan?(clientOptions.package?'Potolok.in.ua · Креслення та комплектація':'Potolok.in.ua · Креслення приміщення'):'Potolok.in.ua · Комплектація'):'Замовлення матеріалів',L,64);if(!clientOptions){ctx.textAlign='right';font(24,true);ctx.fillText('Сайт — potolok.in.ua',R,43);ctx.fillText('Програма — POTOLOK MASTER',R,75);ctx.textAlign='left';}y=138;if(continued)block([roomTitle+' · продовження',31,true,'#0f172a',12]);}
+ function finish(){if(!canvas)return;ctx.fillStyle='#64748b';font(20,false);ctx.fillText('Сторінка '+((clientOptions?.pageOffset||0)+ ++primaryPage),L,H-46);const data=atob(canvas.toDataURL('image/jpeg',clientOptions ? .94 : .98).split(',')[1]);const bytes=Uint8Array.from(data,c=>c.charCodeAt(0));const pngBytes=clientOptions?null:Uint8Array.from(atob(canvas.toDataURL('image/png').split(',')[1]),c=>c.charCodeAt(0));pages.push({w:canvas.width,h:canvas.height,bytes,pngBytes,roomIndex,roomPage});canvas.width=canvas.height=1;canvas=null;}
+ function start(continued=false){finish();if(continued)roomPage++;canvas=document.createElement('canvas');canvas.width=W*scale;canvas.height=H*scale;ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas недоступний');ctx.scale(scale,scale);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.fillStyle='#1d4ed8';ctx.fillRect(0,0,W,100);ctx.fillStyle='#fff';font(35,true);ctx.fillText(clientOptions?(clientOptions.plan?(clientOptions.package?'Potolok.in.ua · Креслення та комплектація':'Potolok.in.ua · Креслення приміщення'):'Potolok.in.ua · Комплектація'):'Замовлення матеріалів',L,64);if(!clientOptions){ctx.textAlign='right';font(24,true);ctx.fillText('Сайт — potolok.in.ua',R,43);ctx.fillText('Програма — POTOLOK MASTER',R,75);ctx.textAlign='left';}y=138;if(continued)block([roomTitle+' · продовження',31,true,'#0f172a',12]);}
  function height(spec,sp=spacing){const [text,sz=28,bold=false,,after=12,right]=spec;const width=right?(R-L-24)/2:R-L;return Math.max(lines(text,width,sz,bold).length,right?lines(right,width,sz,bold).length:0)*Math.ceil(sz*1.35)+Math.ceil(after*sp);}
  function block(spec){const [text,sz=28,bold=false,color='#0f172a',after=12,right]=spec;const step=Math.ceil(sz*1.35);if(right){const width=(R-L-24)/2,ls=lines(text,width,sz,bold),rs=lines(right,width,sz,bold);for(let i=0;i<Math.max(ls.length,rs.length);i++){if(y+step>B)start(true);font(sz,bold);ctx.fillStyle=color;if(ls[i])ctx.fillText(ls[i],L,y+sz);if(rs[i])ctx.fillText(rs[i],L+width+24,y+sz);y+=step;}}else{const ls=lines(text,R-L,sz,bold);for(const line of ls){if(y+step>B)start(true);font(sz,bold);ctx.fillStyle=color;ctx.fillText(line,L,y+sz);y+=step;}}y+=Math.ceil(after*spacing);}
  function volumeCards15(metrics){const gap=10,w=(R-L-gap*(metrics.length-1))/metrics.length,h=82;if(y+h>B)start(true);metrics.forEach(([label,value],i)=>{const x=L+i*(w+gap);ctx.fillStyle='#eff6ff';ctx.fillRect(x,y,w,h);ctx.fillStyle='#475569';font(21,true);ctx.fillText(label,x+10,y+24,w-20);ctx.fillStyle='#17458d';font(37,true);ctx.fillText(value,x+10,y+65,w-20);});y+=h+8;}
 
- function diagramSize(svg,maxH){const doc=new DOMParser().parseFromString(svg,'image/svg+xml'),root=doc.documentElement;const v=(root.getAttribute('viewBox')||'').trim().split(/\s+/).map(Number);if(root.localName!=='svg'||v.length!==4||!(v[2]>0&&v[3]>0))return null;const dw=Math.min(R-L,maxH*v[2]/v[3]),dh=dw*v[3]/v[2];return {root,dw,dh};}
- async function diagram(svg,maxH){const d=diagramSize(svg,maxH);if(!d){block(['Креслення відсутнє',25,false,'#9a3412']);return;}const {root,dw,dh}=d;root.setAttribute('width',String(Math.ceil(dw)));root.setAttribute('height',String(Math.ceil(dh)));root.setAttribute('xmlns','http://www.w3.org/2000/svg');const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(root)],{type:'image/svg+xml;charset=utf-8'}));try{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Не вдалося відтворити креслення'));img.src=u;});if(y+dh+24>B)start(true);ctx.fillStyle='#f8fafc';ctx.fillRect((W-dw)/2,y,dw,dh);ctx.drawImage(img,(W-dw)/2,y,dw,dh);y+=dh+24;}finally{URL.revokeObjectURL(u);}}
+ function diagramSize(svg,maxH,maxW=R-L){const doc=new DOMParser().parseFromString(svg,'image/svg+xml'),root=doc.documentElement;const v=(root.getAttribute('viewBox')||'').trim().split(/\s+/).map(Number);if(root.localName!=='svg'||v.length!==4||!(v[2]>0&&v[3]>0))return null;const dw=Math.min(maxW,maxH*v[2]/v[3]),dh=dw*v[3]/v[2];return {root,dw,dh};}
+ async function diagram(svg,maxH,left=L,width=R-L,advance=true){const d=diagramSize(svg,maxH,width);if(!d){block(['Креслення відсутнє',25,false,'#9a3412']);return;}const {root,dw,dh}=d;root.setAttribute('width',String(Math.ceil(dw*scale)));root.setAttribute('height',String(Math.ceil(dh*scale)));root.setAttribute('xmlns','http://www.w3.org/2000/svg');const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(root)],{type:'image/svg+xml;charset=utf-8'}));try{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Не вдалося відтворити креслення'));img.src=u;});if(advance&&y+dh+24>B)start(true);const x=left+(width-dw)/2;ctx.fillStyle='#f8fafc';ctx.fillRect(x,y,dw,dh);ctx.drawImage(img,x,y,dw,dh);if(advance)y+=dh+24;return dh;}finally{URL.revokeObjectURL(u);}}
  async function filmPhoto27(m,maxHeight=500){
   const src=orderFilmPhoto27(m);if(!src)return;
   const img=new Image();img.src=src;try{await img.decode();}catch(_){throw Error('Не вдалося відтворити фото кольору '+m.name);}
@@ -47197,24 +47230,20 @@ async function makeOrderPages(models,svgStrings,technical,clientOptions=null){
   const w=img.naturalWidth*scale;h=img.naturalHeight*scale;
   block([photoCaption29(m),26,true,'#1d4ed8',8]);ctx.drawImage(img,(W-w)/2,y,w,h);y+=h+16;
  }
- async function appendReadablePlan(m) {
-  const points = m.points.map(p => [Number(p?.[0] ?? p?.x), Number(p?.[1] ?? p?.y)]);
-  const dimensions = m.lengths.map(Number);
-  if(points.length < 3 || points.some(p => !p.every(Number.isFinite)) ||
-     dimensions.length !== points.length || dimensions.some(v => !Number.isFinite(v) || v <= 0)) return;
-  const svg = window.renderReadableOrderPlan(points, dimensions, m.room.planner || {});
-  if(!svg) return;
-
-  start();
-  readablePage = true;
-  block([m.name,42,true]);
-  if(m.address)block([m.address,28,false,'#475569']);
-  block(['Збільшена схема для кращої читабельності',34,true,'#1d4ed8']);
-  block(['Схема не в масштабі. Для розкрою використовуйте підписані розміри.',25,false,'#475569']);
-  block([fmt(m.area)+' м² · '+fmt(m.perimeter)+' м · '+points.length+' кутів',28,true]);
-  await diagram(svg,B-y-25);
-  finish();
-  readablePage = false;
+ async function drawSupplierPlans(m,svg,maxH) {
+  const points=m.points.map(p=>[Number(p?.[0]??p?.x),Number(p?.[1]??p?.y)]);
+  const lengths=m.lengths.map(Number);
+  const readable=points.length>=3&&points.every(p=>p.every(Number.isFinite))&&
+   lengths.length===points.length&&lengths.every(v=>Number.isFinite(v)&&v>0)
+   ? window.renderReadableOrderPlan(points,lengths,m.room.planner||{}) : '';
+  if(!readable){await diagram(svg,maxH);return;}
+  const gap=28,width=(R-L-gap)/2;
+  block(['Основний план',27,true,'#1d4ed8',3,'Читабельний план']);
+  const main=await diagram(svg,maxH,L,width,false);
+  const enlarged=await diagram(readable,maxH,L+width+gap,width,false);
+  y+=Math.max(main||0,enlarged||0)+6;
+  block(['Читабельний план не в масштабі. Для розкрою використовуйте підписані розміри.',22,false,'#475569',12]);
+  ctx.fillStyle='#cbd5e1';ctx.fillRect(L,y,R-L,2);y+=15;
  }
  for(let i=0;i<models.length;i++){
   finish();const m=models[i];roomTitle=m.name;roomIndex=i+1;roomPage=1;spacing=1;start();
@@ -47263,29 +47292,43 @@ async function makeOrderPages(models,svgStrings,technical,clientOptions=null){
    }
    continue;
   }
-  // Selective supplier export: no full material/wall/element tables. Keep the
-  // measured drawing as reference, and put the actual purchase list and photo on it.
-  if(m.partial27){
-   for(const spec of head)block(spec);
-   const hasPhoto=!!orderFilmPhoto27(m);
-   const list=[body[0],['ЗАМОВИТИ ТІЛЬКИ ЦІ ПОЗИЦІЇ',30,true,'#1d4ed8',6]];
-   for(const a of m.rows){list.push([a.name+' — '+fmt(a.qty)+' '+a.unit,27,true,'#0f172a',4]);if(a.sku)list.push(['Артикул: '+a.sku,23,false,'#475569',3]);if(a.detail)list.push([a.detail,23,false,'#475569',4]);}
-   if(m.rows.some(a=>/^Полотно(?:\s|·|$)/iu.test(a.name))&&t.checks.length){list.push(['Контрольні розміри',28,true,'#1d4ed8',5]);for(const c of t.checks)list.push([c.id+'  |  '+c.detail,24,false,'#0f172a',4]);}
-   list.push([supplierNote30(m),23,false,'#9a3412',0]);
-   const textH=list.reduce((sum,x)=>sum+height(x),0);
-   const photoOverhead=height([photoCaption29(m),26,true,'#1d4ed8',8])+16;
-   const reserve=textH+(hasPhoto?360+photoOverhead:0);
-   const drawingH=Math.min(850,Math.max(500,B-y-reserve-32));
-   await diagram(svgStrings[i],drawingH);
-   if(hasPhoto){const available=B-y-textH-photoOverhead-8;await filmPhoto27(m,Math.min(520,Math.max(260,available)));}
-   for(const spec of list)block(spec);
-   await appendReadablePlan(m);
-   continue;
+  block(head[0]);
+  block([head[1][0],25,false,'#475569',5]);
+  if(m.partial27)block(head[2]);
+  block(body[0]);
+  await drawSupplierPlans(m,svgStrings[i],590);
+  if(orderFilmPhoto27(m))await filmPhoto27(m,220);
+  const packageRows=[['Комплектація без цін',31,true,'#1d4ed8',10],
+   ...m.rows.map(a=>[a.name+' — '+fmt(a.qty)+' '+a.unit+(a.sku?' · Арт. '+a.sku:''),26,true,'#0f172a',6])];
+  for(const [index,spec] of packageRows.entries()){
+   if(index&&y+height(spec)>B){start(true);block(['Комплектація без цін · продовження',28,true,'#1d4ed8',8]);}
+   if(!index&&packageRows[1]&&y+height(spec)+height(packageRows[1])>B)start(true);
+   block(spec);
   }
-  // Keep the drawing large; paginate technical rows and materials instead of shrinking it.
-  if(clientOptions&&!clientOptions.plan){block([m.name,42,true]);body.splice(0,body.findIndex(x=>x[0]==='Комплектація без цін'));}else{for(const spec of head)block(spec);await diagram(svgStrings[i],orderFilmPhoto27(m)?680:1030);if(!clientOptions)await filmPhoto27(m,480);}for(let k=0;k<body.length;k++){const spec=body[k];if(spec[2]&&spec[3]==='#1d4ed8'){let end=k+1;while(end<body.length&&!(body[end][2]&&body[end][3]==='#1d4ed8')&&body[end][3]!=='#9a3412')end++;const group=body.slice(k,end).reduce((sum,x)=>sum+height(x),0);if(group<B-240&&y+group>B)start(true);else if(k+1<body.length&&y+height(spec)+height(body[k+1])>B)start(true);}if(y+height(spec)>B&&height(spec)<B-190)start(true);block(spec);}
-
-  await appendReadablePlan(m);
+  function technicalSection(title,items) {
+   if(!items.length)return;
+   const label=[title,26,true,'#1d4ed8',4];
+   const first=[items[0],23,false,'#0f172a',3];
+   if(y+height(label)+height(first)>B)start(true);
+   block(label);
+   for(let j=0;j<items.length;j+=2){
+    block([items[j],23,false,'#0f172a',3,items[j+1]]);
+   }
+  }
+  if(!m.partial27 && t.walls.length){
+   const shared=t.walls.every(w=>w.material===t.walls[0].material)?t.walls[0].material:'';
+   const labels=t.walls.map(w=>w.id+' | '+w.length+(shared?'':' | '+w.material));
+   const compactWalls=shared?labels.filter((_,i)=>i%2===0).map((label,i)=>[label,labels[i*2+1]].filter(Boolean).join('   ·   ')):labels;
+   technicalSection(shared?'Стіни · '+shared:'Розміри та матеріали стін',compactWalls);
+   technicalSection('Елементи креслення',t.elements.map(e=>e.id+'  |  '+e.name+' · '+e.detail+(e.placed?'':' · Без прив’язки')));
+  }
+  if(!m.partial27||m.rows.some(a=>/^Полотно(?:\s|·|$)/iu.test(a.name))){
+   technicalSection('Контрольні розміри',t.checks.map(c=>c.id+'  |  '+c.detail));
+  }
+  const notes=m.rows.filter(row=>row.detail&&!row.detail.startsWith('Стіни:')).map(row=>row.detail);
+  const supplierWarnings=m.warnings.filter(w=>/^(?:Неповна геометрія|Перевірте замикання|Полотно: звірити|Уточнити товар|Запас P\+)/u.test(w));
+  technicalSection('Примітки до замовлення',[...new Set([...notes,...supplierWarnings])]);
+  if(m.note)block(['Примітка: '+m.note,24,false,'#475569',6]);
  }
  finish();return pages;
 }
@@ -47311,6 +47354,32 @@ function orderHTML(models,svgStrings,technical){
  const cards=models.map((m,i)=>`<article><h2>${esc(m.name)}</h2><p>${esc(m.address||'Без адреси')} · ${m.mode==='catalog'?'Каталог':'Класичний'}</p>${orderScopeHTML27(m)}${technicalFigure07(technical[i],m.partial27)}<p><b>${fmt(m.area)} м² · ${fmt(m.perimeter)} м · ${m.points.length} кутів</b></p>${orderPhotoHTML27(m)}${m.partial27?selectedChecks29(m,technical[i]):technicalTables07(technical[i])}<h3>${m.partial27?'ЗАМОВИТИ ТІЛЬКИ ЦІ ПОЗИЦІЇ':'Комплектація без цін'}</h3>${m.rows.map(a=>`<div class="item"><b>${esc(a.name)} — ${fmt(a.qty)} ${esc(a.unit)}</b>${a.sku?`<small>Артикул: ${esc(a.sku)}</small>`:''}${a.detail?`<small>${esc(a.detail)}</small>`:''}</div>`).join('')||'<p>Позицій немає</p>'}${!m.partial27&&m.note?`<p>Примітка: ${esc(m.note)}</p>`:''}${m.partial27?`<p style="color:#9a3412;font-size:14px;break-inside:avoid">${esc(supplierNote30(m))}</p>`:selectedWarnings29(m).length?`<aside><b>Потребує звірки:</b>${selectedWarnings29(m).map(w=>`<div>• ${esc(w)}</div>`).join('')}</aside>`:''}</article>`).join('');
  return new Blob(['<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Замовлення матеріалів</title><style>*{box-sizing:border-box}body{font:16px/1.45 Arial,sans-serif;background:#f1f5f9;color:#0f172a;margin:0}main{max-width:850px;margin:auto;padding:14px}header{background:#1d4ed8;color:white;padding:18px;font-size:20px;font-weight:bold}article{background:white;padding:16px;border:1px solid #cbd5e1;border-radius:12px;margin:15px 0;overflow-wrap:anywhere}h2,h3{margin:8px 0}h3{color:#1d4ed8}svg{display:block;width:100%;height:auto;max-height:450px;background:#f8fafc}small{display:block;color:#475569}.item{padding:8px 0;border-bottom:1px solid #e2e8f0}aside{background:#fff7ed;color:#9a3412;padding:10px;border-radius:8px;margin:12px 0}@media print{body{background:white}article{break-before:page;border:0}article:first-of-type{break-before:auto}.item{break-inside:avoid}svg{max-height:100mm}}.px-tech-scroll07{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}.px-tech-scroll07 svg{display:block;width:100%;min-width:0;height:auto;max-height:none!important;margin:0;background:#f8fafc}.px-tech-scroll07.px-tech-zoom07 svg{min-width:740px}.px-tech-toggle07{margin:6px 0;padding:8px 12px;border:1px solid #93c5fd;border-radius:8px;background:white;color:#17458d;font-weight:bold}.px-tech-caption07{font-size:13px;color:#475569}.px-tech07{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 16px;table-layout:auto}.px-tech07 th,.px-tech07 td{text-align:left;vertical-align:top;border:1px solid #cbd5e1;padding:6px;overflow-wrap:anywhere}.px-tech07 th{background:#eaf1ff;color:#17458d}.px-tech07 td:first-child{font-weight:bold;white-space:nowrap}.px-tech07 td:nth-child(2){min-width:56px}.px-tech07 tr{break-inside:avoid}@media print{.px-tech-toggle07{display:none!important}.px-tech-scroll07{overflow:visible}.px-tech-scroll07 svg{min-width:0!important;max-height:100mm!important;width:100%}.px-order-photo27{break-inside:avoid;margin:8px auto}.px-order-photo27 img{max-height:75mm!important}.px-tech-caption07 span{display:none}}</style><header>Замовлення матеріалів</header><main><aside>Креслення та комплектація для замовлення. Розкрій і непідтверджені позиції узгодити перед виготовленням.</aside>',cards,'</main></html>'],{type:'text/html;charset=utf-8'});
 }
+async function combinedOrderImages(pages,name) {
+ const canvas=document.createElement('canvas');
+ const width=pages[0].w;
+ const totalHeight=pages.reduce((sum,page)=>sum+page.h,0);
+ // Keep a stitched image within mobile canvas limits. PDF keeps every page at full resolution.
+ const imageScale=Math.min(1,32000/totalHeight,Math.sqrt(28000000/(width*totalHeight)));
+ if(imageScale<.5)throw Error('Замовлення завелике для одного зображення. Виберіть PDF.');
+ canvas.width=Math.floor(width*imageScale);
+ if(pages.length===1){
+  return {jpg:[new File([pages[0].bytes],name+'.jpg',{type:'image/jpeg'})],
+   png:[new File([pages[0].pngBytes],name+'.png',{type:'image/png'})]};
+ }
+ canvas.height=Math.round(totalHeight*imageScale);
+ const ctx=canvas.getContext('2d');
+ try{
+  let top=0;
+  for(const page of pages){
+   const bitmap=await createImageBitmap(new Blob([page.pngBytes],{type:'image/png'}));
+   try{const y=Math.round(top*imageScale);top+=page.h;ctx.drawImage(bitmap,0,y,canvas.width,Math.round(top*imageScale)-y);}finally{bitmap.close();}
+  }
+  const encode=type=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):
+   reject(Error('Не вдалося зібрати зображення. Виберіть PDF.')),type,.98));
+  const jpg=await encode('image/jpeg'),png=await encode('image/png');
+  return {jpg:[new File([jpg],name+'.jpg',{type:jpg.type})],png:[new File([png],name+'.png',{type:png.type})]};
+ }finally{canvas.width=canvas.height=1;}
+}
 function installOrderShare(modal,models,svgStrings,technical){
  const share=modal.querySelector('[data-share]'),save=modal.querySelector('[data-pdf]'),status=modal.querySelector('[data-pdf-status]'),format=modal.querySelector('[data-format]'),links=modal.querySelector('[data-download-links]');
  const scopeName=models.length===1?models[0].name.replace(/[^\p{L}\p{N}_-]+/gu,'_').slice(0,60):'all_'+models.length+'_rooms';const stem='ORDER_'+new Date().toISOString().slice(0,10)+'_'+scopeName;
@@ -47323,6 +47392,35 @@ function installOrderShare(modal,models,svgStrings,technical){
  format.onchange=sync;
  save.onclick=()=>{const fs=current();if(fs.length===1)download(fs[0]);else individual(fs);};
  share.onclick=()=>{const fs=current();if(!fs.length)return;const fallback=()=>{status.textContent='Передача цього формату недоступна. Збережіть файл(и) та прикріпіть у Telegram або іншому застосунку.';if(fs.length===1)download(fs[0]);else individual(fs);};try{if(typeof navigator.share!=='function'||typeof navigator.canShare!=='function'||!navigator.canShare({files:fs})){fallback();return;}navigator.share({files:fs,title:'Замовлення матеріалів'}).then(()=>{status.textContent='Файл(и) передано системному меню. Одержувача обираєте ви.';}).catch(e=>{if(e.name==='AbortError'){status.textContent='Передачу скасовано.';return;}status.textContent='Не вдалося відкрити передачу. Скористайтеся «Зберегти '+labels[format.value]+'».';});}catch(e){status.textContent='Передача недоступна. Скористайтеся збереженням.';}};
+ function reviewCandidates(m) {
+  const groups = new Map();
+  const category = row => {
+   const name = row.name;
+   if (/плівка.*захисн|захисн.*плівка/iu.test(name)) return 'Захисна плівка';
+   if (/^Полотно(?:\s|·|$)/iu.test(name)) return 'Полотно';
+   if (/вставка.*(?:біла|tlg)/iu.test(name) && !/mini|карниз|w-подібна/iu.test(name)) return 'Вставка по стінах';
+   if (/^(?:профіль\s+)?[нh][-‑ ]*(?:подібний|профіль)/iu.test(name)) return 'Н-профіль';
+   return name.toLowerCase().replace(/\s+/g,' ');
+  };
+  m.rows.forEach((row,index)=>{
+   const key=category(row);
+   const group=groups.get(key)||[];
+   group.push(index);
+   groups.set(key,group);
+  });
+  return [...groups].filter(([,indices])=>indices.length>1);
+ }
+ const reviews = models.map((m,i)=>{
+  const article=modal.querySelector(`[data-room27="${i}"]`);
+  const box=document.createElement('div');
+  box.className='pxnw13-warning';
+  article.querySelector('[data-title27]').before(box);
+  const groups=reviewCandidates(m);
+  box.hidden=!groups.length&&!m.removed.length;
+  box.innerHTML=(m.removed.length?`<b>Прибрано дублікати з плану (${m.removed.length})</b>`+m.removed.map(s=>`<div>${esc(s)}</div>`).join(''):'')+
+   groups.map(([label,indices])=>`<div><b>Можливий дубль · ${esc(label)}</b>${indices.map(j=>`<div>${esc(m.rows[j].name)} — ${fmt(m.rows[j].qty)} ${esc(m.rows[j].unit)}</div>`).join('')}<label><input type="checkbox" data-review29> Підтверджую вибрані позиції</label><small>Зніміть галочку з зайвого рядка або залиште обидва, якщо вони потрібні.</small></div>`).join('');
+  return {indices:groups.map(([,indices])=>indices), controls:[...box.querySelectorAll('[data-review29]')], article};
+ });
  function updatePartial29(article,m,t){
   article.querySelector('[data-technical29]').innerHTML=m.partial27?selectedChecks29(m,t):technicalTables07(t);
   article.querySelector('[data-note29]').hidden=!!m.partial27;
@@ -47348,18 +47446,33 @@ function installOrderShare(modal,models,svgStrings,technical){
   // A whole-object selection that excludes rooms is also selective, even when each remaining room is complete.
   if(count!==total)chosen.forEach(m=>{m.partial27=true;const i=models.findIndex(x=>x.id===m.id);modal.querySelector(`[data-room27="${i}"] [data-scope27]`).innerHTML=orderScopeHTML27(m);modal.querySelector(`[data-room27="${i}"] [data-title27]`).textContent='ЗАМОВИТИ ТІЛЬКИ ЦІ ПОЗИЦІЇ';updatePartial29(modal.querySelector(`[data-room27="${i}"]`),m,technical[i]);});
   modal.querySelector('[data-total27]').textContent='До замовлення: '+count+' із '+total+' позицій';
-  print.disabled=!count;
+  const pending=reviews.some(review=>review.indices.some((group,index)=>
+   group.filter(j=>review.article.querySelector(`[data-pos27="${j}"]`).checked).length>1 && !review.controls[index].checked));
+  print.disabled=!count||pending;
+  if(pending){failed='Звірте можливі дублікати перед надсиланням.';sync();return;}
   if(!count){failed='Оберіть хоча б одну позицію для замовлення.';sync();return;}
   const suffix=count!==total?'_SELECTED':'_FULL';
   files.html=[new File([orderHTML(chosen,svgs,tech)],stem+suffix+'.html',{type:'text/html'})];sync();
   queue=setTimeout(()=>{makeOrderPages(chosen,svgs,tech).then(pages=>{
    if(ticket!==generation||!modal.isConnected)return;
    files.pdf=[new File([pdfFromJpegs(pages)],stem+suffix+'.pdf',{type:'application/pdf'})];
-   for(const [key,ext,mime] of [['jpg','jpg','image/jpeg'],['png','png','image/png']])files[key]=pages.filter(p=>!p.readablePage).map(p=>new File([key==='png'?p.pngBytes:p.bytes],stem+suffix+'_room_'+p.roomIndex+(p.roomPage>1?'_part_'+p.roomPage:'')+'.'+ext,{type:mime}));sync();
+   sync();
+   return combinedOrderImages(pages,stem+suffix).then(images=>{
+    if(ticket!==generation||!modal.isConnected)return;
+    Object.assign(files,images);sync();
+   }, error=>{
+    if(ticket!==generation||!modal.isConnected)return;
+    failed=error.message;sync();
+   });
   }).catch(e=>{if(ticket!==generation||!modal.isConnected)return;console.error('NW export',e);failed='Не вдалося створити PDF/JPG/PNG: '+e.message+'. HTML та друк доступні.';sync();});},100);
  }
- modal.addEventListener('change',e=>{if(e.target.matches('[data-pos27]'))refreshSelection();});
- modal.addEventListener('click',e=>{const b=e.target.closest('[data-select27]');if(!b)return;const parent=b.closest('[data-room27]')||modal;for(const input of parent.querySelectorAll('[data-pos27]'))input.checked=b.dataset.select27==='all';refreshSelection();});
+ modal.addEventListener('change',e=>{if(e.target.matches('[data-pos27]')){
+   for(const review of reviews)if(review.article.contains(e.target))review.indices.forEach((group,i)=>{
+    if(group.includes(Number(e.target.dataset.pos27)))review.controls[i].checked=false;
+   });
+   refreshSelection();
+  }else if(e.target.matches('[data-review29]'))refreshSelection();});
+ modal.addEventListener('click',e=>{const b=e.target.closest('[data-select27]');if(!b)return;const parent=b.closest('[data-room27]')||modal;for(const input of parent.querySelectorAll('[data-pos27]'))input.checked=b.dataset.select27==='all';for(const input of parent.querySelectorAll('[data-review29]'))input.checked=false;refreshSelection();});
  refreshSelection();
 }
 
@@ -47368,7 +47481,7 @@ function flexDiagonal34(p,lengths){
  if(!f?.enabled||lengths?.length!==4||!(Number(f.diagonal)>0)||f.signature!==JSON.stringify(lengths.map(Number)))return null;
  return {a:0,b:2,length:Number(f.diagonal)};
 }
-function open(ids){try{if(ids!==null&&(!Array.isArray(ids)||!ids.length||ids.some(id=>!id)))throw Error('Оберіть конкретну кімнату');const list=roomList().filter(r=>ids===null||ids.includes(String(r.id)));if(ids!==null&&list.length!==new Set(ids).size)throw Error('Кімнату не знайдено');if(!list.length)throw Error('Немає кімнат');const address=clean(el('objectAddress')?.value||'');const binding=readBindings();const models=list.map(r=>buildRoom(cp(r),binding,address||r.productionDraft4408?.address4410||''));const technical=models.map(technical07),svgStrings=technical.map(t=>t.svg);el('pxNWPreview791413')?.remove();const modal=document.createElement('div');modal.id='pxNWPreview791413';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.innerHTML='<div class="pxnw13-sheet"><header><b>Попередній перегляд · '+esc(models.length===1?models[0].name:'Весь об’єкт ('+models.length+' кімн.)')+'</b><button type="button" data-close>✕ Закрити</button></header><div class="pxnw13-body"><p class="pxnw13-warning">Замовлення матеріалів · '+models.length+' кімнат(и). Перевірте комплектацію та розкрій перед виготовленням. Нічого не збережено та не відправлено.</p><div class="px-select27"><b>Вибір позицій для постачальника</b><small>Позначте лише потрібні матеріали. Кошторис, план та збережене замовлення не змінюються.</small><div class="px-select27-actions"><button type="button" data-select27="all">Усі позиції</button><button type="button" data-select27="none">Зняти всі</button></div><strong data-total27></strong></div>'+models.map((m,index)=>`<article class="pxnw13-page" data-room27="${index}"><h2>${esc(m.name)}</h2><p>${esc(m.address||'Без адреси')} · ${m.mode==='catalog'?'Каталог':'Класичний'}</p><div data-scope27></div>${technicalFigure07(technical[index])}<p><b>${fmt(m.area)} м² · ${fmt(m.perimeter)} м · ${m.points.length} кутів</b></p><div data-photo27></div><div data-technical29>${technicalTables07(technical[index])}</div><h3 data-title27>Комплектація без цін</h3><div class="px-select27 px-room-select27"><div class="px-select27-actions"><button type="button" data-select27="all">Вибрати всі</button><button type="button" data-select27="none">Зняти всі</button></div><small data-count27></small></div>${m.rows.map((a,j)=>`<div class="pxnw13-row"><label class="px-pos27"><input type="checkbox" data-pos27="${j}" checked><span><b>${esc(a.name)} — ${fmt(a.qty)} ${esc(a.unit)}</b>${a.sku?`<small>Артикул: ${esc(a.sku)}</small>`:''}${a.detail?`<small>${esc(a.detail)}</small>`:''}</span></label></div>`).join('')||'<p>Позицій немає</p>'}<div data-note29>${m.note?`<p>Примітка: ${esc(m.note)}</p>`:''}</div><div class="pxnw13-warning" data-warnings29></div></article>`).join('')+'<div class="pxnw16-actions"><label for="pxnw17format"><b>Формат замовлення</b></label><select id="pxnw17format" data-format><option value="pdf">PDF · один документ</option><option value="html">HTML · перегляд у браузері</option><option value="jpg">JPG · зображення кімнат</option><option value="png">PNG · зображення кімнат</option></select><button type="button" data-share disabled>Надіслати замовлення</button><button type="button" data-pdf disabled>Зберегти PDF</button><button type="button" data-print>Друк</button><div data-download-links></div><p data-pdf-status role="status">Формуємо файли замовлення…</p></div></div></div>';document.body.appendChild(modal);modal.querySelector('[data-close]').onclick=()=>modal.remove();modal.querySelector('[data-print]').onclick=()=>window.print();installOrderShare(modal,models,svgStrings,technical);return models;}catch(e){console.error('Order preview 7.9.14.19',e);alert('Не вдалося сформувати перегляд замовлення: '+e.message);}}
+function open(ids){try{if(ids!==null&&(!Array.isArray(ids)||!ids.length||ids.some(id=>!id)))throw Error('Оберіть конкретну кімнату');const list=roomList().filter(r=>ids===null||ids.includes(String(r.id)));if(ids!==null&&list.length!==new Set(ids).size)throw Error('Кімнату не знайдено');if(!list.length)throw Error('Немає кімнат');const address=clean(el('objectAddress')?.value||'');const binding=readBindings();const models=list.map(r=>buildRoom(cp(r),binding,address||r.productionDraft4408?.address4410||''));const technical=models.map(technical07),svgStrings=technical.map(t=>t.svg);el('pxNWPreview791413')?.remove();const modal=document.createElement('div');modal.id='pxNWPreview791413';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.innerHTML='<div class="pxnw13-sheet"><header><b>Попередній перегляд · '+esc(models.length===1?models[0].name:'Весь об’єкт ('+models.length+' кімн.)')+'</b><button type="button" data-close>✕ Закрити</button></header><div class="pxnw13-body"><p class="pxnw13-warning">Замовлення матеріалів · '+models.length+' кімнат(и). Перевірте комплектацію та розкрій перед виготовленням. Нічого не збережено та не відправлено.</p><div class="px-select27"><b>Вибір позицій для постачальника</b><small>Позначте лише потрібні матеріали. Кошторис, план та збережене замовлення не змінюються.</small><div class="px-select27-actions"><button type="button" data-select27="all">Усі позиції</button><button type="button" data-select27="none">Зняти всі</button></div><strong data-total27></strong></div>'+models.map((m,index)=>`<article class="pxnw13-page" data-room27="${index}"><h2>${esc(m.name)}</h2><p>${esc(m.address||'Без адреси')} · ${m.mode==='catalog'?'Каталог':'Класичний'}</p><div data-scope27></div>${technicalFigure07(technical[index])}<p><b>${fmt(m.area)} м² · ${fmt(m.perimeter)} м · ${m.points.length} кутів</b></p><div data-photo27></div><div data-technical29>${technicalTables07(technical[index])}</div><h3 data-title27>Комплектація без цін</h3><div class="px-select27 px-room-select27"><div class="px-select27-actions"><button type="button" data-select27="all">Вибрати всі</button><button type="button" data-select27="none">Зняти всі</button></div><small data-count27></small></div>${m.rows.map((a,j)=>`<div class="pxnw13-row"><label class="px-pos27"><input type="checkbox" data-pos27="${j}" checked><span><b>${esc(a.name)} — ${fmt(a.qty)} ${esc(a.unit)}</b>${a.sku?`<small>Артикул: ${esc(a.sku)}</small>`:''}${a.detail?`<small>${esc(a.detail)}</small>`:''}</span></label></div>`).join('')||'<p>Позицій немає</p>'}<div data-note29>${m.note?`<p>Примітка: ${esc(m.note)}</p>`:''}</div><div class="pxnw13-warning" data-warnings29></div></article>`).join('')+'<div class="pxnw16-actions"><label for="pxnw17format"><b>Формат замовлення</b></label><select id="pxnw17format" data-format><option value="pdf">PDF · один документ</option><option value="html">HTML · перегляд у браузері</option><option value="jpg">JPG · одне зображення</option><option value="png">PNG · одне зображення</option></select><button type="button" data-share disabled>Надіслати замовлення</button><button type="button" data-pdf disabled>Зберегти PDF</button><button type="button" data-print>Друк</button><div data-download-links></div><p data-pdf-status role="status">Формуємо файли замовлення…</p></div></div></div>';document.body.appendChild(modal);modal.querySelector('[data-close]').onclick=()=>modal.remove();modal.querySelector('[data-print]').onclick=()=>window.print();installOrderShare(modal,models,svgStrings,technical);return models;}catch(e){console.error('Order preview 7.9.14.19',e);alert('Не вдалося сформувати перегляд замовлення: '+e.message);}}
 // Existing three current-object actions now enter read-only preview. Archives retain original guarded export.
 function openRoom(id){return open([String(id??'')]);}
 window.shareProductionObject4409=()=>open(null);
@@ -47399,13 +47512,13 @@ for(const name of ['savePlannerRoom','applyFingerDrawing4405','restoreRoom']){co
 </script>
 
 <script id="pixelProductionClean25">
-(()=>{const v="POTOLOK MASTER 7.9.14.39";const mark=()=>{if(document.title!==v)document.title=v;const b=document.getElementById("pixelTest17Mark");if(b&&b.textContent!==v)b.textContent=v;};mark();window.addEventListener("pageshow",mark);const t=document.querySelector("title");if(t)new MutationObserver(mark).observe(t,{childList:true,characterData:true,subtree:true});})();
+(()=>{const v="POTOLOK MASTER 7.9.14.42";const mark=()=>{if(document.title!==v)document.title=v;const b=document.getElementById("pixelTest17Mark");if(b&&b.textContent!==v)b.textContent=v;};mark();window.addEventListener("pageshow",mark);const t=document.querySelector("title");if(t)new MutationObserver(mark).observe(t,{childList:true,characterData:true,subtree:true});})();
 </script>
 
 <style id="pixelMasterPublicBanner">
 body #pixelTest17Mark[role="status"]{font-size:0!important;line-height:0!important;padding:8px 8px 7px!important;}
 body #pixelTest17Mark[role="status"]::before{content:"POTOLOK MASTER";display:block;font:900 23px/1.2 Arial,sans-serif;letter-spacing:.045em;color:#fff;}
-body #pixelTest17Mark[role="status"]::after{content:"7.9.14.39";display:block;font:500 11px/1.35 Arial,sans-serif;letter-spacing:.02em;color:#dbeafe;margin-top:2px;}
+body #pixelTest17Mark[role="status"]::after{content:"7.9.14.42";display:block;font:500 11px/1.35 Arial,sans-serif;letter-spacing:.02em;color:#dbeafe;margin-top:2px;}
 </style>
 
 <style>#pxFlex31{display:grid;gap:9px;margin:10px 0;padding:12px;background:#eff6ff;border:1px solid #93c5fd;border-radius:12px}#pxFlex31[hidden],#pxFlexDiagRow31[hidden]{display:none!important}#pxFlexNote31{font-size:13px;color:#17458d}#pxFlexDiagRow31{display:grid;gap:6px}</style>
