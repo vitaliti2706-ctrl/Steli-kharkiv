@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>POTOLOK-MASTER · AUTH TEST 1.0.15</title>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>POTOLOK-MASTER · AUTH TEST 1.0.16</title>
 <style>
 :root{color-scheme:dark;--ink:#f3f8ff;--muted:#aec6e3;--cyan:#95dcff;--line:rgba(158,204,255,.20);--deep:#081c37;--accent:#58c8f8;--danger:#ffb6b6;--ok:#9beacb}
 *{box-sizing:border-box}html{min-height:100%;background:#071a33}body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:radial-gradient(ellipse at 88% 4%,#245e9a 0,transparent 40%),radial-gradient(ellipse at 1% 95%,#143c69 0,transparent 45%),linear-gradient(150deg,#0b2545,#06162d 75%);padding:clamp(12px,4vw,52px);-webkit-font-smoothing:antialiased}
@@ -37,8 +37,33 @@ button{font:700 15px/1.4 system-ui,sans-serif;border:1px solid #79d4ff80;border-
 .pm-backup-room canvas{display:block;width:100%;height:auto;max-width:220px;margin:6px 0}
 .pm-backup-card button{display:block;width:100%;margin-top:8px}
 .pm-item.pm-full-backup{display:block}.pm-item.pm-full-backup>button{margin-top:8px;width:100%}
+
+/* AUTH 1.0.16: personal object cards only. */
+#pmList{display:grid;gap:14px;margin-top:14px;min-width:0}
+.pm-object-card{color-scheme:light;min-width:0;overflow-wrap:anywhere;color:#163454;background:#f5faff;border:1px solid #9bc5ed;border-radius:16px;padding:14px;box-shadow:0 4px 12px #031b3540}
+.pm-object-head{display:flex;align-items:flex-start;gap:10px}
+.pm-object-number{flex:none;min-width:32px;padding:5px 7px;background:#e1efff;border:1px solid #b2d1f1;color:#1758a0;text-align:center;border-radius:9px;font-weight:750;font-size:13px}
+.pm-object-name{min-width:0;flex:1}
+.pm-object-name strong{display:block;font-size:17px;line-height:1.35;color:#132c49;overflow-wrap:anywhere}
+.pm-object-name small{display:block;color:#526a82;font-size:12px;margin-top:4px}
+.pm-object-meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:13px;color:#486783;margin:10px 0}
+.pm-object-total{color:#125fac;font-size:17px;font-weight:750;display:block;margin:6px 0}
+.pm-object-details{margin-top:12px}
+.pm-object-details>summary{display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;list-style:none;text-align:center;font-size:15px;font-weight:750;color:white;background:#1766bf;border-radius:11px;padding:12px;min-height:44px}
+.pm-object-details>summary::-webkit-details-marker{display:none}
+.pm-object-details>summary::after{content:'⌄';font-size:19px;line-height:1}
+.pm-object-details[open]>summary::after{transform:rotate(180deg)}
+.pm-object-details>summary:focus-visible{outline:3px solid #65adeb;outline-offset:3px}
+.pm-object-content{padding-top:10px}
+.pm-object-content .pm-backup-summary,.pm-object-content .helper,.pm-object-content .pm-test-plan figcaption{color:#486783}
+.pm-object-content .pm-backup-room{padding:12px 0;border-top:1px solid #cddfec;margin-top:8px}
+.pm-object-content .pm-backup-room strong{display:block;color:#163454}
+.pm-object-content .pm-backup-room p{margin:5px 0;font-size:13px}
+.pm-object-content .pm-backup-room canvas,.pm-object-content .pm-test-plan canvas{background:#eaf3fd;border-radius:8px;margin:8px auto;max-width:100%}
+.pm-object-content button.secondary{background:#eaf3ff;color:#174c85;border:1px solid #b3cfee;box-shadow:none;min-height:44px;padding:10px 12px;font-size:14px}
+.pm-object-content .pm-backup-room .pm-room-note{color:#526a82;font-size:12px}
 </style></head><body><main>
-<header class="brand"><div class="brand-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 6-10 6L2 8 12 2Z"/><path d="m2 13 10 6 10-6M2 18l10 6 10-6" transform="translate(0 -1)"/></svg><span class="brand-domain">Potolok<span>.in.ua</span></span></div><div class="version">AUTH TEST 1.0.15 · 22.12.2026</div><h1 id="brandTitle" aria-label="POTOLOK-MASTER"><span>POTOLOK</span><span class="brand-hyphen" aria-hidden="true">-</span><span>MASTER</span></h1><p class="brand-sub">Професійний інструмент для майстрів натяжних стель</p><span class="brand-rule" aria-hidden="true"></span><p class="brand-line">Від першого заміру до готового замовлення матеріалів — усе в одній програмі.</p><div class="brand-features" aria-label="Можливості основної програми"><div class="brand-feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 15 12-12 6 6L9 21 3 15Z"/><path d="m7 11 3 3m1-7 3 3m1-7 3 3"/></svg><span>Креслення</span></div><div class="brand-feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/></svg><span>Кошториси</span></div><div class="brand-feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5m-9 5L3 7m9 5v10"/></svg><span>Матеріали</span></div><div class="brand-feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 6 4 8.5 10 10-6 1.5-8.5 4-10 10-1.5-6-4-8.5-10-10 6-1.5 8.5-4 10-10Z"/></svg><span>AI-візуалізація</span></div></div><div class="brand-foot">Створено майстром для майстрів.<br>POTOLOK-MASTER · Potolok.in.ua</div></header><section class="workspace" aria-label="Авторизація"><div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> ОСОБИСТИЙ ПРОСТІР</div>
+<header class="brand"><div class="brand-mark"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 6-10 6L2 8 12 2Z"/><path d="m2 13 10 6 10-6M2 18l10 6 10-6" transform="translate(0 -1)"/></svg><span class="brand-domain">Potolok<span>.in.ua</span></span></div><div class="version">AUTH TEST 1.0.16 · 22.12.2026</div><h1 id="brandTitle" aria-label="POTOLOK-MASTER"><span>POTOLOK</span><span class="brand-hyphen" aria-hidden="true">-</span><span>MASTER</span></h1><p class="brand-sub">Професійний інструмент для майстрів натяжних стель</p><span class="brand-rule" aria-hidden="true"></span><p class="brand-line">Від першого заміру до готового замовлення матеріалів — усе в одній програмі.</p><div class="brand-features" aria-label="Можливості основної програми"><div class="brand-feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m3 15 12-12 6 6L9 21 3 15Z"/><path d="m7 11 3 3m1-7 3 3m1-7 3 3"/></svg><span>Креслення</span></div><div class="brand-feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/></svg><span>Кошториси</span></div><div class="brand-feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5m-9 5L3 7m9 5v10"/></svg><span>Матеріали</span></div><div class="brand-feature"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 6 4 8.5 10 10-6 1.5-8.5 4-10 10-1.5-6-4-8.5-10-10 6-1.5 8.5-4 10-10Z"/></svg><span>AI-візуалізація</span></div></div><div class="brand-foot">Створено майстром для майстрів.<br>POTOLOK-MASTER · Potolok.in.ua</div></header><section class="workspace" aria-label="Авторизація"><div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> ОСОБИСТИЙ ПРОСТІР</div>
 <div id="auth" hidden><div id="registerPanel"><h2>Створити обліковий запис</h2><p class="helper">Почніть із 30-денного пробного періоду. Без картки та автоматичних списань.</p><form id="register"><label>Ваше ім’я<input name="displayName" required maxlength="80" autocomplete="name"></label><label>Електронна пошта<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Пароль<input name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label><label>Підтвердження пароля<input name="confirm" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label><button type="submit">Зареєструватися</button></form><button class="secondary" id="showLogin">Вже маю обліковий запис</button></div>
 <div id="loginPanel" hidden><h2>Вхід до кабінету</h2><p class="helper">Вітаємо! Увійдіть до свого облікового запису.</p><form id="login"><label>Електронна пошта<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Пароль<input name="password" type="password" required maxlength="128" autocomplete="current-password"></label><button type="submit">Увійти до кабінету</button></form><button class="linklike" id="showForgot">Забули пароль?</button><button class="linklike" id="showEmailCode">Ввести код підтвердження з листа</button><button class="linklike" id="showResend">Повторно надіслати лист підтвердження</button><button class="secondary" id="showRegister">Створити обліковий запис</button><p class="register-caption">30 днів пробного доступу · без банківської картки</p></div>
 <div id="forgotPanel" hidden><h2>Відновлення пароля</h2><p class="helper">Вкажіть електронну пошту вашого облікового запису POTOLOK-MASTER.</p><form id="forgot"><label>Електронна пошта<input name="email" type="email" required maxlength="254" autocomplete="email"></label><button type="submit">Надіслати лист для відновлення</button></form><button class="linklike" id="showRecoveryCode">Вже маю код відновлення</button><button class="secondary" id="forgotBack">Повернутися до входу</button></div>
@@ -371,21 +396,37 @@ function pmBackupSketch(room){
  c.fillStyle='#184473';c.strokeStyle='#8ad9ff';c.lineWidth=2;c.fill();c.stroke();
  return canvas;
 }
-function pmBackupCard(row,x){
- const d=document.createElement('details');d.className='pm-backup-card';
- const summary=document.createElement('summary');summary.textContent='Відкрити об’єкт · '+x.object.rooms.length+' кімн.';d.append(summary);
- const p=document.createElement('p');p.className='pm-backup-summary';p.textContent=pmBackupText(x);d.append(p);
- let rendered=false;
- d.addEventListener('toggle',()=>{if(!d.open||rendered)return;rendered=true;
-   const rooms=document.createElement('div');
-   for(const [i,r] of x.object.rooms.entries()){
-     const box=document.createElement('div');box.className='pm-backup-room';
-     const name=document.createElement('strong');name.textContent=String(r.name||('Кімната '+(i+1)));box.append(name);
-     const shape=pmBackupSketch(r);if(shape)box.append(shape);
-     const facts=document.createElement('p');facts.textContent=pmMetric(r.area,'м²')+' · '+pmMetric(r.perimeter,'м')+' · '+pmMetric(r.total,'грн');box.append(facts);rooms.append(box);
-   }
-   d.insertBefore(rooms,download);
+
+// Only show room totals including extras when the saved accounting reconciles.
+function pmRoomTotals(o){
+ const isNum=n=>typeof n==='number'&&Number.isFinite(n);
+ const equal=(a,b)=>isNum(a)&&isNum(b)&&Math.abs(a-b)<0.011;
+ if(o.additionalWorksScope4349!=='room'||!o.rooms.every(r=>isNum(r.total)))return null;
+ const extras=o.rooms.map(r=>{
+   const items=r.additionalWorks4349??[];
+   if(!Array.isArray(items)||!items.every(w=>isNum(w?.quantity)&&isNum(w?.price)))return NaN;
+   return items.reduce((sum,w)=>sum+Math.round(w.quantity*w.price*100)/100,0);
  });
+ const base=o.rooms.reduce((sum,r)=>sum+r.total,0), extra=extras.reduce((a,b)=>a+b,0);
+ if(!equal(base,o.calculated)||!equal(extra,o.roomWorksTotal4349)||!equal(base+extra,o.total))return null;
+ return o.rooms.map((r,i)=>Math.round((r.total+extras[i])*100)/100);
+}
+function pmBackupCard(row,x){
+ const d=document.createElement('div');
+ const p=document.createElement('p');p.className='pm-backup-summary';p.textContent=pmBackupText(x);d.append(p);
+ const rooms=document.createElement('div'), totals=pmRoomTotals(x.object);
+ for(const [i,r] of x.object.rooms.entries()){
+   const box=document.createElement('div');box.className='pm-backup-room';
+   const name=document.createElement('strong');name.textContent=String(r.name||('Кімната '+(i+1)));box.append(name);
+   const shape=pmBackupSketch(r);if(shape)box.append(shape);
+   const facts=document.createElement('p');facts.textContent=pmMetric(r.area,'м²')+' · '+pmMetric(r.perimeter,'м');box.append(facts);
+   const price=document.createElement('strong');
+   price.textContent=(totals?'Разом за кімнату: ':'Збережена сума кімнати: ')+pmMetric(totals?totals[i]:r.total,'грн');box.append(price);
+   if(totals&&Math.abs(totals[i]-r.total)>.01){const note=document.createElement('p');note.className='pm-room-note';note.textContent='Базова сума: '+pmMetric(r.total,'грн')+' · Додаткові роботи: '+pmMetric(totals[i]-r.total,'грн');box.append(note);}
+   rooms.append(box);
+ }
+ d.append(rooms);
+ if(!totals){const note=document.createElement('p');note.className='helper';note.textContent='Суми кімнат можуть не включати всі доплати або знижки об’єкта. Загальний підсумок узято безпосередньо з JSON.';d.append(note);}
  const download=document.createElement('button');download.className='secondary';download.type='button';download.dataset.pmBackupAction='1';download.textContent='Завантажити JSON для редактора';download.disabled=pending;
  download.onclick=()=>{
    if(pending||!currentUser||!checkSessionStorage()||!pmRows.some(r=>r.id===row.id&&r.updated_at===row.updated_at))return;
@@ -436,9 +477,35 @@ $('pmPlanAdd').onclick=()=>{
 function pmResetForm(){pmBackupClearSelection();pmEdit=null;$('pmPlanFields').hidden=true;pmPlanInputs(null);$('pmForm').reset();$('pmTitleLabel').textContent='Назва нового об’єкта';$('pmSave').textContent='Створити об’єкт';$('pmCancel').hidden=true;}
 function pmSetAccess(row){pmAccount=row;$('pmObjects').hidden=false;const write=pmWritable();$('pmForm').hidden=!write;$('pmAccess').textContent=write?'Доступні особисті картки, старі тестові плани та резервні копії JSON.':'Режим перегляду. Створення та редагування недоступні.';if(!write)pmResetForm();}
 function pmRender(){const list=$('pmList');list.replaceChildren();if(!pmRows.length){const p=document.createElement('p');p.className='helper';p.textContent='Поки немає особистих об’єктів.';list.append(p);return;}
- for(const row of pmRows){const item=document.createElement('div');item.className='pm-item';const info=document.createElement('div');info.className='pm-item-info';const name=document.createElement('strong');name.textContent=row.title;const date=document.createElement('small');date.textContent='Створено: '+new Date(row.created_at).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv'});info.append(name,date);const plan=pmReadPlan(row.object_data);if(plan)info.append(pmPlanPreview(plan));const backup=pmBackupRead(row.object_data);if(backup){item.classList.add('pm-full-backup');info.append(pmBackupCard(row,backup));}item.append(info);if(pmWritable()){const b=document.createElement('button');b.type='button';b.className='secondary';b.dataset.pmEdit='1';b.textContent='Змінити';b.disabled=pending;b.onclick=()=>{if(pending||!pmWritable())return;pmBackupClearSelection();pmEdit={id:row.id,updatedAt:row.updated_at,objectData:row.object_data};
+ for(const [i,row] of pmRows.entries()){
+   const item=document.createElement('article');item.className='pm-object-card';
+   const head=document.createElement('div');head.className='pm-object-head';
+   const number=document.createElement('span');number.className='pm-object-number';number.textContent=String(i+1);
+   const info=document.createElement('div');info.className='pm-object-name';
+   const name=document.createElement('strong');name.textContent=row.title;
+   const date=document.createElement('small');date.textContent='Створено: '+new Date(row.created_at).toLocaleString('uk-UA',{timeZone:'Europe/Kyiv'});info.append(name,date);head.append(number,info);item.append(head);
+   const plan=pmReadPlan(row.object_data), backup=pmBackupRead(row.object_data);
+   const meta=document.createElement('div');meta.className='pm-object-meta';
+   meta.textContent=backup?backup.object.rooms.length+' кімн. · '+pmMetric(backup.object.area,'м²'):plan?'Тестовий план · '+pmMetric(plan.widthM*plan.lengthM,'м²'):'Картка без креслення';
+   item.append(meta);
+   if(backup){const total=document.createElement('strong');total.className='pm-object-total';total.textContent=pmMetric(backup.object.total,'грн');item.append(total);}
+   const details=document.createElement('details');details.className='pm-object-details';
+   const summary=document.createElement('summary');summary.textContent='Відкрити';details.append(summary);
+   const content=document.createElement('div');content.className='pm-object-content';
+   const preview=document.createElement('div');content.append(preview);
+   let rendered=false;
+   details.addEventListener('toggle',()=>{
+      summary.textContent=details.open?'Згорнути':'Відкрити';
+      if(!details.open||rendered)return;rendered=true;
+      if(backup)preview.append(pmBackupCard(row,backup));
+      else if(plan)preview.append(pmPlanPreview(plan));
+      else{const p=document.createElement('p');p.className='helper';p.textContent='Креслення та резервну копію ще не додано.';preview.append(p);}
+   });
+   if(pmWritable()){const b=document.createElement('button');b.type='button';b.className='secondary';b.dataset.pmEdit='1';b.textContent='Змінити';b.disabled=pending;b.onclick=()=>{if(pending||!pmWritable())return;pmBackupClearSelection();pmEdit={id:row.id,updatedAt:row.updated_at,objectData:row.object_data};
  $('pmPlanFields').hidden=!!backup||!pmObjectData(row.object_data);
- pmPlanInputs(plan);$('pmTitle').value=row.title;$('pmTitleLabel').textContent='Назва об’єкта';$('pmSave').textContent='Зберегти зміни';$('pmCancel').hidden=false;$('pmTitle').focus();};item.append(b);}list.append(item);}
+ pmPlanInputs(plan);$('pmTitle').value=row.title;$('pmTitleLabel').textContent='Назва об’єкта';$('pmSave').textContent='Зберегти зміни';$('pmCancel').hidden=false;$('pmTitle').focus();};content.append(b);}
+   details.append(content);item.append(details);list.append(item);
+ }
 }
 async function pmLoad(more=false){if(!currentUser||!pmAccount)return;const epoch=sessionEpoch,uid=currentUser.id;const offset=more?pmOffset:0;pmMessage('Завантаження…');const {data,error}=await client.from('pixel_master_objects').select('id,title,created_at,updated_at,object_data').eq('user_id',uid).order('created_at',{ascending:false}).order('id',{ascending:false}).range(offset,offset+pmPage-1);if(!sameWorkspace(epoch))return;if(error)throw error;pmRows=more?[...pmRows,...(data||[])]:data||[];pmOffset=offset+(data||[]).length;$('pmMore').hidden=(data||[]).length<pmPage;pmSetAccess(pmAccount);pmRender();pmMessage('Завантажено карток: '+pmRows.length);}
 function pmRun(fn){const epoch=sessionEpoch;return run(async()=>{try{await fn();}catch(e){if(sameWorkspace(epoch))pmMessage('Не вдалося виконати дію. '+errorMessage(e),true);}});}
