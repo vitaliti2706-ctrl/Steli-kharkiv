@@ -14,7 +14,7 @@
  const nonce=new URLSearchParams(location.hash.slice(1)).get('auth-editor');
  const valid=/^[a-f0-9]{32}$/.test(nonce||'')&&window.parent!==window&&location.protocol==='https:'&&location.hostname==='www.potolok.in.ua';
  window.__pmAuthEditorToken=valid?nonce:null;
- window.__pmAuthEditorPrefix='__POTOLOK_AUTH_EDITOR_TEST19__:'+(valid?nonce:crypto.randomUUID().replace(/-/g,''))+':';
+ window.__pmAuthEditorPrefix='__POTOLOK_AUTH_EDITOR_TEST20__:'+(valid?nonce:crypto.randomUUID().replace(/-/g,''))+':';
  window.__pmAuthEditorBlocked=()=>alert('У тестовому редакторі зовнішнє надсилання та хмарний архів вимкнені.');
  document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(!href.startsWith('#')&&!href.startsWith('blob:')&&!href.startsWith('data:')){e.preventDefault();e.stopImmediatePropagation();window.__pmAuthEditorBlocked();}},true);
 })();
@@ -17370,7 +17370,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script id="pixelRC1DocumentTitle">
-(function(){const title='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.19';document.title=title;window.addEventListener('load',()=>{document.title=title},{once:true});})();
+(function(){const title='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.20';document.title=title;window.addEventListener('load',()=>{document.title=title},{once:true});})();
 </script>
 <style id="pixelFilmRC35Styles">
 .film-manual-color-rc35{margin:10px 0;padding:11px;border:1px solid #bfdbfe;border-radius:11px;background:#f8fbff;font-size:11px;color:#0f172a}
@@ -34305,6 +34305,7 @@ function historyPlanHtml444(entry){
  const meta=[area>0?area.toFixed(2)+' м²':'',perimeter>0?perimeter.toFixed(2)+' м':''].filter(Boolean).join(' · ')||'План кімнати';
  return `<div class="oh444-room-plan"><div class="oh444-room-plan-head"><b>📐 ${name}</b><span>${meta}${objects.length||catalogPreviewTU.count?` · елементів ${objects.length+catalogPreviewTU.count}`:''}</span></div><svg viewBox="${vbX.toFixed(1)} ${vbY.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" preserveAspectRatio="xMidYMid meet" aria-label="План ${name}">${radiusOutlineTU||`<polygon points="${poly}" fill="rgba(7,91,255,.10)" stroke="#075bff" stroke-width="3" vector-effect="non-scaling-stroke"/>`}${objects.map(historyPlanObject444).join('')}${catalogPreviewTU.svg}</svg></div>`;
 }
+window.pmObjectPreview20=function(id){return historyPlanHtml444({roomId:String(id)});};
 // History plan fullscreen preview: read-only; uses the exact SVG already rendered in history.
 (function(){
  function close(){const m=document.getElementById('pixelHistoryPlanViewerTU');if(m)m.remove();}
@@ -48562,17 +48563,98 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  let imported=false;
  const send=(type,extra={})=>window.parent.postMessage({type,token,...extra},location.origin);
  window.addEventListener('message',async e=>{
-   if(e.source!==window.parent||e.origin!==location.origin||e.data?.token!==token||e.data?.type!=='pm19-import'||imported)return;
+   if(e.source!==window.parent||e.origin!==location.origin||e.data?.token!==token||e.data?.type!=='pm20-import'||imported)return;
    imported=true;
-   try{const summary=await window.pmAuthEditorImport19(e.data.payload);send('pm19-validated',summary);}
-   catch(err){send('pm19-error',{message:String(err.message||err).slice(0,600)});}
+   try{const summary=await window.pmAuthEditorImport19(e.data.payload);send('pm20-validated',summary);}
+   catch(err){send('pm20-error',{message:String(err.message||err).slice(0,600)});}
  });
  function ready(){
    const bar=document.createElement('div');bar.style.cssText='padding:10px 12px;background:#1e3a5f;color:white;font:700 14px/1.4 system-ui;text-align:center';
-   bar.textContent='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.19 · Окрема тестова копія. Хмарне збереження вимкнено.';
+   bar.textContent='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.20 · Окрема тестова копія. Хмарне збереження вимкнено.';
    document.body.prepend(bar);
-   send('pm19-ready');
+   send('pm20-ready');
  }
  if(document.readyState==='complete')ready();else window.addEventListener('load',ready,{once:true});
+})();
+</script>
+
+<style id="pmAuthEditorLayout20">
+/* The legacy desktop height cap traps the only visible planner in a short
+   nested scrollport. Preserve all controls, using the common page scroll. */
+#tab_object > .grid > aside.controls,
+#tab_planner .planner-layout > aside.controls,
+#tab_calc aside.controls{
+ position:static!important;max-height:none!important;height:auto!important;overflow:visible!important;min-width:0!important;
+}
+#tab_planner .planner-layout > main.planner-canvas{min-width:0!important}
+#tab_planner .mini-plan-card{position:static!important;min-width:0;max-width:100%}
+#tab_planner #plannerMiniSvg{display:block!important;width:100%!important;height:clamp(300px,58vh,560px)!important;max-height:none!important;flex-shrink:0}
+#pmObjectPlan20{padding:10px 0;margin:10px 0 14px;border-bottom:1px solid #dbe3ef}
+#pmObjectPlan20[hidden]{display:none!important}
+#pmObjectPlan20 .oh444-room-plan{margin:0 0 9px}
+#pmObjectPlan20 svg{display:block;width:100%;height:clamp(200px,44vh,400px);max-height:none}
+#pmObjectPlan20 button{width:100%}
+@media(max-width:759px){
+ #tab_planner #plannerMiniSvg{height:clamp(240px,48vh,420px)!important}
+}
+</style>
+<script id="pmAuthEditorLayoutScript20">
+(function(){
+ 'use strict';
+ if(!window.__pmAuthEditorToken)return;
+ const by=id=>document.getElementById(id);
+ const plan=by('plannerMiniSvg'),card=plan?.closest('.mini-plan-card');
+ const main=document.querySelector('#tab_planner .planner-layout > main.planner-canvas');
+ const objMain=document.querySelector('#tab_object main.panel.main');
+ if(!card||!main||!objMain)return;
+ // Relocate the ORIGINAL live node; never duplicate its IDs or edit handlers.
+ const marker=document.createComment('AUTH20 original mobile plan position');
+ card.before(marker);
+ const wide=matchMedia('(min-width:760px)');
+ function layout(){
+   if(wide.matches){if(card.parentNode!==main)main.prepend(card);}
+   else if(card.previousSibling!==marker){marker.after(card);}
+ }
+ layout();wide.addEventListener('change',layout);
+ const preview=document.createElement('section');preview.id='pmObjectPlan20';preview.hidden=true;
+ const body=document.createElement('div');
+ const button=document.createElement('button');button.type='button';button.className='btn blue';button.textContent='Відкрити план кімнати';
+ button.addEventListener('click',()=>{
+   const tab=document.querySelector('.main-tab[onclick*="planner"]');
+   if(tab)tab.click();
+   else if(typeof window.showMainTab==='function'){
+     const b=Array.from(document.querySelectorAll('.main-tab')).find(x=>x.textContent.trim().includes('План'));
+     if(b)window.showMainTab('planner',b);
+   }
+   requestAnimationFrame(()=>{try{window.renderPlanner?.();if(typeof syncMiniPlanner62==='function')syncMiniPlanner62();}catch(e){console.warn('AUTH20 plan render',e)}card.scrollIntoView({block:'start'});});
+ });
+ preview.append(body,button);
+ const chip=objMain.querySelector('.current-room-chip');
+ if(chip)chip.after(preview);else objMain.prepend(preview);
+ let timer=0,last='';
+ function updateObject(){
+   if(!by('tab_object')?.classList.contains('active'))return;
+   try{
+     const rid=typeof activeRoomId!=='undefined'?activeRoomId:null;
+     const room=typeof projectRooms!=='undefined'&&Array.isArray(projectRooms)?projectRooms.find(r=>String(r.id)===String(rid)):null;
+     if(!room||room.planner?.points?.length<3||!room.planner?.points){preview.hidden=true;last='';return;}
+     const html=window.pmObjectPreview20?.(rid)||'';
+     if(!html){preview.hidden=true;last='';return;}
+     if(html!==last){body.innerHTML=html;last=html;}
+     preview.hidden=false;
+   }catch(e){console.warn('AUTH20 object plan preview',e);}
+ }
+ function schedule(){clearTimeout(timer);timer=setTimeout(updateObject,100);}
+ // Only update on room operations and section changes; no subtree observers.
+ for(const name of ['renderRooms','selectRoom','restoreRoom','showMainTab']){
+   const original=window[name];if(typeof original!=='function')continue;
+   window[name]=function(){const result=original.apply(this,arguments);schedule();return result;};
+ }
+ document.addEventListener('click',ev=>{if(ev.target.closest('.main-tab,#roomList,[data-room-switch4350]'))schedule();},true);
+ new MutationObserver(()=>{if(by('tab_planner').classList.contains('active'))requestAnimationFrame(()=>{
+    try{layout();window.renderPlanner?.();if(typeof syncMiniPlanner62==='function')syncMiniPlanner62();}catch(e){console.warn('AUTH20 plan render',e);}
+ });schedule();}).observe(by('tab_planner'),{attributes:true,attributeFilter:['class']});
+ window.addEventListener('pageshow',schedule);
+ schedule();
 })();
 </script>
