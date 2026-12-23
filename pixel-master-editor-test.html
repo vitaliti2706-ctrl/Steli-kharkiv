@@ -14,7 +14,7 @@
  const nonce=new URLSearchParams(location.hash.slice(1)).get('auth-editor');
  const valid=/^[a-f0-9]{32}$/.test(nonce||'')&&window.parent!==window&&location.protocol==='https:'&&location.hostname==='www.potolok.in.ua';
  window.__pmAuthEditorToken=valid?nonce:null;
- window.__pmAuthEditorPrefix='__POTOLOK_AUTH_EDITOR_TEST20__:'+(valid?nonce:crypto.randomUUID().replace(/-/g,''))+':';
+ window.__pmAuthEditorPrefix='__POTOLOK_AUTH_EDITOR_TEST21__:'+(valid?nonce:crypto.randomUUID().replace(/-/g,''))+':';
  window.__pmAuthEditorBlocked=()=>alert('У тестовому редакторі зовнішнє надсилання та хмарний архів вимкнені.');
  document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(!href.startsWith('#')&&!href.startsWith('blob:')&&!href.startsWith('data:')){e.preventDefault();e.stopImmediatePropagation();window.__pmAuthEditorBlocked();}},true);
 })();
@@ -2756,7 +2756,7 @@ function resetPlannerZoom(){
   plannerView={x:0,y:0,w:800,h:600};plannerZoom=1;applyPlannerView();
 }
 
-function renderPlanner(){roomLayer.innerHTML='';nodeLayer.innerHTML='';objectLayer.innerHTML='';if(roomPoints.length){const poly=document.createElementNS('http://www.w3.org/2000/svg','polygon');poly.setAttribute('points',roomPoints.map(p=>p.join(',')).join(' '));poly.setAttribute('fill','rgba(7,91,255,.10)');poly.setAttribute('stroke','#075bff');poly.setAttribute('stroke-width','4');roomLayer.appendChild(poly);roomPoints.forEach((p,i)=>{const label=document.createElementNS('http://www.w3.org/2000/svg','text');label.setAttribute('x',p[0]+14);label.setAttribute('y',p[1]-14);label.setAttribute('class','point-label');label.textContent=pointName(i);roomLayer.appendChild(label);const q=roomPoints[(i+1)%roomPoints.length],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;const dim=document.createElementNS('http://www.w3.org/2000/svg','text');dim.setAttribute('x',mx);dim.setAttribute('y',my-10);dim.setAttribute('text-anchor','middle');dim.setAttribute('class','dimension-label');dim.textContent=(segmentLengths[i]||0).toFixed(2)+' м';roomLayer.appendChild(dim)});roomPoints.forEach((p,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r','9');c.setAttribute('fill','#fff');c.setAttribute('stroke','#075bff');c.setAttribute('stroke-width','4');c.style.cursor='move';c.addEventListener('pointerdown',e=>{dragIndex=i;plannerSvg.setPointerCapture(e.pointerId);e.stopPropagation()});nodeLayer.appendChild(c)})}plannerObjects.forEach(o=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',o.x);t.setAttribute('y',o.y);t.setAttribute('font-size','28');t.setAttribute('text-anchor','middle');t.textContent={door:'🚪',window:'🪟',light:'●',chandelier:'◉',vent:'▦'}[o.type]||'•';objectLayer.appendChild(t)});const m=polygonMetrics();plannerArea.textContent=m.area.toFixed(2)+' м²';plannerPerimeter.textContent=m.perimeter.toFixed(2)+' м'}
+function renderPlanner(){roomLayer.innerHTML='';nodeLayer.innerHTML='';objectLayer.innerHTML='';if(roomPoints.length){const poly=document.createElementNS('http://www.w3.org/2000/svg','polygon');poly.setAttribute('points',roomPoints.map(p=>p.join(',')).join(' '));poly.setAttribute('fill','rgba(7,91,255,.10)');poly.setAttribute('stroke','#075bff');poly.setAttribute('stroke-width','4');roomLayer.appendChild(poly);roomPoints.forEach((p,i)=>{const label=document.createElementNS('http://www.w3.org/2000/svg','text');label.setAttribute('x',p[0]+14);label.setAttribute('y',p[1]-14);label.setAttribute('class','point-label');label.textContent=pointName(i);roomLayer.appendChild(label);const q=roomPoints[(i+1)%roomPoints.length],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;const dim=document.createElementNS('http://www.w3.org/2000/svg','text');dim.setAttribute('x',mx);dim.setAttribute('y',my-10);dim.setAttribute('text-anchor','middle');dim.setAttribute('class','dimension-label');dim.textContent=(segmentLengths[i]||0).toFixed(2)+' м';roomLayer.appendChild(dim)});roomPoints.forEach((p,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r','3.25');c.setAttribute('fill','#fff');c.setAttribute('stroke','#075bff');c.setAttribute('stroke-width','1.5');c.style.cursor='move';c.addEventListener('pointerdown',e=>{dragIndex=i;plannerSvg.setPointerCapture(e.pointerId);e.stopPropagation()});nodeLayer.appendChild(c)})}plannerObjects.forEach(o=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',o.x);t.setAttribute('y',o.y);t.setAttribute('font-size','28');t.setAttribute('text-anchor','middle');t.textContent={door:'🚪',window:'🪟',light:'●',chandelier:'◉',vent:'▦'}[o.type]||'•';objectLayer.appendChild(t)});const m=polygonMetrics();plannerArea.textContent=m.area.toFixed(2)+' м²';plannerPerimeter.textContent=m.perimeter.toFixed(2)+' м'}
 plannerSvg.addEventListener('pointermove',e=>{if(dragIndex<0)return;const [x,y]=svgPoint(e);roomPoints[dragIndex]=[Math.max(20,Math.min(780,x)),Math.max(20,Math.min(580,y))];renderPlanner()});plannerSvg.addEventListener('pointerup',e=>{if(dragIndex>=0){dragIndex=-1;autosave()}});
 function applyPlannerToCalc(){const m=polygonMetrics();area.value=m.area.toFixed(2);perimeter.value=m.perimeter.toFixed(2);recalc();alert('Площа і периметр передані в калькулятор')}
 function loadDraft(){const raw=__pixelPPlusLocal.getItem('potolok_pixel5_draft');if(!raw)return;try{const o=JSON.parse(raw);activeObjectId=o.id||null;clientName.value=o.clientName||'';clientPhone.value=o.clientPhone||'';objectAddress.value=o.address||'';measureDate.value=o.date||localDateISO();ceilingHeight.value=o.height||2.7;objectComment.value=o.comment||'';window.pixelObjectNotes44.fromObject(o);area.value=o.area||17.5;perimeter.value=o.perimeter||18;cornersCount.value=o.corners||4;chandelierCount.value=o.chandeliers||1;uploadedImageBase64=o.photo||'';if(uploadedImageBase64){roomPreview.src=uploadedImageBase64;roomPreview.style.display='block';emptyPhoto.style.display='none'}selectedColor=o.color||COLORS[0];selectedTexture=o.texture||'matte';customPrompt.value=o.prompt||'';roomTemplate=o.planner?.template||'rect';segmentLengths=o.planner?.segments||templateDefaults(roomTemplate);renderSegmentInputs();buildRoomFromSegments(false);plannerObjects=o.planner?.objects||[];renderPlanner()}catch(e){}}
@@ -3784,7 +3784,7 @@ function renderPlanner(){
       const hit=svgEl('circle',{cx:p[0],cy:p[1],r:28,class:'point-hit'});
       hit.addEventListener('pointerdown',e=>{pushPlanner();dragIndex=i;plannerSvg.setPointerCapture(e.pointerId);e.stopPropagation()});
       nodeLayer.appendChild(hit);
-      const c=svgEl('circle',{cx:p[0],cy:p[1],r:13,fill:'#fff',stroke:'#075bff','stroke-width':5});
+      const c=svgEl('circle',{cx:p[0],cy:p[1],r:3.25,fill:'#fff',stroke:'#075bff','stroke-width':1.5});
       c.style.pointerEvents='none';nodeLayer.appendChild(c);
     })
   }
@@ -17370,7 +17370,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script id="pixelRC1DocumentTitle">
-(function(){const title='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.20';document.title=title;window.addEventListener('load',()=>{document.title=title},{once:true});})();
+(function(){const title='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.21';document.title=title;window.addEventListener('load',()=>{document.title=title},{once:true});})();
 </script>
 <style id="pixelFilmRC35Styles">
 .film-manual-color-rc35{margin:10px 0;padding:11px;border:1px solid #bfdbfe;border-radius:11px;background:#f8fbff;font-size:11px;color:#0f172a}
@@ -48563,16 +48563,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  let imported=false;
  const send=(type,extra={})=>window.parent.postMessage({type,token,...extra},location.origin);
  window.addEventListener('message',async e=>{
-   if(e.source!==window.parent||e.origin!==location.origin||e.data?.token!==token||e.data?.type!=='pm20-import'||imported)return;
+   if(e.source!==window.parent||e.origin!==location.origin||e.data?.token!==token||e.data?.type!=='pm21-import'||imported)return;
    imported=true;
-   try{const summary=await window.pmAuthEditorImport19(e.data.payload);send('pm20-validated',summary);}
-   catch(err){send('pm20-error',{message:String(err.message||err).slice(0,600)});}
+   try{const summary=await window.pmAuthEditorImport19(e.data.payload);send('pm21-validated',summary);}
+   catch(err){send('pm21-error',{message:String(err.message||err).slice(0,600)});}
  });
  function ready(){
    const bar=document.createElement('div');bar.style.cssText='padding:10px 12px;background:#1e3a5f;color:white;font:700 14px/1.4 system-ui;text-align:center';
-   bar.textContent='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.20 · Окрема тестова копія. Хмарне збереження вимкнено.';
+   bar.textContent='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.21 · Окрема тестова копія. Хмарне збереження вимкнено.';
    document.body.prepend(bar);
-   send('pm20-ready');
+   send('pm21-ready');
  }
  if(document.readyState==='complete')ready();else window.addEventListener('load',ready,{once:true});
 })();
@@ -48631,20 +48631,68 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  preview.append(body,button);
  const chip=objMain.querySelector('.current-room-chip');
  if(chip)chip.after(preview);else objMain.prepend(preview);
- let timer=0,last='';
+ let timer=0,last='',lastSnapshot='',retry=0;
+ function actualSnapshot21(room){
+   try{
+     const live=typeof roomPoints!=='undefined'?roomPoints:null;
+     const saved=room?.planner?.points;
+     if(!Array.isArray(live)||!Array.isArray(saved)||live.length!==saved.length||live.length<3)return '';
+     if(typeof pxPlan34!=='undefined'&&(!pxPlan34.owns()||String(pxPlan34.current()?.id)!==String(room.id)))return '';
+     if(!saved.every((v,i)=>Array.isArray(v)&&Array.isArray(live[i])&&
+          Math.abs(Number(v[0])-Number(live[i][0]))<0.01&&Math.abs(Number(v[1])-Number(live[i][1]))<0.01))return '';
+     const liveObjects=typeof plannerObjects!=='undefined'?plannerObjects:null;
+     const savedObjects=Array.isArray(room.planner.objects)?room.planner.objects:[];
+     if(!Array.isArray(liveObjects)||liveObjects.length!==savedObjects.length||
+        !savedObjects.every((obj,i)=>String(obj.type)===String(liveObjects[i]?.type)&&
+          ['x','y','rotation','length','width'].every(k=>Math.abs((Number(obj[k])||0)-(Number(liveObjects[i]?.[k])||0))<.01)))return '';
+     const source=by('plannerMiniSvg');
+     if(!source?.querySelector('#miniRoomLayer polygon,#miniRoomLayer path'))return '';
+     const clone=source.cloneNode(true);
+     // Inline only presentation properties so a standalone SVG image preserves
+     // the original renderer's labels, profile, insert, and actual objects.
+     const src=[...source.querySelectorAll('*')],dst=[...clone.querySelectorAll('*')];
+     const props=['display','visibility','fill','fill-opacity','stroke','stroke-opacity','stroke-width','stroke-linecap','stroke-linejoin','stroke-dasharray','stroke-dashoffset','paint-order','opacity','font-size','font-weight','font-family','text-anchor','dominant-baseline','vector-effect'];
+     for(let i=0;i<src.length;i++){
+       const a=src[i],b=dst[i];
+       if(!b.style||!['g','text','tspan','path','polygon','polyline','line','circle','ellipse','rect','use'].includes(a.localName))continue;
+       const c=getComputedStyle(a);
+       for(const prop of props){const val=c.getPropertyValue(prop);if(val)b.style.setProperty(prop,val);}
+       if(a.matches('#miniNodeLayer>circle:not(.point-hit)')){b.setAttribute('r','3.25');b.style.setProperty('r','3.25px');}
+     }
+     clone.querySelectorAll('.point-hit,.bound-segment-hit,.rotate-handle,.resize-handle,.rotate-guide,.resize-guide,[data-editor-handle]').forEach(n=>n.remove());
+     clone.removeAttribute('id');clone.removeAttribute('style');clone.removeAttribute('class');
+     const v=(source.getAttribute('viewBox')||'0 0 800 600').trim().split(/[\s,]+/).map(Number);
+     if(v.length!==4||!v.every(Number.isFinite)||v[2]<=0||v[3]<=0)return '';
+     const pad=Math.max(25,Math.max(v[2],v[3])*.04);
+     clone.setAttribute('viewBox',[v[0]-pad,v[1]-pad,v[2]+2*pad,v[3]+2*pad].join(' '));
+     clone.setAttribute('width',String(v[2]+2*pad));clone.setAttribute('height',String(v[3]+2*pad));
+     clone.setAttribute('preserveAspectRatio','xMidYMid meet');
+     clone.querySelectorAll('script,foreignObject').forEach(n=>n.remove());
+     for(const n of [clone,...clone.querySelectorAll('*')])for(const a of [...n.attributes])if(/^on/i.test(a.name))n.removeAttribute(a.name);
+     return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(clone));
+   }catch(e){console.warn('AUTH21 plan snapshot',e);return '';}
+ }
  function updateObject(){
    if(!by('tab_object')?.classList.contains('active'))return;
    try{
      const rid=typeof activeRoomId!=='undefined'?activeRoomId:null;
      const room=typeof projectRooms!=='undefined'&&Array.isArray(projectRooms)?projectRooms.find(r=>String(r.id)===String(rid)):null;
-     if(!room||room.planner?.points?.length<3||!room.planner?.points){preview.hidden=true;last='';return;}
+     if(!room||room.planner?.points?.length<3||!room.planner?.points){preview.hidden=true;last='';lastSnapshot='';return;}
      const html=window.pmObjectPreview20?.(rid)||'';
-     if(!html){preview.hidden=true;last='';return;}
-     if(html!==last){body.innerHTML=html;last=html;}
+     if(!html){preview.hidden=true;last='';lastSnapshot='';return;}
+     const snap=actualSnapshot21(room);
+     if(html!==last||snap!==lastSnapshot){
+       body.innerHTML=html;last=html;lastSnapshot=snap;
+       if(snap){
+         const old=body.querySelector('.oh444-room-plan svg');
+         if(old){const img=document.createElement('img');img.className='pm-plan-snapshot21';img.alt='Креслення поточної кімнати';img.src=snap;
+           img.addEventListener('error',()=>{if(img.isConnected)img.replaceWith(old);},{once:true});old.replaceWith(img);}
+       }
+     }
      preview.hidden=false;
    }catch(e){console.warn('AUTH20 object plan preview',e);}
  }
- function schedule(){clearTimeout(timer);timer=setTimeout(updateObject,100);}
+ function schedule(){clearTimeout(timer);clearTimeout(retry);timer=setTimeout(updateObject,100);retry=setTimeout(updateObject,550);}
  // Only update on room operations and section changes; no subtree observers.
  for(const name of ['renderRooms','selectRoom','restoreRoom','showMainTab']){
    const original=window[name];if(typeof original!=='function')continue;
@@ -48658,3 +48706,60 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  schedule();
 })();
 </script>
+
+<style id="pmAuthEditorReadability21">
+/* Visual-only overrides, not geometry or measurement calculations. */
+#plannerMiniSvg #miniNodeLayer>circle:not(.point-hit),
+#plannerSvg #nodeLayer>circle:not(.point-hit){r:3.25px!important;stroke-width:1.5px!important}
+#plannerMiniSvg .point-label,#plannerSvg .point-label{
+ font-size:13px!important;font-weight:750!important;stroke-width:2.5px!important;
+}
+#plannerMiniSvg .dimension-label,#plannerSvg .dimension-label,
+#plannerMiniSvg .segment-dimension-label,#plannerSvg .segment-dimension-label{
+ font-size:14px!important;font-weight:800!important;stroke-width:2.5px!important;
+}
+#plannerMiniSvg .segment-material-label,#plannerSvg .segment-material-label{
+ font-weight:700!important;stroke-width:2px!important;
+}
+#tab_planner .planner-layout > aside.controls,
+#tab_planner .planner-layout > main.planner-canvas,
+#tab_planner .planner-points-block,#tab_planner .points-plan-grid,
+#tab_planner .points-plan-grid>div{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+@media(min-width:760px){
+ #tab_planner .planner-layout{grid-template-columns:minmax(260px,300px) minmax(0,1fr)!important}
+}
+#tab_planner #segmentInputs{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+#tab_planner #segmentInputs>.segment-row{
+ display:grid!important;grid-template-columns:minmax(45px,64px) minmax(0,1fr) 18px!important;gap:6px!important;align-items:center;min-width:0;
+}
+#tab_planner #segmentInputs .segment-row:has(.segment-radius-readonly){
+ grid-template-columns:minmax(48px,64px) minmax(0,1fr)!important
+}
+#tab_planner #segmentInputs .segment-name{font-size:13px!important;padding:9px 3px!important;white-space:normal!important;overflow-wrap:anywhere}
+#tab_planner #segmentInputs input{
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ box-sizing:border-box!important;appearance:textfield!important;
+ padding:8px 5px!important;font-size:16px!important;font-weight:750!important;
+ text-align:center;font-variant-numeric:tabular-nums;min-height:38px;
+}
+#tab_planner #segmentInputs input::-webkit-inner-spin-button,
+#tab_planner #segmentInputs input::-webkit-outer-spin-button{appearance:none!important;margin:0}
+#tab_planner #segmentInputs .segment-radius-readonly{min-width:0;white-space:normal!important;overflow-wrap:anywhere}
+#tab_planner aside.controls .planner-toolbar,
+#tab_planner aside.controls .planner-toolbar.wide,
+#tab_planner aside.controls .template-scale4325,
+#tab_planner aside.controls .plan-local-actions34,
+#tab_planner aside.controls .plan-selected-menu38{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;min-width:0;max-width:100%;
+}
+#tab_planner aside.controls .planner-toolbar button,
+#tab_planner aside.controls .template-scale4325 button,
+#tab_planner aside.controls .plan-local-actions34 button,
+#tab_planner aside.controls .plan-selected-menu38 button{
+ min-width:0!important;max-width:100%!important;width:100%!important;white-space:normal!important;
+ overflow-wrap:anywhere;box-sizing:border-box;padding:8px 4px!important;font-size:12px!important;line-height:1.2;
+}
+#tab_planner aside.controls .wall-material-table-wrap{max-width:100%;min-width:0;overflow-x:auto}
+#tab_planner aside.controls .block-head{flex-wrap:wrap}
+#pmObjectPlan20 .pm-plan-snapshot21{display:block;width:100%;max-height:440px;height:auto;object-fit:contain;background:#f8fafc;border:1px solid #dbe3ef;border-radius:10px}
+</style>
