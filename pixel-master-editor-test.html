@@ -14,7 +14,7 @@
  const nonce=new URLSearchParams(location.hash.slice(1)).get('auth-editor');
  const valid=/^[a-f0-9]{32}$/.test(nonce||'')&&window.parent!==window&&location.protocol==='https:'&&location.hostname==='www.potolok.in.ua';
  window.__pmAuthEditorToken=valid?nonce:null;
- window.__pmAuthEditorPrefix='__POTOLOK_AUTH_EDITOR_TEST21__:'+(valid?nonce:crypto.randomUUID().replace(/-/g,''))+':';
+ window.__pmAuthEditorPrefix='__POTOLOK_AUTH_EDITOR_TEST22__:'+(valid?nonce:crypto.randomUUID().replace(/-/g,''))+':';
  window.__pmAuthEditorBlocked=()=>alert('У тестовому редакторі зовнішнє надсилання та хмарний архів вимкнені.');
  document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(!href.startsWith('#')&&!href.startsWith('blob:')&&!href.startsWith('data:')){e.preventDefault();e.stopImmediatePropagation();window.__pmAuthEditorBlocked();}},true);
 })();
@@ -17127,7 +17127,8 @@ window.pixelAuditBackupRoom7910=function(r){
 <script id="pixelBB8TUCurrentObjectBackup">
 (function(){'use strict';
   let latestBackupUrl=null;
-  async function backupCurrentObject(){
+  async function backupCurrentObject(mode){
+    const cloudOnly=mode==='cloud';
     try{
       await window.pixelObjectNotes44.ready();await window.pixelObjectVideos46.ready();
       if(typeof window.collectObject!=='function')throw new Error('Функція зчитування поточного об’єкта недоступна');
@@ -17175,6 +17176,7 @@ window.pixelAuditBackupRoom7910=function(r){
       const filename='POTOLOK_MASTER_Backup_'+data.rooms.length+'_rooms_'+date+'.json';
       const blob=new Blob([json],{type:'application/json;charset=utf-8'});
       if(blob.size>160*1024*1024)throw Error('JSON перевищує 160 МБ. Збережіть коротші відео.');
+      if(cloudOnly)return check;
       if(latestBackupUrl)URL.revokeObjectURL(latestBackupUrl);
       latestBackupUrl=URL.createObjectURL(blob);
       const holder=document.getElementById('pixelCurrentObjectBackupHolder');
@@ -17202,8 +17204,9 @@ window.pixelAuditBackupRoom7910=function(r){
       controls.appendChild(copy);
       // Attempt a normal download; leave the persistent link and Android share option visible if blocked.
       const a=document.createElement('a');a.href=latestBackupUrl;a.download=filename;document.body.appendChild(a);a.click();a.remove();
-    }catch(e){alert('Не вдалося підготувати резервну копію: '+(e&&e.message||e));}
+    }catch(e){if(cloudOnly)throw e;alert('Не вдалося підготувати резервну копію: '+(e&&e.message||e));}
   }
+  window.pmAuthEditorExport22=()=>backupCurrentObject('cloud');
   function install(){
     if(document.getElementById('pixelCurrentObjectBackupBtn'))return;
     const roomList=document.getElementById('roomList');
@@ -17228,7 +17231,7 @@ window.pixelAuditBackupRoom7910=function(r){
 <script id="pixelBB8TUBackupRestoreSuiteV3">
 (function(){'use strict';
 const BIND='pixel_catalog_room_bindings_v1',CAT='pixel_plan_catalog_multi_v2',DRAFT='potolok_pixel51_draft';
-let parsed=null;
+let parsed=null,cloudOriginal=null;
 function el(tag,txt){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e}
 function info(msg){const e=document.getElementById('pxRestoreInfoV3');if(e)e.textContent=msg}
 function validate(x){
@@ -17331,9 +17334,15 @@ async function restore(){if(!parsed)return;const s=validate(parsed.payload),o=JS
        if(raw!==expected)throw Error('Немає постійного запису '+key+' у сховищі Android');
      }catch(e){throw Error('Збереження не підтверджено: '+e.message)}
    }
+   if(parsed.payload===cloudOriginal){
+     const key=window.__pmAuthEditorPrefix+'restoredObject22';
+     window.localStorage.setItem(key,o.id);
+     if(window.localStorage.getItem(key)!==o.id)throw Error('Не підтверджено прив’язку редактора до картки');
+   }
    alert('✅ Відновлено як окремий об’єкт: '+s.rooms+' кімнат. Перевірте закупку та режим кожної кімнати після перезавантаження.');
    location.reload();
  }catch(e){
+   if(parsed?.payload===cloudOriginal)try{window.localStorage.removeItem(window.__pmAuthEditorPrefix+'restoredObject22')}catch(_){}
    for(const key of [BIND,CAT,DRAFT,RATE])try{if(oldRaw[key]===null)__pixelPPlusLocal.removeItem(key);else __pixelPPlusLocal.setItem(key,oldRaw[key])}catch(_){}
    if(dbSaved&&typeof window.dbDeleteObject==='function')try{await window.dbDeleteObject(o.id)}catch(_){}
    if(importedVideoIds46.length)try{await window.pixelObjectVideos46.deleteBatch(importedVideoIds46)}catch(_){}
@@ -17364,13 +17373,20 @@ window.pmAuthEditorImport19=async function(payload){
  install();openModal();
  await loadFile(new File([JSON.stringify(payload)],'POTOLOK_MASTER_AUTH_TEST.json',{type:'application/json'}));
  if(!parsed||document.getElementById('pxRestoreConfirmV3').disabled)throw Error(document.getElementById('pxRestoreInfoV3').textContent);
+ cloudOriginal=parsed.payload;
+ // Load the saved catalogue into this launch's isolated storage only.
+ // The normal restore then verifies confirmations against the same catalogue.
+ if(cloudOriginal.catalogDatabase?.present){
+   __pixelPPlusLocal.setItem(CAT,JSON.stringify(cloudOriginal.catalogDatabase.data));
+   if(__pixelPPlusLocal.getItem(CAT)!==JSON.stringify(cloudOriginal.catalogDatabase.data))throw Error('Не вдалося підготувати довідник в окремій копії');
+ }
  return {rooms:parsed.summary.rooms,total:parsed.summary.object.total};
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();
 })();
 </script>
 <script id="pixelRC1DocumentTitle">
-(function(){const title='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.21';document.title=title;window.addEventListener('load',()=>{document.title=title},{once:true});})();
+(function(){const title='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.22';document.title=title;window.addEventListener('load',()=>{document.title=title},{once:true});})();
 </script>
 <style id="pixelFilmRC35Styles">
 .film-manual-color-rc35{margin:10px 0;padding:11px;border:1px solid #bfdbfe;border-radius:11px;background:#f8fbff;font-size:11px;color:#0f172a}
@@ -48560,19 +48576,35 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
  const token=window.__pmAuthEditorToken;
  if(!token)return;
- let imported=false;
+ let imported=false,collecting=false;
  const send=(type,extra={})=>window.parent.postMessage({type,token,...extra},location.origin);
+ const restored=()=>window.localStorage.getItem(window.__pmAuthEditorPrefix+'restoredObject22');
  window.addEventListener('message',async e=>{
-   if(e.source!==window.parent||e.origin!==location.origin||e.data?.token!==token||e.data?.type!=='pm21-import'||imported)return;
-   imported=true;
-   try{const summary=await window.pmAuthEditorImport19(e.data.payload);send('pm21-validated',summary);}
-   catch(err){send('pm21-error',{message:String(err.message||err).slice(0,600)});}
+   if(e.source!==window.parent||e.origin!==location.origin||e.data?.token!==token)return;
+   if(e.data.type==='pm22-import'&&!imported&&!restored()){
+     imported=true;
+     try{const summary=await window.pmAuthEditorImport19(e.data.payload);send('pm22-validated',summary);}
+     catch(err){send('pm22-error',{message:String(err.message||err).slice(0,600)});}
+   }else if(e.data.type==='pm22-collect'&&!collecting){
+     collecting=true;
+     const requestId=e.data.requestId;
+     try{
+       const id=restored();
+       if(!id||typeof activeObjectId==='undefined'||activeObjectId!==id)throw Error('Відкрито не той об’єкт, що прив’язаний до картки.');
+       const payload=await window.pmAuthEditorExport22();
+       if(payload?.object?.id!==id||activeObjectId!==id)throw Error('Під час підготовки змінився об’єкт.');
+       if(new Blob([JSON.stringify(payload)]).size>5*1024*1024)throw Error('JSON перевищує 5 МБ. Завантажте резервну копію окремо.');
+       send('pm22-payload',{requestId,payload});
+     }catch(err){send('pm22-collect-error',{requestId,message:String(err.message||err).slice(0,600)});}
+     finally{collecting=false;}
+   }
  });
  function ready(){
    const bar=document.createElement('div');bar.style.cssText='padding:10px 12px;background:#1e3a5f;color:white;font:700 14px/1.4 system-ui;text-align:center';
-   bar.textContent='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.21 · Окрема тестова копія. Хмарне збереження вимкнено.';
+   bar.textContent='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.22 · Зміни локальні до підтвердження збереження.';
    document.body.prepend(bar);
-   send('pm21-ready');
+   let id=null;try{id=restored()}catch(_){}
+   send('pm22-ready',{restoredId:id});
  }
  if(document.readyState==='complete')ready();else window.addEventListener('load',ready,{once:true});
 })();
