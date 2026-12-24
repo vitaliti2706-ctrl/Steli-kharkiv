@@ -4,7 +4,7 @@
 <!-- GEOMETRY TEST03: explicit bidirectional texture selection; original TEST02 preserved. -->
 <!-- 43.61: current-room header now shows active room area/perimeter, not object totals -->
 
-<html lang="uk">
+<html data-pm-ui="26" lang="uk">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://www.potolok.in.ua/pixel-master-catalog-photos-1.0.24.js; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src data: blob:; form-action 'none'; base-uri 'none'">
@@ -1599,14 +1599,14 @@ th:nth-child(2),th:nth-child(3),th:nth-child(4),td:nth-child(2),td:nth-child(3),
       <div id="clientAccessGuideIcon73" class="client-access-guide73-icon">💡</div>
       <div><h4 id="clientAccessGuideTitle73">Як надати клієнту доступ?</h4><p id="clientAccessGuideText73">Після збереження об’єкта створіть особисту картку. Система автоматично згенерує номер об’єкта та персональний ключ.</p></div>
     </div>
-    <div class="client-access-steps73">
+    <details class="pm26-fold"><summary>Порядок надання доступу</summary><div class="client-access-steps73">
       <div class="client-access-step73 on"><strong>📝</strong>Замір</div>
       <div class="client-access-step73 on"><strong>💾</strong>Збереження</div>
       <div id="clientAccessStepCard73" class="client-access-step73"><strong>👤</strong>Картка</div>
       <div id="clientAccessStepKey73" class="client-access-step73"><strong>🔑</strong>Ключ</div>
       <div id="clientAccessStepLogin73" class="client-access-step73"><strong>📱</strong>Вхід</div>
     </div>
-    <div id="clientAccessGuideNote73" class="client-access-guide73-note"><b>Порядок:</b> натисніть одну кнопку «Зберегти та запросити доступ». Система сама збереже кімнату, запише об’єкт у хмарну історію, відкриє розділ «Історія» та покаже форму запиту клієнта.</div>
+    <div id="clientAccessGuideNote73" class="client-access-guide73-note"><b>Порядок:</b> натисніть одну кнопку «Зберегти та запросити доступ». Система сама збереже кімнату, запише об’єкт у хмарну історію, відкриє розділ «Історія» та покаже форму запиту клієнта.</div></details>
   </div>
   <div id="roomList" class="room-list"></div>
 </div>
@@ -1639,12 +1639,14 @@ th:nth-child(2),th:nth-child(3),th:nth-child(4),td:nth-child(2),td:nth-child(3),
 
 <div class="current-room-chip">📁 Поточна кімната: <span id="currentRoomLabel">—</span></div>
 <div class="room-base-card">
-  <div class="room-base-head"><b>Стандартна база підрахунку</b><span>автоматично з плану</span></div>
+  <div class="room-base-head"><b>Базовий розрахунок</b><span>автоматично з плану</span></div>
   <div class="room-base-grid">
     <div class="room-base-item"><span>Зовнішні кути (авто)</span><b id="roomOuterAuto">0</b></div>
     <div class="room-base-item"><span>Внутрішні кути (авто)</span><b id="roomInnerAuto">0</b></div>
+    <details class="pm26-fold"><summary>Ручне коригування кутів</summary><div class="pm26-manual-grid">
     <label class="room-base-field"><span>Зовнішні — вручну (замість авто)</span><input id="roomOuterManual" type="number" min="0" step="1" placeholder="авто" oninput="updateRoomBase47()"></label>
     <label class="room-base-field"><span>Внутрішні — вручну (замість авто)</span><input id="roomInnerManual" type="number" min="0" step="1" placeholder="авто" oninput="updateRoomBase47()"></label>
+    </div></details>
     <label class="room-base-field room-base-wide"><span>Декоративна вставка</span><select id="objectInsert47" onchange="updateRoomInsert47(this.value)"><option value="none">Відсутня</option><option value="white">Біла</option><option value="black">Чорна</option></select></label>
   </div>
   <div class="room-base-result">У розрахунок: <b id="roomCornersFinal">0 кутів</b> • <b id="roomInsertFinal">без вставки</b></div>
@@ -1818,13 +1820,13 @@ th:nth-child(2),th:nth-child(3),th:nth-child(4),td:nth-child(2),td:nth-child(3),
 <div class="planner-hint">Базова ціна включає полотно, алюмінієвий H- або П-подібний профіль і монтаж. Декоративна вставка рахується окремо.</div>
 </div>
 <div class="block"><div class="block-head"><h3>Профілі та конструкції</h3><span class="tag">з фото</span></div><div id="profileCards" class="profile-grid"></div></div>
-<div class="block"><div class="block-head"><h3>Додаткові позиції</h3></div><div id="calcOptions" class="option-grid"></div></div>
 <div class="price-box"><span>Орієнтовна вартість</span><b id="priceValue">0 грн</b><div id="priceDetails" class="price-detail"></div></div>
 </aside>
 <main>
-<div class="mini-panel"><h3>Детальна смета</h3><table><thead><tr><th>Позиція</th><th>К-сть</th><th>Ціна</th><th>Сума</th></tr></thead><tbody id="estimateBody"></tbody></table><div id="estimateTotal" class="total-line">Разом: 0 грн</div></div>
+<div class="mini-panel"><h3>Детальний кошторис</h3><table><thead><tr><th>Позиція</th><th>К-сть</th><th>Ціна</th><th>Сума</th></tr></thead><tbody id="estimateBody"></tbody></table><div id="estimateTotal" class="total-line">Разом: 0 грн</div></div>
 <div class="bottom-grid"><div class="mini-panel"><h3>Підсумок</h3><div id="bottomPrice" class="total-price">0 грн</div><div class="notice">Ціна попередня. Остаточна вартість після заміру.</div><button class="btn blue btn-full mt" onclick="sendToTelegram()">📨 Надіслати собі в Telegram</button><button class="btn green btn-full mt" onclick="shareEstimateWithClient()">📲 Надіслати клієнту</button><button class="btn blue btn-full mt" type="button" onclick="publishClientCard56()">🔐 Надіслати в особисту картку</button><button class="btn outline btn-full mt" onclick="copyEstimateText()">📋 Копіювати кошторис</button></div>
 <div class="mini-panel"><h3>Документи</h3><button class="btn outline btn-full" onclick="downloadPDF()">📄 Зберегти кошторис PDF</button><button class="btn outline btn-full mt" onclick="saveObject()">💾 Зберегти в історію</button></div></div>
+<div class="block pm26-calc-extras"><div class="block-head"><h3>Додаткові позиції</h3></div><div id="calcOptions" class="option-grid"></div></div>
 </main>
 </div>
 </section>
@@ -5159,7 +5161,7 @@ loadMarkupFromRoom();drawMarkupCanvas();renderHistory();
       <div class="p56-step"><b>2. Фото кімнати</b><span>Додайте 3–5 фото. Натисніть на потрібне фото, щоб зробити його основним для AI. Фото можна додати, зробити камерою або видалити також у розділі «План».</span></div>
       <div class="p56-step"><b>3. План</b><span>Виберіть форму, внесіть довжини стін, розставте двері, вікна, труби, світильники, треки та карнизи. Після точного плану передайте дані в калькулятор.</span></div>
       <div class="p56-step"><b>4. AI</b><span>Виберіть матеріал, фактуру та елементи. На фото можна малювати лінії або вставляти готові шаблони. Шаблон рухається і масштабується як єдине ціле.</span></div>
-      <div class="p56-step"><b>5. Калькулятор і кошторис</b><span>Перевірте перенесені площу, периметр і елементи, додайте потрібні позиції, збережіть PDF або надішліть кошторис.</span></div>
+      <div class="p56-step"><b>5. Калькулятор і кошторис</b><span>Перевірте перенесені площу, периметр і елементи. Для кімнати оберіть один із двох альтернативних режимів: «Класичний тариф» — базова вартість за м² і доплати за чинними правилами; «Каталог ×K» — підтверджена закупівельна вартість × коефіцієнт та додаткові роботи за правилами обраного режиму. Ці суми не додаються між собою. Перевірте кошторис перед формуванням PDF.</span></div>
       <div class="p56-step"><b>6. Історія</b><span>Збережений об’єкт містить усі кімнати, фото, плани, AI-візуалізації, кошториси та примітки.</span></div>
     </div></section>
     <section id="tab_feedback" class="page-section"><div class="panel main"><div class="block-head"><h2>Рекомендації та побажання</h2><span class="tag">для наступних версій</span></div>
@@ -9072,7 +9074,7 @@ injectTab58();setTimeout(()=>{injectTab58();window.renderHistory?.()},300);
 @media(max-width:520px){.p60-grid{grid-template-columns:1fr}.p60-full{grid-column:auto}}
 </style>
 
-<section id="tab_reviews" class="page-section"><div class="p60-shell"><div class="p60-head"><div><h2>⭐ Відгуки клієнтів</h2><div class="p60-note">Реальні відгуки наших клієнтів.</div></div><button class="p60-btn" onclick="loadPublicReviews60()">↻ Оновити</button></div><div id="publicReviews60"></div></div></section>
+<section id="tab_reviews" class="page-section"><div class="p60-shell"><div class="p60-head"><div><h2>⭐ Відгуки клієнтів</h2><div class="p60-note">Реальні відгуки наших клієнтів.</div></div><button class="p60-btn" onclick="loadPublicReviews60()">↻ Оновити</button></div><div id="publicReviews60"></div></div><div class="pm26-review-placeholder"><h2>Відгуки про POTOLOK MASTER</h2><p>Збір відгуків про програму ще не підключено. Побажання та повідомлення про помилки можна залишити в розділі «Побажання».</p></div></section>
 <section id="tab_service" class="page-section"><div id="serviceRoot60"></div></section>
 <div id="modal60" class="p60-modal" onclick="if(event.target===this)closeModal60()"><div class="p60-sheet"><div class="p60-sheet-head"><h3 id="modalTitle60">Дані</h3><button class="p60-close" onclick="closeModal60()">×</button></div><div id="modalBody60"></div></div></div>
 
@@ -9111,7 +9113,7 @@ const API60='/api/objects';let serviceToken60=__pixelPPlusSession.getItem('potol
 const e60=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 async function api60(body,opts={}){const r=await fetch(API60,{method:'POST',headers:{'Content-Type':'application/json',...(serviceToken60?{'X-Service-Token':serviceToken60}:{})},body:JSON.stringify(body),...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||`API ${r.status}`);return d}
 window.openModal60=(title,html)=>{document.getElementById('modalTitle60').textContent=title;document.getElementById('modalBody60').innerHTML=html;document.getElementById('modal60').classList.add('open');document.querySelector('#modal60 .p60-sheet').scrollTop=0};window.closeModal60=()=>document.getElementById('modal60').classList.remove('open');
-function injectTabs60(){const tabs=document.querySelector('.tabs-main');if(!tabs)return;if(!tabs.querySelector('[onclick*="reviews"]'))tabs.insertAdjacentHTML('beforeend','<button class="main-tab" onclick="showMainTab(\'reviews\',this);loadPublicReviews60()">⭐ Відгуки</button>');if(!tabs.querySelector('[onclick*="service"]'))tabs.insertAdjacentHTML('beforeend','<button class="main-tab" onclick="showMainTab(\'service\',this);renderService60()">🔒 Адмін</button>')}
+function injectTabs60(){const tabs=document.querySelector('.tabs-main');if(!tabs)return;if(!tabs.querySelector('[onclick*="reviews"]'))tabs.insertAdjacentHTML('beforeend','<button class="main-tab" onclick="showMainTab(\'reviews\',this)">⭐ Відгуки</button>');if(!tabs.querySelector('[onclick*="service"]'))tabs.insertAdjacentHTML('beforeend','<button class="main-tab" onclick="showMainTab(\'service\',this);renderService60()">🔒 Адмін</button>')}
 window.renderService60=function(){const root=document.getElementById('serviceRoot60');if(!root)return;if(!serviceToken60){root.innerHTML=`<div class="p60-shell p60-login"><div class="p60-lock">🔒</div><h2>Адмін</h2><p class="p60-note">Закритий розділ адміністратора. Введіть PIN-код.</p><div class="p60-field" style="margin-top:12px"><label>PIN-код</label><input id="servicePin60" type="password" inputmode="numeric" maxlength="12" placeholder="••••••"></div><button class="p60-btn blue" style="width:100%;margin-top:10px" onclick="serviceLogin60()">Увійти</button><div id="serviceStatus60" class="p60-status"></div></div>`;return}loadService60()};
 function serviceStatus60(t,ok=false){const n=document.getElementById('serviceStatus60');if(n){n.textContent=t;n.className='p60-status show '+(ok?'ok':'error')}}
 window.serviceLogin60=async()=>{try{const pin=document.getElementById('servicePin60').value;const d=await api60({action:'serviceLogin',pin});serviceToken60=d.token;__pixelPPlusSession.setItem('potolok_service_token',serviceToken60);renderService60();
@@ -17435,7 +17437,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script id="pixelRC1DocumentTitle">
-(function(){const title='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.25';document.title=title;window.addEventListener('load',()=>{document.title=title},{once:true});})();
+(function(){const title='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.26';document.title=title;window.addEventListener('load',()=>{document.title=title},{once:true});})();
 </script>
 <style id="pixelFilmRC35Styles">
 .film-manual-color-rc35{margin:10px 0;padding:11px;border:1px solid #bfdbfe;border-radius:11px;background:#f8fbff;font-size:11px;color:#0f172a}
@@ -48709,7 +48711,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  });
  function ready(){
    const bar=document.createElement('div');bar.style.cssText='padding:10px 12px;background:#1e3a5f;color:white;font:700 14px/1.4 system-ui;text-align:center';
-   bar.textContent='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.25 · Зміни локальні до підтвердження збереження.';
+   bar.textContent='POTOLOK MASTER 7.9.14.51 · AUTH TEST 1.0.26 · Зміни локальні до підтвердження збереження.';
    document.body.prepend(bar);
    let id=null;try{id=restored()}catch(e){send('pm24-error',{message:'Локальне сховище недоступне.'});return;}
    if(id){send('pm24-error',{message:'Редактор перезапущено. Відкрийте картку повторно.'});return;}
@@ -49089,3 +49091,223 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
+
+<style id="pmProfessionalUI26">
+/* AUTH 1.0.26 — professional editor presentation only.
+   All calculations, drawing handlers, existing IDs, bridge and saved schema retained.
+   This stylesheet belongs to the separate AUTH test editor, not the public page. */
+html[data-pm-ui="26"] {
+  --pm26-bg:#edf2f7;--pm26-card:#fff;--pm26-line:#d5dee9;--pm26-ink:#172a43;
+  --pm26-blue:#2563eb;--pm26-green:#15803d;--pm26-ai:#6d28d9;--pm26-danger:#b91c1c;
+  --pm26-font:Arial,"Segoe UI",sans-serif;
+}
+html[data-pm-ui="26"] body {font-family:var(--pm26-font);font-size:14px;line-height:1.45;background:var(--pm26-bg);color:var(--pm26-ink)}
+html[data-pm-ui="26"] #app .wrap {max-width:1440px;width:100%;padding-inline:clamp(10px,1.4vw,22px)}
+html[data-pm-ui="26"] #app .page-section {min-width:0;max-width:100%}
+html[data-pm-ui="26"] #app .page-section :is(aside,main,.block,.mini-panel,.panel,.field,.field-grid,.btn-row,.block-head){min-width:0;box-sizing:border-box}
+html[data-pm-ui="26"] #app :is(.panel,.mini-panel,.block:not(.ai-markup-block),.room-base-item,.room-base-field,.option-card,.profile-card) {border-radius:12px}
+html[data-pm-ui="26"] #app :is(.panel,.mini-panel){border-color:var(--pm26-line);box-shadow:0 2px 8px #172a430a;background:var(--pm26-card)}
+html[data-pm-ui="26"] #app :is(.controls,.main,.mini-panel){padding:clamp(12px,1.25vw,18px)}
+html[data-pm-ui="26"] #app .block{margin-bottom:16px}
+html[data-pm-ui="26"] #app .block-head{flex-wrap:wrap;gap:8px;margin-bottom:10px}
+html[data-pm-ui="26"] #app .page-section :is(h2,h3,h4){font-family:var(--pm26-font)!important;line-height:1.25!important;overflow-wrap:break-word}
+html[data-pm-ui="26"] #app .page-section h2{font-size:20px!important;font-weight:700!important}
+html[data-pm-ui="26"] #app .page-section h3{font-size:16px!important;font-weight:700!important}
+html[data-pm-ui="26"] #app .page-section h4{font-size:14px!important;font-weight:650!important}
+html[data-pm-ui="26"] #app .page-section :is(p,label,small,summary,td,th,.tag,.notice,.planner-hint,.photo-meta,.photo-empty,.price-label,.price-detail,.actual,.spec,.p56-help,.p56-step span,.room-base-head span,.room-base-item span,.room-base-field span,.room-plan-element-main4318 span,.pxdu-meta,.room-plan-element-main4318 b,.swatch-info b,.swatch-info span,.option-check,.profile-body b,.profile-body small,.profile-body span,.p60-note,.client-login-status56,.client-info-box56 span,.fin79-material-sum,.oh444-datebox span,.oh444-entry time,.oh444-empty,.oh444-badge,.oh444-head p,.oh444-room-plan-head,.oh444-room-plan-head b,.oh444-key,.oh444-work,.oh444-safe-note,.calendar58-event b,.calendar58-event span,.calendar58-time,.calendar58-count,.h126au-rem,.h126au-count){
+  font-family:var(--pm26-font)!important;font-size:14px!important;line-height:1.4!important;overflow-wrap:break-word
+}
+html[data-pm-ui="26"] #app .page-section :is(label,.field label){font-weight:600!important}
+html[data-pm-ui="26"] #app .page-section :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):not([type=color]),select,textarea){
+  font-family:var(--pm26-font)!important;font-size:14px!important;line-height:1.35!important;min-width:0;max-width:100%;border-radius:8px!important;box-sizing:border-box
+}
+html[data-pm-ui="26"] #app .field :is(input:not([type=range]):not([type=checkbox]):not([type=file]):not([type=hidden]),select){min-height:38px;border-color:#cbd5e1;padding:8px 10px}
+html[data-pm-ui="26"] #app .field textarea{min-height:76px;padding:10px}
+html[data-pm-ui="26"] #app .page-section :is(button:not(.calendar58-day):not([class*="star"]):not([class*="close"]):not([class*="icon"]):not([class*="delete"]):not([class*="zoom"]),a.btn){
+  font-family:var(--pm26-font)!important;font-size:14px!important;line-height:1.25!important;white-space:normal;overflow-wrap:break-word
+}
+html[data-pm-ui="26"] #app .page-section :is(.btn,.tool-btn,.texture-btn,.p56-flow button,.oh444-save,.oh444-install-actions button){min-height:38px!important;padding:8px 12px!important;border-radius:9px!important;font-weight:650!important;box-shadow:none}
+html[data-pm-ui="26"] #app .page-section :is(button,a.btn,input,select,textarea,summary):focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+html[data-pm-ui="26"] #app .page-section :is(.btn.blue,.p56-flow button.primary){background:var(--pm26-blue);color:white}
+html[data-pm-ui="26"] #app .page-section .btn.green{background:var(--pm26-green);color:white}
+html[data-pm-ui="26"] #app .page-section .btn.danger{color:var(--pm26-danger);background:#fff4f4;border:1px solid #fecaca}
+html[data-pm-ui="26"] #app .page-section button:disabled{cursor:not-allowed}
+html[data-pm-ui="26"] #app .p56-flow{display:flex!important;flex-wrap:wrap;gap:8px!important;align-items:center}
+html[data-pm-ui="26"] #app .p56-flow button{flex:0 1 auto!important;width:auto!important;max-width:100%;white-space:normal!important}
+html[data-pm-ui="26"] #app .p56-flow button[onclick*="goTab56"][onclick*="'ai'"],
+html[data-pm-ui="26"] #tab_ai button[onclick*="generateAI"]{background:var(--pm26-ai)!important;color:#fff!important;border:1px solid var(--pm26-ai)!important;font-weight:700!important}
+html[data-pm-ui="26"] #app .p56-flow button[onclick*="goTab56"][onclick*="'ai'"]{flex-basis:100%!important}
+html[data-pm-ui="26"] #app .tabs-main{
+  display:flex!important;flex-wrap:wrap!important;gap:6px!important;padding:8px!important;
+  min-width:0!important;max-width:100%!important;width:100%!important;overflow:visible!important;
+  background:#fff;border:1px solid var(--pm26-line);border-radius:12px;box-shadow:none
+}
+html[data-pm-ui="26"] #app .tabs-main>.main-tab{
+  display:inline-flex!important;align-items:center;justify-content:center;flex:0 1 auto!important;
+  width:auto!important;min-width:0!important;max-width:100%!important;min-height:38px!important;
+  padding:8px 12px!important;font:600 14px/1.25 var(--pm26-font)!important;
+  white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;
+  border:1px solid transparent;border-radius:8px;background:#f3f6fa;color:#31465f;box-shadow:none
+}
+html[data-pm-ui="26"] #app .tabs-main>.main-tab.active{color:#fff!important;background:var(--pm26-blue)!important;border-color:var(--pm26-blue)!important}
+html[data-pm-ui="26"] #app .tabs-main>.main-tab[onclick*="'ai'"]{color:var(--pm26-ai);background:#f3edff;border-color:#ddd3fa}
+html[data-pm-ui="26"] #app .tabs-main>.main-tab.active[onclick*="'ai'"]{color:#fff!important;background:var(--pm26-ai)!important;border-color:var(--pm26-ai)!important}
+
+/* Universal marketing form is not a professional tool. Keep markup and handlers
+   so legacy initialization, relocations, and public source remain unmodified. */
+html[data-pm-ui="26"] body .ai-request-section{display:none!important}
+html[data-pm-ui="26"] body:has(:is(#tab_clientcard,#tab_calendar,#tab_guide,#tab_feedback,#tab_reviews,#tab_service).active) :is(#objectEndActions4394,#objectActions4393){display:none!important}
+html[data-pm-ui="26"] body:has(:is(#tab_clientcard,#tab_calendar,#tab_guide,#tab_feedback,#tab_reviews,#tab_service).active) .footer{margin-top:16px}
+html[data-pm-ui="26"] #objectEndActions4394{padding:8px 0 18px}
+html[data-pm-ui="26"] #objectEndActions4394>.wrap{max-width:1440px}
+html[data-pm-ui="26"] #objectEndActions4394 .object-actions4393{padding:12px 16px!important;border-radius:12px!important;box-shadow:none!important}
+html[data-pm-ui="26"] #objectEndActions4394 .object-actions4393-head{margin-bottom:9px}
+html[data-pm-ui="26"] #objectEndActions4394 .object-actions4393-head b{font:700 16px/1.3 var(--pm26-font)}
+html[data-pm-ui="26"] #objectEndActions4394 .object-actions4393-head span{font-size:14px!important;line-height:1.4}
+html[data-pm-ui="26"] #objectEndActions4394 .object-actions4393-grid{display:flex!important;align-items:center;flex-wrap:wrap;gap:8px!important}
+html[data-pm-ui="26"] #objectEndActions4394 .object-actions4393-grid .btn{width:auto!important;flex:0 1 auto!important;min-height:38px!important;padding:8px 13px!important;font:600 14px/1.25 var(--pm26-font)!important;border-radius:8px!important;box-shadow:none!important}
+html[data-pm-ui="26"] #objectEndActions4394 .object-actions4393-grid .green{background:var(--pm26-green)}
+html[data-pm-ui="26"] #objectEndActions4394 .object-actions4393-grid .share4394{background:var(--pm26-blue)}
+html[data-pm-ui="26"] #objectEndActions4394 .object-actions4393-grid .delete4394{margin-left:auto!important;background:#fff!important;color:var(--pm26-danger)!important}
+
+/* Object: manual overrides stay present and usable inside native details. */
+html[data-pm-ui="26"] #tab_object .pm26-fold{grid-column:1/-1;border:1px solid var(--pm26-line);border-radius:9px;padding:9px 12px;background:#fff;min-width:0}
+html[data-pm-ui="26"] #tab_object .pm26-fold>summary{color:#28558a;cursor:pointer;font-weight:650}
+html[data-pm-ui="26"] #tab_object .pm26-fold[open]>summary{margin-bottom:10px}
+html[data-pm-ui="26"] #tab_object .pm26-manual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-pm-ui="26"] #tab_object .room-base-card{padding:12px;margin:10px 0;border-radius:12px}
+html[data-pm-ui="26"] #tab_object .room-base-item{padding:10px}
+html[data-pm-ui="26"] #tab_object .room-base-item b{font-size:20px}
+html[data-pm-ui="26"] #tab_object .client-access-steps73{grid-template-columns:repeat(auto-fit,minmax(85px,1fr))!important;overflow:visible!important}
+html[data-pm-ui="26"] #tab_object .client-access-step73{font-size:14px!important;min-width:0!important;overflow-wrap:break-word}
+html[data-pm-ui="26"] #tab_object .client-access-guide73-note{font-size:14px!important}
+html[data-pm-ui="26"] #app #roomPlanElements4318 .room-plan-element4318{padding:9px;gap:8px}
+html[data-pm-ui="26"] #app #roomPlanElements4318 .room-plan-element-main4318 :is(b,span){font-size:14px!important}
+html[data-pm-ui="26"] #app #pmObjectPlan20 button{width:auto!important}
+
+/* AI: one document scroll, three stacked filters, swatches sized to actual width. */
+html[data-pm-ui="26"] #tab_ai>.grid>aside.controls{position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;min-width:0!important;width:100%!important}
+html[data-pm-ui="26"] #tab_ai>.grid>main{min-width:0!important;max-width:100%!important}
+html[data-pm-ui="26"] #tab_ai .palette-tools{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+html[data-pm-ui="26"] #tab_ai .palette-tools>*{width:100%!important;min-width:0!important;max-width:100%!important;min-height:38px;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#fff}
+html[data-pm-ui="26"] #tab_ai #palette{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,116px),1fr))!important;gap:8px!important;max-height:none!important;overflow:visible!important;min-width:0}
+html[data-pm-ui="26"] #tab_ai #palette>.swatch{min-width:0!important;max-width:100%;min-height:84px;padding:0!important}
+html[data-pm-ui="26"] #tab_ai .swatch-info b,html[data-pm-ui="26"] #tab_ai .swatch-info span{font-size:14px!important;word-break:normal;overflow-wrap:anywhere}
+html[data-pm-ui="26"] #tab_ai .swatch-color{height:36px}
+html[data-pm-ui="26"] #tab_ai .result-title{flex-wrap:wrap}
+html[data-pm-ui="26"] #tab_ai .option-top{flex-wrap:wrap}
+html[data-pm-ui="26"] #tab_ai .markup-stage-wrap{max-width:100%;min-width:0}
+html[data-pm-ui="26"] #tab_ai .result-image{font-size:14px!important}
+html[data-pm-ui="26"] #tab_ai .markup-tools{grid-template-columns:repeat(auto-fit,minmax(106px,1fr))!important}
+
+/* Calculator: original additional options moved to the right-hand main column;
+   original nodes, handlers, IDs and price logic are identical. */
+html[data-pm-ui="26"] #tab_calc .pm26-calc-extras{padding:14px;border:1px solid var(--pm26-line);border-radius:12px;background:#fff;margin-top:12px}
+html[data-pm-ui="26"] #tab_calc .profile-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))!important}
+html[data-pm-ui="26"] #tab_calc .profile-body :is(b,span,small){font-size:14px!important}
+html[data-pm-ui="26"] #tab_calc .profile-img{font-size:14px!important}
+html[data-pm-ui="26"] #tab_calc .option-card{padding:9px}
+html[data-pm-ui="26"] #tab_calc .option-top{flex-wrap:wrap}
+html[data-pm-ui="26"] #tab_calc .mini-panel table{width:100%;table-layout:auto;font-variant-numeric:tabular-nums}
+html[data-pm-ui="26"] #tab_calc .mini-panel table :is(td,th){padding:8px 6px!important;vertical-align:top}
+html[data-pm-ui="26"] #tab_calc .mini-panel table :is(td,th):not(:first-child){text-align:right}
+html[data-pm-ui="26"] #tab_calc .bottom-grid .mini-panel>.btn{width:auto!important;max-width:100%;margin:6px 5px 0 0}
+html[data-pm-ui="26"] #tab_calc .bottom-grid{align-items:start}
+
+/* Plan controls only: never change dimensions, transforms, SVG or hit areas. */
+html[data-pm-ui="26"] #tab_planner .plan-transform-controls{max-width:620px!important;margin:12px 0 0!important}
+html[data-pm-ui="26"] #tab_planner .plan-transform-controls :is(#rotatePlanRange,#miniPlanScaleRange){width:min(100%,360px)!important;max-width:100%!important;display:block;margin:7px 0 12px!important}
+html[data-pm-ui="26"] #tab_planner .plan-transform-controls .btn-row .btn{flex:0 1 auto!important}
+html[data-pm-ui="26"] #tab_planner #pixelBB8WPlanActions{margin:8px 0!important}
+html[data-pm-ui="26"] #tab_planner #pixelBB8WPlanActions>button{flex:0 1 auto!important;min-height:38px!important;padding:8px 12px!important;border-radius:9px!important}
+html[data-pm-ui="26"] #tab_planner button[onclick*="openProductionFromPlanner4408"]{background:var(--pm26-blue)!important;border-color:var(--pm26-blue)!important;color:#fff!important}
+html[data-pm-ui="26"] #tab_planner button[onclick*="openFingerDrawing4405"]{background:var(--pm26-blue)!important;color:white!important}
+html[data-pm-ui="26"] #tab_planner :is(.planner-toolbar,.template-scale4325,.plan-local-actions34,.plan-selected-menu38) button{font-size:14px!important;line-height:1.25!important;padding:8px 5px!important;min-width:0;overflow-wrap:break-word}
+
+/* Manual procurement: compact two-line rows with explicit edit/delete actions. */
+html[data-pm-ui="26"] body [data-manual10]{min-width:0}
+html[data-pm-ui="26"] body [data-manual10]>button[data-add10]{width:max-content!important;max-width:100%;min-height:38px!important;justify-self:start;padding:8px 12px!important;font:600 14px/1.3 var(--pm26-font)!important}
+html[data-pm-ui="26"] body [data-manual10] .px10-manualrow{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 0!important;min-width:0}
+html[data-pm-ui="26"] body [data-manual10] .px10-manualrow>b{grid-column:1;grid-row:1;font-size:14px!important;overflow-wrap:anywhere;line-height:1.3}
+html[data-pm-ui="26"] body [data-manual10] .px10-manualrow>small{grid-column:1;grid-row:2;font:400 14px/1.35 var(--pm26-font)!important;color:#475569;overflow-wrap:anywhere}
+html[data-pm-ui="26"] body [data-manual10] .px10-manualrow>div{grid-column:2;grid-row:1/3;display:flex!important;gap:6px;align-items:center;flex-wrap:wrap}
+html[data-pm-ui="26"] body [data-manual10] .px10-manualrow button{width:auto!important;flex:0 1 auto!important;min-height:36px!important;padding:7px 10px!important;font:600 14px/1.25 var(--pm26-font)!important;border-radius:8px!important}
+html[data-pm-ui="26"] body [data-manual10] .px10-manualrow button[data-edit10]{background:#eff5ff!important;color:#1d4ed8!important;border:1px solid #c7d8fb!important}
+html[data-pm-ui="26"] body [data-manual10] .px10-manualrow button[data-del10]{background:#fff4f4!important;color:#b91c1c!important;border:1px solid #fecaca!important}
+
+/* Finishing, journal, guide, feedback. Existing form fields and storage retained. */
+html[data-pm-ui="26"] #tab_finishing .fin79-material{padding:10px!important;border-radius:10px}
+html[data-pm-ui="26"] #tab_finishing .fin79-material-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))!important}
+html[data-pm-ui="26"] #tab_finishing #fin78OpeningsList .fin81-opening-row label{font-size:14px!important}
+html[data-pm-ui="26"] #tab_history .oh444-install,html[data-pm-ui="26"] #tab_history .oh444-add,html[data-pm-ui="26"] #tab_history .oh444-rating{max-width:800px;width:100%;padding:12px}
+html[data-pm-ui="26"] #tab_history .oh444-install-actions{display:flex!important;flex-wrap:wrap;gap:8px}
+html[data-pm-ui="26"] #tab_history .oh444-install-actions button{width:auto!important;flex:0 1 auto}
+html[data-pm-ui="26"] #tab_history .oh444-types{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))!important}
+html[data-pm-ui="26"] #tab_history .oh444-save,html[data-pm-ui="26"] #tab_history .save-rating{width:auto!important;max-width:100%;padding:9px 14px}
+html[data-pm-ui="26"] #tab_history .oh444-filters{flex-wrap:wrap;overflow:visible}
+html[data-pm-ui="26"] #tab_history #ohList444{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important;align-items:start}
+html[data-pm-ui="26"] #tab_history .oh444-room-plan-head{flex-wrap:wrap}
+html[data-pm-ui="26"] #tab_history .oh444-room-plan svg{height:150px}
+html[data-pm-ui="26"] #tab_history .oh444-entry-actions button{flex:0 1 auto}
+html[data-pm-ui="26"] #tab_guide>.panel,html[data-pm-ui="26"] #tab_feedback>.panel{max-width:850px;margin-inline:auto}
+html[data-pm-ui="26"] #tab_guide .p56-step{padding:12px;border-radius:9px}
+html[data-pm-ui="26"] #tab_guide .p56-step>b{font:700 16px/1.3 var(--pm26-font)!important}
+html[data-pm-ui="26"] #tab_feedback .p56-card{padding:12px;border-radius:12px}
+html[data-pm-ui="26"] #tab_feedback .p56-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html[data-pm-ui="26"] #tab_feedback .p56-flow button{min-width:0!important}
+
+/* Calendar: preserve actual 42 day buttons, selected day, events, and reminder help. */
+html[data-pm-ui="26"] #calendar58Root{max-width:1120px;margin:0 auto}
+html[data-pm-ui="26"] #calendar58Root .calendar58-shell{border-radius:12px;padding:12px;min-width:0;max-width:100%}
+html[data-pm-ui="26"] #calendar58Root :is(.calendar58-week,.calendar58-grid){display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;min-width:0}
+html[data-pm-ui="26"] #calendar58Root .calendar58-head{margin-bottom:5px}
+html[data-pm-ui="26"] #calendar58Root .calendar58-title{font-size:18px;font-weight:700}
+html[data-pm-ui="26"] #calendar58Root .calendar58-week div{font-size:14px!important;padding:3px 0!important}
+html[data-pm-ui="26"] #calendar58Root .calendar58-day{min-height:44px!important;height:auto!important;padding:5px 6px!important;border-radius:8px!important;max-width:100%;min-width:0;box-shadow:none!important;line-height:1.2}
+html[data-pm-ui="26"] #calendar58Root .calendar58-num{font-size:14px!important;font-weight:700!important}
+html[data-pm-ui="26"] #calendar58Root .calendar58-dots{margin-top:4px;gap:2px;max-width:calc(100% - 12px)}
+html[data-pm-ui="26"] #calendar58Root .calendar58-count{font-size:12px!important;right:3px;bottom:3px;line-height:1}
+html[data-pm-ui="26"] #calendar58Root .calendar58-agenda{margin-top:12px;min-width:0}
+html[data-pm-ui="26"] #calendar58Root .calendar58-event{min-width:0;overflow-wrap:anywhere}
+html[data-pm-ui="26"] #calendar58Root .calendar58-dot.dot-measure{background:#2563eb}
+html[data-pm-ui="26"] #calendar58Root .calendar58-dot.dot-install{background:#15803d}
+
+/* The old public reviews are not product reviews; don't mix their data. 
+   The separate program-review service will be connected in a later release. */
+html[data-pm-ui="26"] #tab_reviews{max-width:850px;margin:0 auto;padding:0 14px 16px}
+html[data-pm-ui="26"] #tab_reviews>.p60-shell{display:none!important}
+html[data-pm-ui="26"] #tab_reviews .pm26-review-placeholder{background:#fff;border:1px solid var(--pm26-line);border-radius:12px;padding:22px}
+html[data-pm-ui="26"] #tab_reviews .pm26-review-placeholder h2{font-size:20px;margin:0 0 12px}
+html[data-pm-ui="26"] #tab_reviews .pm26-review-placeholder p{font-size:14px;line-height:1.5;color:#41556c}
+html[data-pm-ui="26"] #tab_service .p60-shell{border-radius:12px}
+/* Catalog overlay compactness is handled in the next dedicated catalog release. */
+html[data-pm-ui="26"] #pmCatOverlay25{font-family:var(--pm26-font)}
+@media(min-width:900px){
+  html[data-pm-ui="26"] #tab_ai>.grid{grid-template-columns:minmax(290px,370px) minmax(0,1fr)!important;align-items:start}
+  html[data-pm-ui="26"] #tab_calc>.grid{grid-template-columns:minmax(330px,39%) minmax(0,1fr)!important;align-items:start}
+  html[data-pm-ui="26"] #calendar58Root .calendar58-shell{display:grid;grid-template-columns:minmax(360px,1fr) minmax(300px,.85fr);grid-template-rows:auto auto auto;gap:4px 16px;align-items:start}
+  html[data-pm-ui="26"] #calendar58Root .calendar58-head{grid-column:1;grid-row:1}
+  html[data-pm-ui="26"] #calendar58Root .calendar58-week{grid-column:1;grid-row:2}
+  html[data-pm-ui="26"] #calendar58Root .calendar58-grid{grid-column:1;grid-row:3}
+  html[data-pm-ui="26"] #calendar58Root .calendar58-agenda{grid-column:2;grid-row:1/4;margin:0;padding:0 0 0 14px;border-left:1px solid var(--pm26-line)}
+}
+@media(max-width:899px){
+  html[data-pm-ui="26"] #tab_ai>.grid,html[data-pm-ui="26"] #tab_calc>.grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:600px){
+  html[data-pm-ui="26"] #app .tabs-main>.main-tab{flex:1 1 135px!important;min-height:42px!important;font-size:14px!important;padding:8px!important}
+  html[data-pm-ui="26"] #objectEndActions4394 .object-actions4393-grid .btn{flex:1 1 145px!important}
+  html[data-pm-ui="26"] #objectEndActions4394 .object-actions4393-grid .delete4394{margin-left:0!important}
+  html[data-pm-ui="26"] body [data-manual10] .px10-manualrow{grid-template-columns:minmax(0,1fr)!important}
+  html[data-pm-ui="26"] body [data-manual10] .px10-manualrow>div{grid-column:1;grid-row:3}
+  html[data-pm-ui="26"] #tab_feedback .p56-fields{grid-template-columns:minmax(0,1fr)!important}
+  html[data-pm-ui="26"] #tab_object .pm26-manual-grid{grid-template-columns:minmax(0,1fr)}
+  html[data-pm-ui="26"] #calendar58Root .calendar58-day{min-height:43px!important;padding:4px!important}
+}
+/* Keep contextual navigation available without duplicating unrelated actions. */
+html[data-pm-ui="26"] #tab_planner #nwNoPlan4463>button{border:1px solid var(--pm26-blue,#0879c9)!important;color:#086da9!important;background:#edf7ff!important;border-radius:8px!important;padding:8px 12px!important;font-size:14px!important}
+html[data-pm-ui="26"] body:has(#tab_reviews.active) .footer{display:none!important}
+html[data-pm-ui="26"] #tab_calc .mini-panel table td:first-child,
+html[data-pm-ui="26"] #tab_calc .mini-panel table th:first-child{white-space:normal;overflow-wrap:anywhere}
+html[data-pm-ui="26"] #tab_calc>.grid>aside.controls{position:static!important;height:auto!important;max-height:none!important;overflow:visible!important;min-width:0!important;width:100%!important}
+</style>
