@@ -614,7 +614,9 @@ export default async function handler(req, res) {
         res.status(200);res.setHeader('Content-Type','image/jpeg');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Cache-Control','private, no-store');return res.end(data);
       }
       if (String(req.query?.public || '') === 'reviews') {
-        const rows = await sb(
+        const websiteOnly=String(req.query?.source || '') === 'website';
+        if(websiteOnly)res.setHeader('Cache-Control','private, no-store');
+        const rows = websiteOnly ? [] : await sb(
           'objects?select=object_number,object_data&order=updated_at.desc'
         );
 

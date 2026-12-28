@@ -636,7 +636,7 @@ html.lead-confirmation-visible .floating-price-request{display:none!important}
 <div id="rv2Gallery"><p class="rv2-caption">Фото наших робіт</p><div class="rv2-slider"><button type="button" id="rv2PhotoPrev" class="rv2-arrow prev" aria-label="Попередні фото">‹</button><div id="rv2PhotoTrack" class="rv2-track"></div><button type="button" id="rv2PhotoNext" class="rv2-arrow next" aria-label="Наступні фото">›</button></div><div class="rv2-controls"><div id="rv2PhotoDots" aria-label="Вибір фото"></div><button type="button" class="rv2-pause" id="rv2Pause">Пауза</button></div></div>
 <div id="rv2ReviewSection" class="rv2-reviews" hidden><div class="rv2-slider"><button type="button" id="rv2ReviewPrev" class="rv2-arrow prev" aria-label="Попередні відгуки">‹</button><div id="rv2ReviewTrack" class="rv2-track"></div><button type="button" id="rv2ReviewNext" class="rv2-arrow next" aria-label="Наступні відгуки">›</button></div><div class="rv2-controls" id="rv2ReviewDots" aria-label="Вибір відгуків"></div></div>
 <p id="rv2Note" class="rv2-note" aria-live="polite">Завантажуємо відгуки…</p>
-<button id="rv2Open" type="button" class="rv2-action">✎ Залишити відгук</button><br><a href="#reviews" class="rv2-all">Переглянути всі відгуки ↓</a>
+<button id="rv2Open" type="button" class="rv2-action">✎ Залишити відгук</button><br><a href="/reviews.html" class="rv2-all">Переглянути всі відгуки →</a>
 </div></div></section>
 
 <!-- POTOLOK SERVICE · v1.8 TEST14 · homepage link pulse and expand CTA -->
@@ -4287,7 +4287,7 @@ calculateCeiling();
 <h2 id="rv1Title">Відгуки наших клієнтів</h2><p class="rv1-subtitle">Довіра, яку ми заслужили своєю роботою. Поділіться своїми враженнями про Potolok.in.ua.</p>
 <div id="rv1Count" class="rv1-count" aria-live="polite"></div>
 <div aria-live="polite" class="reviews-grid" id="reviewsGrid"><div class="reviews-state">Завантажуємо відгуки…</div></div>
-<div class="rv1-actions"><button class="rv1-btn secondary" type="button" id="rv1More" hidden>Переглянути всі відгуки →</button><button class="rv1-btn" type="button" id="rv1Open">⭐ Залишити відгук</button></div>
+<div class="rv1-actions"><a class="rv1-btn secondary" href="/reviews.html" style="text-align:center;text-decoration:none">Переглянути всі відгуки →</a><button class="rv1-btn secondary" type="button" id="rv1More" hidden>Переглянути всі відгуки →</button><button class="rv1-btn" type="button" id="rv1Open">⭐ Залишити відгук</button></div>
 </div></div></section>
 <dialog id="rv1Dialog" aria-labelledby="rv1DialogTitle"><div class="rv1-head"><h2 id="rv1DialogTitle">Залишити відгук</h2><button type="button" id="rv1Close" class="rv1-close" aria-label="Закрити">×</button></div>
 <p class="rv1-subtitle">Без реєстрації та номера об’єкта. Відгук буде опубліковано після модерації.</p>
@@ -4798,7 +4798,7 @@ matchMedia('(max-width:520px)').addEventListener('change',drawReviews);drawPhoto
     else (expanded ? allReviews : allReviews.slice(0,6)).forEach(r=>reviewsGrid.appendChild(createReviewCard(r)));
     if(typeof window.renderReviewPreviewV2==='function')window.renderReviewPreviewV2(allReviews.slice(0,6),createReviewCard);
     more.hidden = allReviews.length <= 6;
-    more.textContent = expanded ? 'Показати останні 6 відгуків' : 'Переглянути всі відгуки →';
+    more.textContent = expanded ? 'Показати останні 6 відгуків' : 'Розгорнути відгуки на головній';
     document.getElementById('rv1Count').textContent = allReviews.length ? 'Опубліковано відгуків: '+allReviews.length : '';
   }
   more.addEventListener('click',()=>{expanded=!expanded;renderReviews()});
@@ -4947,22 +4947,7 @@ document.querySelectorAll('[data-price-request="true"]').forEach(function(link){
 </script>
 <!-- Floating price request: navigates to the existing form, does not fire a conversion on click. -->
 <a class="floating-price-request" href="#contacts" data-price-request="true" aria-label="Запитати ціну — перейти до форми заявки">💬 Запитати ціну</a>
-<script id="siteReviewsV1Form">
-(()=>{'use strict';const $=id=>document.getElementById(id), dialog=$('rv1Dialog'),form=$('rv1Form'),status=$('rv1Status'),submit=$('rv1Submit');let busy=false;
-async function compressReviewPhoto(file){
-  if(!file || !/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>20*1024*1024)throw Error('Оберіть JPG, PNG або WebP до 20 МБ.');
-  const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();if(!im.naturalWidth||!im.naturalHeight||im.naturalWidth*im.naturalHeight>50000000)throw Error('Зображення завелике.');
-    const c=document.createElement('canvas'),ctx=c.getContext('2d');let scale=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight));
-    for(let i=0;i<12;i++){c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',Math.max(.45,.82-i*.045));if(data.startsWith('data:image/jpeg;base64,')&&data.length<=240000)return data;scale*=.82;}throw Error('Не вдалося стиснути фото.');
-  }finally{URL.revokeObjectURL(url)}
-}
-let reviewPhotos=[],photoBusy=false;const photoInput=$('rvPhotoInput'),photoPreview=$('rvPhotoPreview'),photoChoose=$('rvPhotoChoose'),photoStatus=$('rvPhotoStatus');
-function showReviewPhotos(){photoPreview.replaceChildren();reviewPhotos.forEach((src,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Видалити фото '+(i+1));b.style.cssText='position:relative;border:0;background:none;padding:0';const im=document.createElement('img');im.src=src;im.alt='Фото '+(i+1);im.style.cssText='width:70px;height:70px;object-fit:cover;border-radius:8px';const x=document.createElement('span');x.textContent='✕';x.style.cssText='position:absolute;right:0;top:0;background:#fff;border-radius:50%;padding:3px';b.append(im,x);b.onclick=()=>{if(!photoBusy&&!busy){reviewPhotos.splice(i,1);showReviewPhotos()}};photoPreview.append(b)});photoStatus.textContent=reviewPhotos.length+' / 5 фото';}
-photoChoose.onclick=()=>{if(!busy&&!photoBusy)photoInput.click()};photoInput.onchange=async()=>{if(busy||photoBusy)return;const files=Array.from(photoInput.files||[]);photoInput.value='';if(files.length+reviewPhotos.length>5){photoStatus.textContent='Можна додати не більше 5 фото.';return}photoBusy=true;photoChoose.disabled=true;submit.disabled=true;photoStatus.textContent='Обробляємо фото…';try{for(const f of files)reviewPhotos.push(await compressReviewPhoto(f));showReviewPhotos()}catch(e){showReviewPhotos();photoStatus.textContent=e.message+' · Додано '+reviewPhotos.length+' / 5. Перевірте список.'}finally{photoBusy=false;photoChoose.disabled=false;submit.disabled=false}};
-function updateStars(){const n=Number(form.elements.rating.value);for(const label of $('rv1Stars').querySelectorAll('label'))label.classList.toggle('on',Number(label.querySelector('input').value)<=n)}
-$('rv1Stars').addEventListener('change',updateStars);$('rv1Open').addEventListener('click',()=>{if(!dialog.open)dialog.showModal()});$('rv1Close').addEventListener('click',()=>dialog.close());
-form.addEventListener('submit',async e=>{e.preventDefault();if(busy||photoBusy)return;const data=new FormData(form);const name=String(data.get('name')||'').trim(),text=String(data.get('text')||'').trim(),rating=Number(data.get('rating'));if(!name||text.length<5||!Number.isInteger(rating)||rating<1||rating>5||!data.get('consent')){status.className='rv1-status error';status.textContent='Заповніть ім’я, оцінку, відгук та згоду.';return}busy=true;submit.disabled=true;status.className='rv1-status';status.textContent='Надсилаємо…';try{const r=await fetch('/api/objects',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'submitSiteReview',review:{name,text,rating,photos:reviewPhotos,district:String(data.get('district')||'').trim(),property_type:String(data.get('property_type')||'').trim(),work_description:String(data.get('work_description')||'').trim()},consent:true,website:String(data.get('website')||'')})});const d=await r.json().catch(()=>({}));if(!r.ok||d.ok!==true)throw Error(d.error||'Не вдалося надіслати відгук. Спробуйте пізніше.');form.reset();reviewPhotos=[];showReviewPhotos();updateStars();status.className='rv1-status ok';status.textContent='Дякуємо! Ваш відгук надіслано на модерацію.';}catch(err){status.className='rv1-status error';status.textContent=err.message||'Помилка надсилання.'}finally{busy=false;submit.disabled=false}});
-})();</script>
+<script id="siteReviewsV1Form" src="/site-review-form.js"></script>
 <script id="cornicesSeoLeadPrefill">(function(){if(new URLSearchParams(location.search).get('source')!=='cornice_page')return;const comment=document.getElementById('leadComment');if(comment&&!comment.value.trim())comment.value='Цікавить карниз для натяжної стелі. ';})();</script>
 <script id="lightingOrderLeadPrefill">(function(){
  const topic='Тема звернення: підбір та замовлення освітлення.';
