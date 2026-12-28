@@ -1,0 +1,932 @@
+{
+  "schemaVersion": 2,
+  "language": "uk",
+  "currency": "UAH",
+  "purpose": "Публічний довідник візуальних зразків та напрямів консультації; не підтверджений товарний залишок і не інтернет-магазин.",
+  "availabilityMeaning": {
+    "unknown": "Наявність не підтверджена.",
+    "on_request": "Підбір та уточнення за запитом; це не підтвердження складу.",
+    "in_stock": "В наявності",
+    "out_of_stock": "Немає в наявності",
+    "preorder": "Під замовлення"
+  },
+  "photoMeaning": {
+    "empty": "Схваленого товарного фото немає; visualizerType + visualizerModelId посилаються на вбудований зразок або категорію візуалізатора.",
+    "installation_example": "Реальний приклад виконаного монтажу, не точна товарна картка.",
+    "visualizer_example": "Результат локального візуалізатора, не фото товару.",
+    "visualizer_model": "Візуальний зразок з існуючого модуля, не товарне фото.",
+    "product": "Підтверджене товарне фото (після додавання реального товару)."
+  },
+  "categories": [
+    {
+      "id": "chandelier",
+      "label": "Люстри"
+    },
+    {
+      "id": "spotlight",
+      "label": "Точкові світильники"
+    },
+    {
+      "id": "led_strip",
+      "label": "LED-стрічки"
+    },
+    {
+      "id": "power_supply",
+      "label": "Блоки живлення"
+    },
+    {
+      "id": "track",
+      "label": "Трекове освітлення"
+    },
+    {
+      "id": "light_line",
+      "label": "Світлові лінії"
+    }
+  ],
+  "records": [
+    {
+      "id": "viz-chandelier-ring1-black",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Кільце · чорне",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-ring1-black.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "ring1-black",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-ring1-white",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Кільце · біле",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-ring1-white.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "ring1-white",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-ring3-black",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "3 кільця · чорні",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-ring3-black.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "ring3-black",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-ring3-white",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "3 кільця · білі",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-ring3-white.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "ring3-white",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-orbit-dark",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Кулі · чорна",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-orbit-dark.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "orbit-dark",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-orbit-gold",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Кулі · золота",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-orbit-gold.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "orbit-gold",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-quad-led",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "LED · квадрати",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-quad-led.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "quad-led",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-prism",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Кришталь",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-prism.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "prism",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-pendant-black",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Чорні підвіси",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-pendant-black.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "pendant-black",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-pendant-white",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Білі підвіси",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-pendant-white.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "pendant-white",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-globe-black",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Чорна · 5 плафонів",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-globe-black.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "globe-black",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-flush-white",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Біла · 4 плафони",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-flush-white.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "flush-white",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-oval-chrome",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Ромби · хром",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-oval-chrome.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "oval-chrome",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-starfall",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Зорепад",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-starfall.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "starfall",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-steuart",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Лінії · чорні",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-steuart.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "steuart",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-magi",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Промені · білі",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-magi.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "magi",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-vatan",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Рамки · чорні",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-vatan.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "vatan",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-skog",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Гілки · білі",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-skog.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "skog",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-cascade",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Каскад кілець",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-cascade.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "cascade",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-smart-disc",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Диск · білий",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-smart-disc.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "smart-disc",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-verona",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Диск · чорний",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-verona.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "verona",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-duo-disc",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "Диск · двоколірний",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-duo-disc.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "duo-disc",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-led-ceiling-six-rings",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "LED · 6 кілець, накладна",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-led-ceiling-six-rings.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        },
+        {
+          "url": "/visualization-assets/natiahna-stelia-dvi-led-liustry.webp",
+          "kind": "installation_example",
+          "label": "Фото виконаної роботи: приклад двох LED-люстр, не картка конкретного товару"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "led-ceiling-six-rings",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-chandelier-led-pendant-three-rings",
+      "kind": "visualizer_reference",
+      "category": "chandelier",
+      "label": "LED · 3 кільця, підвісна",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-chandelier-led-pendant-three-rings.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        },
+        {
+          "url": "/visualization-assets/natiahna-stelia-dvi-led-liustry.webp",
+          "kind": "installation_example",
+          "label": "Фото виконаної роботи: приклад двох LED-люстр, не картка конкретного товару"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "chandelier",
+      "visualizerModelId": "led-pendant-three-rings",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-spots-white-round",
+      "kind": "visualizer_reference",
+      "category": "spotlight",
+      "label": "Білий круглий",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-spots-white-round.webp",
+          "kind": "visualizer_model",
+          "label": "Схематичний зразок форми та кольору, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "spots",
+      "visualizerModelId": "white-round",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-spots-black-round",
+      "kind": "visualizer_reference",
+      "category": "spotlight",
+      "label": "Чорний круглий",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-spots-black-round.webp",
+          "kind": "visualizer_model",
+          "label": "Схематичний зразок форми та кольору, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "spots",
+      "visualizerModelId": "black-round",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-spots-deep-white",
+      "kind": "visualizer_reference",
+      "category": "spotlight",
+      "label": "Заглиблений · білий",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-spots-deep-white.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "spots",
+      "visualizerModelId": "deep-white",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-spots-deep-dark",
+      "kind": "visualizer_reference",
+      "category": "spotlight",
+      "label": "Заглиблений · чорний",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-spots-deep-dark.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "spots",
+      "visualizerModelId": "deep-dark",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-spots-flush-white",
+      "kind": "visualizer_reference",
+      "category": "spotlight",
+      "label": "Без рамки · білий",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-spots-flush-white.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "spots",
+      "visualizerModelId": "flush-white",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-spots-flush-dark",
+      "kind": "visualizer_reference",
+      "category": "spotlight",
+      "label": "Без рамки · чорний",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-spots-flush-dark.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "spots",
+      "visualizerModelId": "flush-dark",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-spots-double-white",
+      "kind": "visualizer_reference",
+      "category": "spotlight",
+      "label": "Подвійний · білий",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-spots-double-white.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "spots",
+      "visualizerModelId": "double-white",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-spots-double-dark",
+      "kind": "visualizer_reference",
+      "category": "spotlight",
+      "label": "Подвійний · чорний",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-spots-double-dark.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "spots",
+      "visualizerModelId": "double-dark",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-spots-white-square",
+      "kind": "visualizer_reference",
+      "category": "spotlight",
+      "label": "Білий квадратний",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-spots-white-square.webp",
+          "kind": "visualizer_model",
+          "label": "Схематичний зразок форми та кольору, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "spots",
+      "visualizerModelId": "white-square",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-spots-black-square",
+      "kind": "visualizer_reference",
+      "category": "spotlight",
+      "label": "Чорний квадратний",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-spots-black-square.webp",
+          "kind": "visualizer_model",
+          "label": "Схематичний зразок форми та кольору, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "spots",
+      "visualizerModelId": "black-square",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-spots-black-cylinder",
+      "kind": "visualizer_reference",
+      "category": "spotlight",
+      "label": "Чорний накладний",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-spots-black-cylinder.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "spots",
+      "visualizerModelId": "black-cylinder",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "viz-spots-white-cylinder",
+      "kind": "visualizer_reference",
+      "category": "spotlight",
+      "label": "Білий накладний",
+      "article": null,
+      "photos": [
+        {
+          "url": "/lighting-assets/viz-spots-white-cylinder.webp",
+          "kind": "visualizer_model",
+          "label": "Візуальний зразок із модуля, не товарне фото"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "unknown",
+      "visualizerType": "spots",
+      "visualizerModelId": "white-cylinder",
+      "visible": true,
+      "description": "Візуальний зразок для підбору освітлення. Конкретну модель, сумісність і ціну уточнюємо.",
+      "specifications": {}
+    },
+    {
+      "id": "ask-led-strip",
+      "kind": "consultation_category",
+      "category": "led_strip",
+      "label": "LED-стрічка — підбір за запитом",
+      "article": null,
+      "photos": [
+        {
+          "url": "/visualization-assets/vizualizatsiya-pislia.jpg",
+          "kind": "visualizer_example",
+          "label": "Приклад парящої LED-підсвітки у візуалізаторі"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "on_request",
+      "visualizerType": "led",
+      "visualizerModelId": null,
+      "visible": true,
+      "description": "Допоможемо підібрати сумісне обладнання та уточнити комплектацію, ціну й наявність.",
+      "specifications": {}
+    },
+    {
+      "id": "ask-power-supply",
+      "kind": "consultation_category",
+      "category": "power_supply",
+      "label": "Блок живлення — підбір за запитом",
+      "article": null,
+      "photos": [],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "on_request",
+      "visualizerType": null,
+      "visualizerModelId": null,
+      "visible": true,
+      "description": "Допоможемо підібрати сумісне обладнання та уточнити комплектацію, ціну й наявність.",
+      "specifications": {}
+    },
+    {
+      "id": "ask-track",
+      "kind": "consultation_category",
+      "category": "track",
+      "label": "Магнітне трекове освітлення — підбір за запитом",
+      "article": null,
+      "photos": [
+        {
+          "url": "/visualization-assets/vizualizatsiya-linii-trek.jpg",
+          "kind": "visualizer_example",
+          "label": "Приклад трекового освітлення у візуалізаторі"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "on_request",
+      "visualizerType": "track",
+      "visualizerModelId": null,
+      "visible": true,
+      "description": "Допоможемо підібрати сумісне обладнання та уточнити комплектацію, ціну й наявність.",
+      "specifications": {}
+    },
+    {
+      "id": "ask-light-line",
+      "kind": "consultation_category",
+      "category": "light_line",
+      "label": "Світлова лінія — підбір за запитом",
+      "article": null,
+      "photos": [
+        {
+          "url": "/visualization-assets/vizualizatsiya-linii-trek.jpg",
+          "kind": "visualizer_example",
+          "label": "Приклад світлових ліній у візуалізаторі"
+        }
+      ],
+      "retailPrice": null,
+      "currency": "UAH",
+      "availability": "on_request",
+      "visualizerType": "line",
+      "visualizerModelId": null,
+      "visible": true,
+      "description": "Допоможемо підібрати сумісне обладнання та уточнити комплектацію, ціну й наявність.",
+      "specifications": {}
+    }
+  ]
+}
