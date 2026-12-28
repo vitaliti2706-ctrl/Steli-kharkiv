@@ -2,6 +2,41 @@
 
 <html lang="uk">
 <head>
+<style id="leadArrivalStyle">
+/* Only an initial cross-document contact request: preserve layout and avoid painting the top first. */
+html.lead-arrival-pending body{visibility:hidden;animation:leadArrivalBodyFallback 0s 7s forwards}
+html.lead-arrival-pending::before{content:"Відкриваємо форму заявки…";position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#f5f8ff;color:#174caa;font:700 15px/1.4 Arial,sans-serif;text-align:center;padding:20px;animation:leadArrivalNoteFallback 0s 7s forwards;pointer-events:none}
+@keyframes leadArrivalBodyFallback{to{visibility:visible}}
+@keyframes leadArrivalNoteFallback{to{visibility:hidden}}
+</style>
+<script id="leadArrival">
+(function(){
+  if(location.hash!=='#contacts')return;
+  const nav=typeof performance.getEntriesByType==='function'?performance.getEntriesByType('navigation')[0]:null;
+  // History restoration (including Back/Forward) remains browser-controlled.
+  if(nav&&nav.type!=='navigate')return;
+  const root=document.documentElement;
+  root.classList.add('lead-arrival-pending');
+  let timer;
+  function reveal(){clearTimeout(timer);root.classList.remove('lead-arrival-pending');}
+  timer=setTimeout(reveal,7000); // fail open even if the document does not finish parsing
+  document.addEventListener('DOMContentLoaded',function(){
+    requestAnimationFrame(function(){
+      if(!root.classList.contains('lead-arrival-pending')||location.hash!=='#contacts'){reveal();return;}
+      const target=document.getElementById('contacts');
+      if(!target){reveal();return;}
+      const rect=target.getBoundingClientRect();
+      // Usually the native fragment is already positioned. Only if necessary,
+      // perform this single initial jump before showing the body.
+      if(rect.bottom<=0||rect.top>=window.innerHeight-100){
+        try{target.scrollIntoView({block:'start',behavior:'instant'});}catch(_){reveal();return;}
+      }
+      requestAnimationFrame(reveal);
+    });
+  },{once:true});
+  window.addEventListener('hashchange',function(){if(location.hash!=='#contacts')reveal();});
+})();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-BY0RCPGHQG"></script>
 <script>
