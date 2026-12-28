@@ -547,6 +547,30 @@ h2{font-size:25px}
   },true);
 })();
 </script>
+<style id="leadSuccessStyles">
+/* Contextual return and server-confirmed lead completion. */
+#contacts{scroll-margin-top:118px}
+#contacts .lead-return-bar{margin:0 0 10px;display:flex}
+#contacts .lead-return-link{display:inline-flex;align-items:center;min-height:36px;padding:8px 12px;box-sizing:border-box;border:1px solid #d4e1f2;border-radius:10px;background:#fff;color:#1855be;font-size:14px;font-weight:750;line-height:1.3;text-decoration:none;max-width:100%;overflow-wrap:normal;word-break:normal}
+#contacts .lead-return-bar[hidden],#contacts .lead-confirmation[hidden],#contacts .lead-box[hidden]{display:none!important}
+#contacts .lead-confirmation{max-width:690px;margin:0 auto;padding:clamp(17px,3vw,28px);box-sizing:border-box;background:#fff;border:1px solid #dce5ee;border-radius:20px;box-shadow:0 10px 24px rgba(15,23,42,.08);color:#14243c;scroll-margin-top:118px}
+#contacts .lead-confirmation:focus{outline:none}
+#contacts .lead-confirm-title{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:#14243c;font-size:clamp(22px,3vw,29px);font-weight:850;line-height:1.18}
+#contacts .lead-confirm-check{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#12834c;color:#fff;font-size:23px;font-weight:900;line-height:1}
+#contacts .lead-confirm-ok{margin:0 0 12px;color:#147643;font-weight:800;font-size:16px;line-height:1.35}
+#contacts .lead-confirm-copy{margin:0 0 7px;font-size:14px;line-height:1.5;color:#34445c}
+#contacts .lead-confirm-next{border-top:1px solid #e0e6ee;margin-top:15px;padding-top:14px}
+#contacts .lead-confirm-next h3{margin:0 0 8px;font-size:16px;color:#14243c;font-weight:800}
+#contacts .lead-confirm-next ul{margin:0 0 16px;padding-left:21px;font-size:14px;line-height:1.5;color:#34445c}
+#contacts .lead-confirm-next li+li{margin-top:4px}
+#contacts .lead-confirm-actions{display:grid;gap:9px}
+#contacts .lead-confirm-actions a{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:12px 14px;border:1px solid #d2dbe6;border-radius:26px;font-size:14px;font-weight:800;line-height:1.3;text-decoration:none;white-space:normal;overflow-wrap:normal;word-break:normal;color:#14243c;background:#fff}
+#contacts .lead-confirm-actions a.primary{background:#14243c;border-color:#14243c;color:#fff}
+#contacts .lead-confirm-photo-note{padding:9px 11px;background:#fff5e5;color:#6f4c1b;border-radius:9px;font-size:12px;line-height:1.4;margin:12px 0 0}
+#contacts .lead-confirm-photo-note[hidden],#contacts .lead-confirm-actions a[hidden]{display:none!important}
+html.lead-confirmation-visible .floating-price-request{display:none!important}
+@media(max-width:360px){#contacts .lead-confirmation{padding:15px}#contacts .lead-confirm-title{font-size:21px}#contacts .lead-confirm-actions a{font-size:13px}}
+</style>
 </head>
 <body>
 <header class="header">
@@ -4279,6 +4303,7 @@ calculateCeiling();
 <button type="submit" class="rv1-btn" id="rv1Submit" style="width:100%">Надіслати відгук</button></form><p id="rv1Status" class="rv1-status" role="status" aria-live="polite"></p></dialog>
 <section id="contacts">
 <div class="wrap">
+<div class="lead-return-bar" id="leadReturnBar"><a class="lead-return-link" id="leadReturnLink" href="#home">← Повернутися на головну</a></div>
 <div class="lead-box">
 <h2>Залишити заявку</h2>
 <p>Надішліть розміри кімнати, план приміщення або креслення — зробимо попередній розрахунок вартості.</p>
@@ -4318,6 +4343,15 @@ calculateCeiling();
 </div>
 <div aria-live="polite" class="lead-status" id="leadStatus" role="status"></div>
 </div>
+<article class="lead-confirmation" id="leadConfirmation" hidden tabindex="-1" aria-labelledby="leadConfirmationTitle">
+  <h2 class="lead-confirm-title" id="leadConfirmationTitle"><span class="lead-confirm-check" aria-hidden="true">✓</span> Дякуємо за заявку!</h2>
+  <p class="lead-confirm-ok" role="status">Вашу заявку успішно отримано.</p>
+  <p class="lead-confirm-copy" id="leadConfirmIntro">Наш спеціаліст перегляне вашу заявку та уточнить деталі.</p>
+  <p class="lead-confirm-copy">Ми зв’яжемося з вами найближчим часом.</p>
+  <p class="lead-confirm-photo-note" id="leadConfirmPhotoNote" hidden></p>
+  <div class="lead-confirm-next"><h3>Що далі?</h3><ul id="leadConfirmSteps"><li>Уточнимо деталі заявки.</li><li>Погодимо вартість та комплектацію.</li><li>Узгодимо подальші дії.</li></ul></div>
+  <div class="lead-confirm-actions"><a class="primary" id="leadConfirmReturn" href="#home">← Повернутися на головну</a><a id="leadConfirmHome" href="#home">На головну</a></div>
+</article>
 </div>
 </section>
 <footer class="footer">
@@ -4469,13 +4503,98 @@ function setLeadStatus(message, type){
   box.className = 'lead-status show ' + type;
 }
 
+// Context comes only from explicit entry controls or known local routes.
+// No arbitrary referrer redirects, personal data, or blind history.back().
+const leadContext = (function(){
+  const routes={
+    home:{href:'#home',label:'← Повернутися на головну',intro:'Наш спеціаліст перегляне вашу заявку та уточнить деталі.',steps:['Уточнимо деталі заявки.','Погодимо вартість та комплектацію.','Узгодимо подальші дії.']},
+    catalog:{href:'/lighting.html#selection',label:'← Повернутися до каталогу освітлення',intro:'Наш спеціаліст перевірить обрані позиції, уточнить вартість та наявність.',steps:['Уточнимо деталі замовлення.','Погодимо вартість та комплектацію.','Узгодимо подальші дії.']},
+    visualizer:{href:'#potolok-visualization',label:'← Повернутися до візуалізатора',intro:'Наш спеціаліст перегляне ваш варіант стелі та уточнить підібране освітлення.',steps:['Уточнимо ваші побажання.','Обговоримо матеріали та освітлення.','Узгодимо вартість і подальші дії.']},
+    visualizerLighting:{href:'#potolok-visualization',label:'← Повернутися до візуалізатора',intro:'Наш спеціаліст перевірить обране у візуалізаторі освітлення та уточнить вартість і наявність.',steps:['Уточнимо вибрані моделі й кількість.','Погодимо вартість та комплектацію.','Узгодимо подальші дії.']},
+    aiInfo:{href:'/ai-visualization.html',label:'← Повернутися до AI-візуалізації',intro:'Наш спеціаліст допоможе підібрати освітлення для вашої стелі.',steps:['Уточнимо ваші побажання.','Погодимо вартість та комплектацію.','Узгодимо подальші дії.']},
+    cornice:{href:'/karnizy.html',label:'← Повернутися до карнизів',intro:'Наш спеціаліст уточнить параметри карниза та можливість монтажу.',steps:['Уточнимо конструкцію та розміри.','Погодимо комплектацію й вартість.','Узгодимо замір та подальші дії.']},
+    calculator:{href:'#calc',label:'← Повернутися до калькулятора',intro:'Наш спеціаліст перевірить дані для попереднього розрахунку натяжної стелі.',steps:['Уточнимо розміри та матеріали.','Погодимо вартість та комплектацію.','Узгодимо подальші дії.']}
+  };
+  const root=document.documentElement, form=document.querySelector('#contacts .lead-box'), card=document.getElementById('leadConfirmation');
+  const returnBar=document.getElementById('leadReturnBar'),returnLink=document.getElementById('leadReturnLink'),cardReturn=document.getElementById('leadConfirmReturn'),home=document.getElementById('leadConfirmHome');
+  const q=new URLSearchParams(location.search),source=q.get('source');
+  let refPath='';
+  try{const ref=new URL(document.referrer);if(ref.origin===location.origin)refPath=ref.pathname;}catch(_){}
+  let current='home',sent=false;
+  if(source==='cornice_page')current='cornice';
+  else if(source==='lighting_order'){
+    if(q.has('catalog_items')||q.has('catalog_inquiry')||refPath==='/lighting.html')current='catalog';
+    else if(refPath==='/ai-visualization.html')current='aiInfo';
+  }
+  function returnURL(kind){
+    const href=routes[kind].href;
+    if(href.startsWith('#'))return href; // same-document: keep any visualizer state
+    const to=new URL(href,location.origin),now=new URLSearchParams(location.search);
+    for(const k of ['gclid','gbraid','wbraid','utm_source','utm_medium','utm_campaign','utm_content','utm_term','gad_source','gad_campaignid']){
+      if(now.has(k))to.searchParams.set(k,now.get(k));
+    }
+    return to.pathname+to.search+to.hash;
+  }
+  function setCurrent(kind){
+    current=routes[kind]?kind:'home';returnLink.href=returnURL(current);returnLink.textContent=routes[current].label;
+  }
+  function showFloating(show){root.classList.toggle('lead-confirmation-visible',!show);}
+  function reopen(){
+    if(!sent)return;
+    sent=false;form.hidden=false;card.hidden=true;returnBar.hidden=false;
+    const button=document.getElementById('leadSubmitBtn');button.disabled=false;
+    button.querySelector('span').textContent='📨 Надіслати заявку';
+    const status=document.getElementById('leadStatus');status.textContent='';status.className='lead-status';
+    showFloating(true);
+  }
+  // Capture intent before the existing visualizer prefill / hash handlers run.
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    const a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||a.getAttribute('href')!=='#contacts'||(a.target&&a.target!=='_self'))return;
+    const kind=a.id==='pv-lighting-order'?'visualizerLighting':a.id==='pv-lead'?'visualizer':a.closest('#calc')?'calculator':'home';
+    reopen();setCurrent(kind);
+  },true);
+  function leaveConfirmation(){showFloating(true);}
+  cardReturn.addEventListener('click',leaveConfirmation);
+  home.addEventListener('click',leaveConfirmation);
+  window.addEventListener('hashchange',function(){if(location.hash!=='#contacts')showFloating(true);else if(sent&&!card.hidden)showFloating(false);});
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+    showFloating(!sent||card.hidden||!entries[0].isIntersecting);
+  },{threshold:0}).observe(card);
+  function complete(kind,result,photoCount){
+    const before=form.getBoundingClientRect(),stillAtForm=location.hash==='#contacts'&&before.bottom>100&&before.top<window.innerHeight;
+    sent=true;const route=routes[kind]||routes.home;
+    document.getElementById('leadConfirmIntro').textContent=route.intro;
+    const steps=document.getElementById('leadConfirmSteps');steps.replaceChildren();
+    for(const line of route.steps){const li=document.createElement('li');li.textContent=line;steps.append(li);}
+    cardReturn.textContent=route.label;cardReturn.href=returnURL(routes[kind]?kind:'home');
+    // A single primary home CTA is enough for an unknown/general entry.
+    home.hidden=kind==='home';
+    const note=document.getElementById('leadConfirmPhotoNote');
+    const delivered=typeof result?.photosSent==='number'?result.photosSent:NaN;
+    note.hidden=!(photoCount>0&&Number.isFinite(delivered)&&delivered>=0&&delivered<photoCount);
+    if(!note.hidden)note.textContent='Фото доставлено: '+delivered+' з '+photoCount+'. Решту можна надіслати в Telegram.';
+    const oldNote=document.getElementById('leadCatalogPrefillNote');if(oldNote)oldNote.remove();
+    if(kind==='visualizer'||kind==='visualizerLighting'){const oldPrompt=document.getElementById('pv-status');if(oldPrompt)oldPrompt.textContent='Заявку успішно надіслано.';}
+    form.hidden=true;returnBar.hidden=true;card.hidden=false;
+    if(stillAtForm){
+      showFloating(false);
+      card.focus({preventScroll:true});card.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  setCurrent(current);
+  return {get kind(){return current;},get sent(){return sent;},complete};
+})();
+
 async function sendUniversalLead(){
   const name = document.getElementById('leadName').value.trim();
   const phone = normalizePotolokPhone(document.getElementById('leadPhone').value);
   const comment = document.getElementById('leadComment').value.trim();
   const button = document.getElementById('leadSubmitBtn');
 
-  if(button.disabled)return;
+  if(button.disabled||leadContext.sent)return;
+  const requestKind=leadContext.kind;
   if(!phone){
     setLeadStatus('Вкажіть коректний український номер: 0XXXXXXXXX або +380XXXXXXXXX.', 'error');
     document.getElementById('leadPhone').focus();
@@ -4525,30 +4644,36 @@ async function sendUniversalLead(){
     const result = await response.json().catch(function(){ return null; });
     if(!response.ok || !result?.ok) throw new Error(result?.error || ('HTTP ' + response.status));
 
-    if (typeof window.potolokTrack === 'function') {
-      window.potolokTrack('lead_submit_success', {method:'website_form', photo_count:leadPhotoItems.length});
-    }
-
+    const photoCount=payload.photos.length;
+    // The received server response is authoritative; analytics cannot turn success into failure.
+    try {
+      if (typeof window.potolokTrack === 'function') {
+        window.potolokTrack('lead_submit_success', {method:'website_form', photo_count:photoCount});
+      }
+    } catch(error){console.warn('Lead tracking error:',error);}
     // Google Ads conversion: fire only after the server confirms the lead was sent.
-    if (typeof gtag === 'function') {
-      gtag('event', 'conversion', {
-        'send_to': 'AW-18511286055/JpiUCIX03JsdEKee7_pE',
-        'value': 1.0,
-        'currency': 'UAH'
-      });
-    }
+    try {
+      if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18511286055/JpiUCIX03JsdEKee7_pE',
+          'value': 1.0,
+          'currency': 'UAH'
+        });
+      }
+    } catch(error){console.warn('Lead conversion tracking error:',error);}
 
-    setLeadStatus('Дякуємо! Заявку надіслано.' + (leadPhotoItems.length ? ' Фото та примітки також надіслано.' : '') + ' Ми зв’яжемося з вами найближчим часом.','ok');
+    setLeadStatus('', 'ok');
     document.getElementById('leadName').value = '';
     document.getElementById('leadPhone').value = '';
     document.getElementById('leadComment').value = '';
     leadPhotoItems = [];
     renderLeadPhotos();
+    leadContext.complete(requestKind,result,photoCount);
   }catch(error){
     console.error('Lead submit error:', error);
     setLeadStatus('Не вдалося автоматично надіслати заявку. Спробуйте ще раз або зателефонуйте за номером 097 454 67 13 або 093 775 22 47.','error');
   }finally{
-    button.disabled = false;
+    button.disabled = leadContext.sent;
     button.querySelector('span').textContent = '📨 Надіслати заявку';
   }
 }
@@ -4842,7 +4967,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(busy||photoBusy)r
 <script id="lightingOrderLeadPrefill">(function(){
  const topic='Тема звернення: підбір та замовлення освітлення.';
  function prefillLightingOrder(){
-  if(new URLSearchParams(location.search).get('source')!=='lighting_order')return;
+  if(leadContext.sent||new URLSearchParams(location.search).get('source')!=='lighting_order')return;
   const field=document.getElementById('leadComment');if(!field)return;
   const lines=field.value.split('\n');
   if(lines.some(line=>line===topic||line.startsWith('Освітлення з візуалізатора: ')))return;
@@ -4861,9 +4986,10 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(busy||photoBusy)r
  }
  if(!requested.size&&!/^[A-Za-z0-9_-]{1,100}$/.test(inquiry))return;
  const field=document.getElementById('leadComment');if(!field)return;
- const note=document.createElement('p');note.setAttribute('role','status');note.style.cssText='color:#cbd5e1;font-size:12px;margin:6px 0';field.parentElement.append(note);
+ const note=document.createElement('p');note.id='leadCatalogPrefillNote';note.setAttribute('role','status');note.style.cssText='color:#cbd5e1;font-size:12px;margin:6px 0';field.parentElement.append(note);
  note.textContent='Завантажуємо вибрані позиції каталогу…';
  fetch('/lighting-catalog.json',{credentials:'same-origin',cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{
+  if(leadContext.sent||!note.isConnected)return;
   const seen=new Set(),records=Array.isArray(d.records)?d.records:[],categories=Array.isArray(d.categories)?d.categories:[],format=new Intl.NumberFormat('uk-UA',{style:'currency',currency:'UAH',minimumFractionDigits:0,maximumFractionDigits:2});
   const counts=new Map();for(const r of records)if(r&&typeof r.id==='string')counts.set(r.id,(counts.get(r.id)||0)+1);
   const eligible=records.filter(r=>r&&r.visible===true&&counts.get(r.id)===1&&r.availability!=='out_of_stock'&&typeof r.label==='string'&&requested.has(r.id)&&!seen.has(r.id)&&(seen.add(r.id),true));
