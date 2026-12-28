@@ -1,34 +1,209 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.potolok.in.ua/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
+<?xml version='1.0' encoding='UTF-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://www.potolok.in.ua/</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/"/><xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/"/><xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/"/></url>
+  <url>
+    <loc>https://www.potolok.in.ua/ru/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/"/>
   </url>
   <url>
-    <loc>https://www.potolok.in.ua/gallery.html</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://www.potolok.in.ua/en/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/"/>
+  </url>
+  <url><loc>https://www.potolok.in.ua/gallery.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/gallery.html"/><xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/gallery.html"/><xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/gallery.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/gallery.html"/></url>
+  <url>
+    <loc>https://www.potolok.in.ua/ru/gallery.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/gallery.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/en/gallery.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/gallery.html"/>
   </url>
   <url>
     <loc>https://www.potolok.in.ua/service.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/service.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/service.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/service.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/service.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/ru/service.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/service.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/service.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/service.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/service.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/en/service.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/service.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/service.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/service.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/service.html"/>
   </url>
   <url>
     <loc>https://www.potolok.in.ua/karnizy.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/karnizy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/karnizy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/karnizy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/karnizy.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/ru/karnizy.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/karnizy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/karnizy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/karnizy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/karnizy.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/en/karnizy.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/karnizy.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/karnizy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/karnizy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/karnizy.html"/>
   </url>
   <url>
     <loc>https://www.potolok.in.ua/ai-visualization.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/ai-visualization.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/ai-visualization.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/ai-visualization.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/ai-visualization.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/ru/ai-visualization.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/ai-visualization.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/ai-visualization.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/ai-visualization.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/ai-visualization.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/en/ai-visualization.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/ai-visualization.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/ai-visualization.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/ai-visualization.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/ai-visualization.html"/>
   </url>
   <url>
     <loc>https://www.potolok.in.ua/lighting.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/lighting.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/lighting.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/lighting.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/lighting.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/ru/lighting.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/lighting.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/lighting.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/lighting.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/lighting.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/en/lighting.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/lighting.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/lighting.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/lighting.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/lighting.html"/>
   </url>
   <url>
     <loc>https://www.potolok.in.ua/reviews.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/reviews.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/reviews.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/reviews.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/reviews.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/ru/reviews.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/reviews.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/reviews.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/reviews.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/reviews.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/en/reviews.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/reviews.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/reviews.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/reviews.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/reviews.html"/>
   </url>
   <url>
     <loc>https://www.potolok.in.ua/vidy-natyazhnyh-steley.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/vidy-natyazhnyh-steley.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/vidy-natyazhnyh-steley.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/vidy-natyazhnyh-steley.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/vidy-natyazhnyh-steley.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/ru/vidy-natyazhnyh-steley.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/vidy-natyazhnyh-steley.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/vidy-natyazhnyh-steley.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/vidy-natyazhnyh-steley.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/vidy-natyazhnyh-steley.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/en/vidy-natyazhnyh-steley.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/vidy-natyazhnyh-steley.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/vidy-natyazhnyh-steley.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/vidy-natyazhnyh-steley.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/vidy-natyazhnyh-steley.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/about.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/ru/about.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.potolok.in.ua/en/about.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.potolok.in.ua/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.potolok.in.ua/ru/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.potolok.in.ua/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.potolok.in.ua/about.html"/>
   </url>
 </urlset>
