@@ -686,6 +686,16 @@ h2{font-size:25px}
   </div></div>
 </section>
 <script>
+// Canonical UA contact number: accept local/international notation and common separators.
+function normalizePotolokPhone(value){
+  const compact=String(value??'').trim().replace(/[\s\u00a0\u202f]/g,'').replace(/[\u2010\u2011\u2013]/g,'-');
+  // Do not silently discard letters, extension markers, misplaced plus or unmatched brackets.
+  if(!/^\+?(?:\d|\(\d{2,3}\))(?:-?(?:\d|\(\d{2,3}\)))*$/.test(compact)||(compact.match(/\(/g)||[]).length>1)return null;
+  const digits=compact.replace(/[()-]/g,'');
+  if(/^0[1-9]\d{8}$/.test(digits))return digits;
+  if(/^\+?380[1-9]\d{8}$/.test(digits))return '0'+digits.replace(/^\+?380/,'');
+  return null;
+}
 (function(){
   const gallery=document.getElementById('classicGallery');
   const showMore=document.getElementById('classicShowMore');
@@ -737,10 +747,11 @@ h2{font-size:25px}
   });
   form.addEventListener('submit',async function(ev){
     ev.preventDefault();
-    const phone=document.getElementById('classicPhone').value.trim();
+    if(submit.disabled)return;
+    const phone=normalizePotolokPhone(document.getElementById('classicPhone').value);
     if(!currentIntent || !definitions[currentIntent]) return;
-    if(phone.replace(/\D/g,'').length<9){
-      status.textContent='Вкажіть, будь ласка, номер телефону для відповіді.';
+    if(!phone){
+      status.textContent='Вкажіть коректний український номер: 0XXXXXXXXX або +380XXXXXXXXX.';
       status.className='classic-form-status error';
       document.getElementById('classicPhone').focus();return;
     }
@@ -4016,7 +4027,7 @@ bindLighting();edgeGeometry();renderColors();update();viewMode('after');
 </div>
 <div class="field">
 <label>Телефон</label>
-<input id="clientPhone" placeholder="Ваш телефон" type="tel"/>
+<input id="clientPhone" placeholder="Ваш телефон" type="tel" inputmode="tel" autocomplete="tel"/>
 </div>
 <div class="field">
 <label>Площа, м²</label>
@@ -4105,7 +4116,10 @@ function sendCalcToTelegram(){
   const perimeter = document.getElementById('perimeter').value;
   const total = document.getElementById('totalPrice').innerText;
   const name = document.getElementById('clientName').value;
-const phone = document.getElementById('clientPhone').value;
+const phoneField = document.getElementById('clientPhone');
+  const phoneRaw = phoneField.value.trim();
+  const phone = phoneRaw?normalizePotolokPhone(phoneRaw):'';
+  if(phoneRaw&&!phone){alert('Вкажіть коректний український номер: 0XXXXXXXXX або +380XXXXXXXXX.');phoneField.focus();return;}
 
   const pack = document.getElementById('package');
 const profile = document.getElementById('profile');
@@ -4388,12 +4402,13 @@ function setLeadStatus(message, type){
 
 async function sendUniversalLead(){
   const name = document.getElementById('leadName').value.trim();
-  const phone = document.getElementById('leadPhone').value.trim();
+  const phone = normalizePotolokPhone(document.getElementById('leadPhone').value);
   const comment = document.getElementById('leadComment').value.trim();
   const button = document.getElementById('leadSubmitBtn');
 
-  if(!phone || phone.replace(/\D/g,'').length < 9){
-    setLeadStatus('Вкажіть коректний номер телефону.', 'error');
+  if(button.disabled)return;
+  if(!phone){
+    setLeadStatus('Вкажіть коректний український номер: 0XXXXXXXXX або +380XXXXXXXXX.', 'error');
     document.getElementById('leadPhone').focus();
     return;
   }
